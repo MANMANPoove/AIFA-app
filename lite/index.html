@@ -12,7 +12,7 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="AIFA — личный финансовый помощник. Записывайте траты одной фразой.">
-  <meta name="theme-color" content="#E7E4DD">
+  <meta name="theme-color" content="#F4F1EB">
 
   <!--
     google_sign_in_web reads the client id from this tag rather than from the
@@ -36,18 +36,56 @@
   <title>AIFA</title>
   <link rel="manifest" href="manifest.json">
 
+  <script>
+    // Start the big downloads with the page itself (Maksat, 2026-11-28: from
+    // an ad, «Начать бесплатно» sat on a near-empty screen for 10-14 s on
+    // phones). Without this the engine and the app code are only requested
+    // after flutter_bootstrap.js has arrived and run: one more round trip on
+    // mobile data before 3.7 MB start to move. The fonts were worse: asked
+    // for only after main.dart.js had downloaded AND run. The engine variant
+    // is picked the way flutter.js picks it (Chromium gets the smaller
+    // canvaskit/chromium build), so nothing is fetched twice.
+    (function () {
+      function hint(href, as, cors, rel) {
+        var l = document.createElement('link');
+        l.rel = rel || 'preload';
+        l.href = href;
+        if (as) l.as = as;
+        if (cors) l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      }
+      var ua = navigator.userAgent;
+      var blink = navigator.vendor === 'Google Inc.' || ua.indexOf('Edg/') >= 0;
+      var chromium = blink && typeof ImageDecoder !== 'undefined' &&
+          typeof Intl.v8BreakIterator !== 'undefined' && typeof Intl.Segmenter !== 'undefined';
+      var ck = chromium ? 'canvaskit/chromium/' : 'canvaskit/';
+      hint(ck + 'canvaskit.wasm', 'fetch', true);
+      hint(ck + 'canvaskit.js', '', false, 'modulepreload');
+      hint('main.dart.js', 'script', false);
+      ['Onest-Regular', 'Onest-Medium', 'Onest-SemiBold', 'Onest-Bold'].forEach(function (f) {
+        hint('assets/assets/fonts/' + f + '.ttf', 'fetch', true);
+      });
+      hint('assets/fonts/MaterialIcons-Regular.otf', 'fetch', true);
+    })();
+  </script>
+  <!-- Flutter's fallback font for glyphs Onest lacks comes from here. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <style>
     /*
       The engine and app bundle are a few megabytes, so there is a real pause
-      between the page arriving and the first Flutter frame. Without something
-      here that pause is a blank white rectangle, which reads as a broken link
-      -- especially coming from a button on the landing page.
+      between the page arriving and the first Flutter frame. The splash is the
+      login screen's own top (badge, AIFA, tagline) on its paper colour, drawn
+      in plain HTML, so the first thing on screen is already the app and the
+      form then simply appears under it. Before (until 2026-11-28) it was a
+      small spinner on an empty field, which read as a page that is not
+      loading -- the very moment people from an ad leave.
     */
     html, body {
       margin: 0;
       padding: 0;
       height: 100%;
-      background: #E7E4DD;
+      background: #F4F1EB;
     }
     #boot {
       position: fixed;
@@ -56,37 +94,105 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      padding: 24px;
+      box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #1C1917;
+      text-align: center;
       transition: opacity .35s ease;
     }
     #boot.done { opacity: 0; pointer-events: none; }
-    #boot .ring {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 3px solid rgba(28, 25, 23, .15);
-      border-top-color: #D98E63;
-      animation: spin 900ms linear infinite;
+    #boot .badge { width: 88px; height: 88px; display: block; }
+    #boot .badge .ring { transform-origin: 44px 44px; animation: spin 1s linear infinite; }
+    #boot .word {
+      margin-top: 16px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      padding-left: 6px;
+    }
+    #boot .tag { margin-top: 2px; font-size: 14px; color: #1C1917; }
+    #boot .bar {
+      margin-top: 36px;
+      width: 180px;
+      height: 4px;
+      border-radius: 2px;
+      background: #EDE9E2;
+      overflow: hidden;
+    }
+    #boot .fill {
+      height: 100%;
+      width: 4%;
+      border-radius: 2px;
+      background: #1C1917;
+      transition: width .4s ease-out;
     }
     #boot .label {
+      margin-top: 14px;
+      min-height: 2.6em;
+      max-width: 300px;
       font-size: 14px;
-      letter-spacing: .04em;
-      color: #6b6560;
+      line-height: 1.3;
+      color: #8B857C;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) {
-      #boot .ring { animation-duration: 3s; }
+      #boot .badge .ring { animation: none; }
+      #boot .fill { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div id="boot">
-    <div class="ring"></div>
-    <div class="label">Загружаем AIFA…</div>
+  <div id="boot" role="progressbar" aria-busy="true">
+    <!-- AifaAppBadge(size: 88) from core/widgets/brand.dart: cream tile, ink
+         ring of 300 degrees from the top, terracotta dot at its end. The ring
+         turns while loading, like AifaSpinner. -->
+    <svg class="badge" viewBox="0 0 88 88" aria-hidden="true">
+      <rect width="88" height="88" rx="19.25" fill="#F1EAE2"/>
+      <g class="ring">
+        <path d="M44 19.36 A24.64 24.64 0 1 1 22.66 31.68" fill="none" stroke="#1C1917" stroke-width="7.92" stroke-linecap="round"/>
+        <circle cx="22.66" cy="31.68" r="9.68" fill="#D98E63"/>
+      </g>
+    </svg>
+    <div class="word">AIFA</div>
+    <div class="tag">AI Financial Assistant</div>
+    <div class="bar"><div class="fill"></div></div>
+    <div class="label"></div>
   </div>
 
+  <script>
+    // Meta (Facebook/Instagram) pixel: «CompleteRegistration» when an account
+    // is made here, so ads can be optimised for sign-ups (Maksat, 2026-11-28).
+    // Off while the id is empty. Same id as on the landing (landing/start.html).
+    // The landing passes the ad click's fbclid on in the link, and the pixel
+    // turns it into its _fbc cookie, so the sign-up is tied to that ad. Not
+    // inside Telegram: the Mini App has no ad click to tie it to.
+    var AIFA_META_PIXEL_ID = '';
+    (function () {
+      var id = AIFA_META_PIXEL_ID;
+      var tg = /[#&]tgWebAppData=/.test(location.hash) || /[?&]tg=1(&|$)/.test(location.search);
+      if (id && !tg) {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', id);
+        fbq('track', 'PageView');
+      }
+      // Called from Dart (core/platform/ad_pixel_web.dart) after a sign-in
+      // that made the account. Once per account: a reload or a second tab
+      // does not count it again. The event id lets a later server-side
+      // (Conversions API) copy of the same event be merged with this one.
+      window.__aifaPixelSignedUp = function (userId, method) {
+        if (!window.fbq || !userId) return;
+        var key = 'aifa_px_reg_' + userId;
+        try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+        fbq('track', 'CompleteRegistration', { content_name: method || 'unknown', status: true },
+            { eventID: 'reg_' + userId });
+      };
+    })();
+  </script>
   <script>
     // Startup breadcrumbs from Dart (see core/platform/boot_beacon.dart). Read
     // window.__aifaBoot in the console to see how far main() got: the last
@@ -98,9 +204,65 @@
     (function () {
       var boot = document.getElementById('boot');
       if (!boot) return;
+      var label = boot.querySelector('.label');
+      var fill = boot.querySelector('.fill');
+
+      // The splash speaks the language the landing passed (?lang=), else
+      // the phone's: Kazakh, English or Russian, each fully in its own.
+      var lang = (location.search.match(/[?&]lang=(kk|en|ru)\b/) || [])[1];
+      if (!lang) {
+        var nl = (navigator.language || '').toLowerCase();
+        lang = /^kk/.test(nl) ? 'kk' : (!nl || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/.test(nl)) ? 'ru' : 'en';
+      }
+      var T = {
+        ru: { open: 'Открываем AIFA…', slow: 'Ещё пара секунд: первый запуск дольше, дальше AIFA открывается быстрее',
+              fail: 'Не удалось загрузить приложение.<br>Обновите страницу — если не помогает, попробуйте другой браузер.' },
+        kk: { open: 'AIFA ашылып жатыр…', slow: 'Тағы бірнеше секунд: алғашқы іске қосу ұзағырақ, кейін AIFA тезірек ашылады',
+              fail: 'Қолданба жүктелмеді.<br>Бетті жаңартыңыз — көмектеспесе, басқа браузерді қолданып көріңіз.' },
+        en: { open: 'Opening AIFA…', slow: 'A few more seconds: the first start takes longer, after that AIFA opens faster',
+              fail: 'Could not load the app.<br>Refresh the page — if that does not help, try another browser.' }
+      }[lang];
+      label.textContent = T.open;
+
+      // Progress: real milestones (the engine and the app code arrived, the
+      // fonts arrived) move the bar; between them it creeps toward the next
+      // milestone so it never looks stuck, and never claims to be done.
+      var floor = 4, cap = 55, shown = 4, done = {};
+      function set(p) { shown = Math.max(shown, Math.min(p, 99)); fill.style.width = shown + '%'; }
+      function milestone() {
+        var n = (done.engine ? 1 : 0) + (done.code ? 1 : 0);
+        floor = n === 0 ? 4 : n === 1 ? 50 : 82;
+        cap = n === 0 ? 55 : n === 1 ? 80 : (done.fonts ? 97 : 92);
+        if (done.fonts) floor = Math.max(floor, 90);
+        set(floor);
+      }
+      var creep = setInterval(function () {
+        if (document.hidden) return;
+        set(shown + (cap - shown) * 0.06);
+      }, 250);
+      if ('PerformanceObserver' in window) {
+        try {
+          new PerformanceObserver(function (list) {
+            list.getEntries().forEach(function (e) {
+              if (/canvaskit\.wasm$/.test(e.name)) done.engine = true;
+              else if (/main\.dart\.js$/.test(e.name)) done.code = true;
+              else if (/Onest-Regular\.ttf$/.test(e.name)) done.fonts = true;
+              else return;
+              milestone();
+            });
+          }).observe({ type: 'resource', buffered: true });
+        } catch (e) {}
+      }
+      var slowTimer = setTimeout(function () {
+        if (document.getElementById('boot') && label.textContent === T.open) label.textContent = T.slow;
+      }, 7000);
 
       function dismiss() {
         pauseCountdown();
+        clearInterval(creep);
+        clearTimeout(slowTimer);
+        set(100);
+        fill.style.width = '100%';
         boot.classList.add('done');
         setTimeout(function () { boot.remove(); }, 400);
       }
@@ -132,24 +294,22 @@
       // paints from requestAnimationFrame, which browsers do not fire for a
       // hidden or background tab -- so a perfectly healthy app opened in a
       // background tab would otherwise accuse itself of having failed by the
-      // time the user switched to it.
+      // time the user switched to it. 40 s, not 25: on a slow phone and
+      // mobile data a healthy first start can pass 20 s.
       var timer = null;
 
       function giveUp() {
         if (!document.getElementById('boot')) return;
-        var label = boot.querySelector('.label');
-        if (label) {
-          label.innerHTML =
-            'Не удалось загрузить приложение.<br>Обновите страницу — ' +
-            'если не помогает, попробуйте другой браузер.';
-        }
+        clearInterval(creep);
+        label.innerHTML = T.fail;
         var ring = boot.querySelector('.ring');
-        if (ring) ring.style.display = 'none';
+        if (ring) ring.style.animation = 'none';
+        boot.querySelector('.bar').style.visibility = 'hidden';
       }
 
       function startCountdown() {
         if (timer === null && !document.hidden) {
-          timer = setTimeout(giveUp, 25000);
+          timer = setTimeout(giveUp, 40000);
         }
       }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru" class="dark top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,6 +31,7 @@
 :root{
   --bg:#0B0A09; --tile:#1A1816; --tile2:#221F1C; --on:#F7F3EE; --soft:#8F8A83; --hair:rgba(247,243,238,.08);
   --btn:#F7F3EE; --btn-on:#141210;
+  --cta:linear-gradient(135deg,#EAD7B8,#C4A47E 55%,#A9875F); --cta-on:#16120E; --cta-glow:rgba(196,164,126,.45);
   --a1:linear-gradient(120deg,#E8D4B5,#B59877 55%,#8E6E4E); --a2:var(--a1); --a3:var(--a1); --a4:var(--a1); --a5:var(--a1); --a6:var(--a1); --a7:var(--a1);
   --dot:#B59877; --bar:#B59877;
   --ring1:#B59877; --ring2:#8F8A83; --ring3:#5C5853; --ring4:#3A3734;
@@ -41,6 +42,7 @@
 html.light{
   --bg:#ECE9E3; --tile:#FFFFFF; --tile2:#F5F3EF; --on:#1C1917; --soft:#77726B; --hair:rgba(28,25,23,.08);
   --btn:#1C1917; --btn-on:#FFFFFF;
+  --cta:linear-gradient(135deg,#A38058,#86663F); --cta-on:#FFFFFF; --cta-glow:rgba(134,102,63,.38);
   --a1:linear-gradient(120deg,#1C1917,#1C1917); --dot:#9C7B58; --bar:#1C1917;
   --a2:var(--a1); --a3:var(--a1); --a4:var(--a1); --a5:var(--a1); --a6:var(--a1); --a7:linear-gradient(120deg,#B08D66,#8E6E4E);
   --ring1:#1C1917; --ring2:#9C7B58; --ring3:#B8B2A9; --ring4:#DAD5CD;
@@ -76,13 +78,42 @@ nav .in{max-width:1240px;margin:0 auto;height:56px;display:flex;align-items:cent
 html.light .theme .sun{display:block}
 html.light .theme .moon{display:none}
 body,.t,.btn,.mini{transition:background-color .35s ease,color .35s ease}
-.mini{background:var(--btn);color:var(--btn-on);font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:999px}
+.mini{background:var(--cta);color:var(--cta-on);font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:999px}
 
 .grad{background:var(--a1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:var(--btn-on);font-weight:600;font-size:1.02rem;padding:15px 28px;border-radius:999px;transition:transform .3s var(--ease)}
-.btn:hover{transform:scale(1.03)}
+/* «Начать бесплатно» (Maksat, 2026-11-11: the button did not catch the eye,
+   the ivory pill looked like the chat bubbles next to it). It is now the
+   only filled bronze thing on the page, larger, with an arrow and a soft
+   glow, so the eye lands on it first, as on zenmoney.ru where one action
+   is all the first screen offers. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--cta);color:var(--cta-on);font-weight:700;font-size:1.1rem;letter-spacing:-.01em;padding:18px 34px;border-radius:999px;box-shadow:0 14px 34px -10px var(--cta-glow),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn::after{content:"→";font-weight:600;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-1px) scale(1.03);box-shadow:0 18px 40px -10px var(--cta-glow),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover::after{transform:translateX(3px)}
+@media(max-width:560px){.cta .btn{width:100%;max-width:340px}}
+/* Phones hide the header button, so once the first «Начать бесплатно» has
+   scrolled away the same button waits at the bottom of the screen; it hides
+   again at the final block, which has its own. */
+.dock{display:none}
+@media(max-width:700px){
+  .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--hair);transform:translateY(110%);transition:transform .35s var(--ease)}
+  .dock.on{transform:none}
+  .dock .btn{width:100%;padding:15px 24px;font-size:1.04rem}
+}
 .fine{font-size:.82rem;color:var(--soft)}
 .fine a{text-decoration:underline;text-underline-offset:3px}
+/* «Coming soon» store badges (Maksat, 2026-11-11): not links yet, so they
+   are quiet outlined pills in the page's own ink/ivory, not the official
+   black badges. Swap for real store links once the apps are published. */
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:2px}
+.store{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:.8rem;line-height:1.2;cursor:default;user-select:none;white-space:nowrap}
+.store svg{width:14px;height:14px;flex:none;opacity:.85}
+.store small,.store b{font-size:inherit;font-weight:500;color:inherit}
+/* Telegram Mini App is live (Maksat, 2026-11-11): a real link, so it sits a
+   step brighter than the «coming soon» badges and underlines on hover. */
+a.store.tg{color:var(--on);cursor:pointer;user-select:auto}
+a.store.tg b{border-bottom:1px solid var(--hair);transition:border-color .2s}
+a.store.tg:hover b{border-bottom-color:currentColor}
 
 /* Hero above the grid (theme .top only) */
 .tophero{display:none;text-align:center;padding:clamp(40px,8vh,90px) 16px clamp(34px,6vh,60px)}
@@ -97,17 +128,21 @@ html.top .tophero{display:block}
    "chat chat hero hero voice lang"
    "chat chat hero hero ring  ring"
    "rcpt stmt hero hero ring  ring"
-   "free free debt cur  autorec autorec"}
+   "free free debt cur  autorec autorec"
+   "fam  fam  fam  fam  fam  fam"
+   "lim  lim  lim  goal goal    goal"}
 html.top .bento{grid-template-areas:
    "chat chat ring ring voice lang"
    "chat chat ring ring rcpt  stmt"
-   "free free debt cur  autorec autorec"}
+   "free free debt cur  autorec autorec"
+   "fam  fam  fam  fam  fam  fam"
+   "lim  lim  lim  goal goal    goal"}
 html.top .t-hero{display:none}
 .t{background:var(--tile);border-radius:26px;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;
   opacity:0;transform:translateY(16px);animation:rise .7s var(--ease) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .t:nth-child(2){animation-delay:.05s}.t:nth-child(3){animation-delay:.1s}.t:nth-child(4){animation-delay:.15s}.t:nth-child(5){animation-delay:.2s}
-.t:nth-child(6){animation-delay:.25s}.t:nth-child(7){animation-delay:.3s}.t:nth-child(8){animation-delay:.35s}.t:nth-child(9){animation-delay:.4s}.t:nth-child(10){animation-delay:.45s}.t:nth-child(11){animation-delay:.5s}
+.t:nth-child(6){animation-delay:.25s}.t:nth-child(7){animation-delay:.3s}.t:nth-child(8){animation-delay:.35s}.t:nth-child(9){animation-delay:.4s}.t:nth-child(10){animation-delay:.45s}.t:nth-child(11){animation-delay:.5s}.t:nth-child(12){animation-delay:.55s}.t:nth-child(13){animation-delay:.6s}
 .cap{font-size:.86rem;color:var(--soft);text-align:center}
 .big{font-weight:700;letter-spacing:-.045em;line-height:1}
 .center{align-items:center;justify-content:center;text-align:center;gap:12px}
@@ -164,10 +199,25 @@ html.color .t-hero::before{background:radial-gradient(closest-side,rgba(255,138,
 .t-debt .am{font-size:clamp(1.4rem,1rem + .9vw,1.9rem);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .t-cur{grid-area:cur}
 .t-cur .big{font-size:clamp(1.7rem,1rem + 1.4vw,2.5rem);letter-spacing:0;white-space:nowrap;background:var(--a5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.t-auto{grid-area:autorec;flex-direction:row;align-items:center;gap:24px;padding:22px 28px}
-.t-auto .txt{flex:1;min-width:0}
-.t-auto h2{font-size:clamp(1.2rem,.9rem + .6vw,1.5rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
-.t-auto .cap{text-align:left;margin-top:6px}
+.t-auto,.t-fam{grid-area:autorec;flex-direction:row;align-items:center;gap:24px;padding:22px 28px}
+.t-fam{grid-area:fam}
+.t-auto .txt,.t-fam .txt{flex:1;min-width:0}
+.t-auto h2,.t-fam h2{font-size:clamp(1.2rem,.9rem + .6vw,1.5rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.t-auto .cap,.t-fam .cap{text-align:left;margin-top:6px}
+.t-fam .notif{flex-basis:42%}
+.t-fam .notif b{font-weight:700}
+/* «Лимиты» and «Копилки»: one bar each, the figure that matters under it */
+.t-lim{grid-area:lim}.t-goal{grid-area:goal}
+.t-plan{flex-direction:row;align-items:center;gap:24px;padding:22px 28px}
+.t-plan .txt{flex:1;min-width:0}
+.t-plan h2{font-size:clamp(1.2rem,.9rem + .6vw,1.5rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.t-plan .cap{text-align:left;margin-top:6px}
+.t-plan .bar{flex:1.1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.t-plan .row{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+.t-plan .row span{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-plan .track{height:8px;border-radius:99px;background:var(--tile2);overflow:hidden}
+.t-plan .track i{display:block;height:100%;border-radius:99px;background:var(--ring1)}
+.t-plan .note{font-size:.82rem;color:var(--soft)}
 .notif{flex:0 0 50%;display:grid;gap:8px}
 .notif div{background:var(--tile2);border:1px solid var(--hair);border-radius:14px;padding:10px 12px;font-size:.82rem}
 .notif small{display:block;color:var(--soft);font-size:.72rem}
@@ -186,17 +236,18 @@ footer a.ftfaq:hover{border-color:currentColor}
 
 @media(max-width:980px){
   .bento,html.top .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto;gap:10px;
-    grid-template-areas:"hero hero" "chat chat" "voice lang" "ring ring" "rcpt stmt" "free free" "debt cur" "autorec autorec"}
-  html.top .bento{grid-template-areas:"chat chat" "voice lang" "ring ring" "rcpt stmt" "free free" "debt cur" "autorec autorec"}
+    grid-template-areas:"hero hero" "chat chat" "voice lang" "ring ring" "rcpt stmt" "free free" "debt cur" "autorec autorec" "fam fam" "lim lim" "goal goal"}
+  html.top .bento{grid-template-areas:"chat chat" "voice lang" "ring ring" "rcpt stmt" "free free" "debt cur" "autorec autorec" "fam fam" "lim lim" "goal goal"}
   .t{min-height:160px;padding:18px;border-radius:22px}
   .t-hero{padding:30px 18px 0}
   .t-hero .ph{flex:none;height:250px}
   .t-ring{padding:20px}
-  .t-auto{flex-direction:column;align-items:stretch}
+  .t-auto,.t-fam{flex-direction:column;align-items:stretch}
   .notif{flex:none}
   .btn{width:100%;max-width:360px}
   .mini{display:none}
 }
+@media(max-width:760px){.t-plan{flex-direction:column;align-items:stretch;gap:14px}}
 @media(max-width:420px){
   .t-ring .body{gap:16px}
   .t-ring svg{width:130px}
@@ -215,7 +266,12 @@ footer a.ftfaq:hover{border-color:currentColor}
   <h1><span data-t="h1a">Учёт денег</span><br><span class="grad" data-t="h1b">одной фразой.</span></h1>
   <p class="sub" data-t="sub">Введите трату за 5 секунд. AIFA сама всё посчитает.</p>
   <div class="cta"><a class="btn signup" data-outside href="#" data-t="go">Начать бесплатно</a>
-    <p class="fine"><span data-t="fine">3 дня бесплатно.</span> <a class="demo" href="#" data-t="demo">Демо</a></p></div>
+    <p class="fine"><span data-t="fine">7 дней бесплатно.</span></p>
+    <div class="stores">
+      <span class="store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="soonA">Скоро в</small> <b data-t="appst">App Store</b></span></span>
+      <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.6v16.8c0 .5.5.8.9.6l14.1-8.4c.4-.2.4-.8 0-1L6.4 3c-.4-.2-.9.1-.9.6z"/><path d="M5.8 3.4 15 12l-9.2 8.6M12.2 9.4l3.6 2.6M12.2 14.6l3.6-2.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="soonG">Скоро в</small> <b data-t="gplay">Google Play</b></span></span>
+      <a class="store tg tgapp" href="https://t.me/aifafinancebot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 4.2 2.9 11.2c-.6.2-.6 1.1 0 1.3l4.5 1.5 1.7 5.4c.2.6.9.8 1.4.4l2.5-2.1 4.6 3.4c.5.4 1.3.1 1.4-.5L22 5.1c.1-.6-.5-1.1-1-.9z"/><path d="m7.4 14 9.8-6.6-7.3 7.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="nowT">Уже в</small> <b data-t="tgN">Telegram</b></span></a>
+    </div></div>
 </header>
 
 <main class="bento">
@@ -223,7 +279,12 @@ footer a.ftfaq:hover{border-color:currentColor}
     <h1><span data-t="h1a">Учёт денег</span><br><span class="grad" data-t="h1b">одной фразой.</span></h1>
     <p class="sub" data-t="sub">Введите трату за 5 секунд. AIFA сама всё посчитает.</p>
     <div class="cta"><a class="btn signup" data-outside href="#" data-t="go">Начать бесплатно</a>
-      <p class="fine"><span data-t="fine">3 дня бесплатно.</span> <a class="demo" href="#" data-t="demo">Демо</a></p></div>
+      <p class="fine"><span data-t="fine">7 дней бесплатно.</span></p>
+    <div class="stores">
+      <span class="store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="soonA">Скоро в</small> <b data-t="appst">App Store</b></span></span>
+      <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.6v16.8c0 .5.5.8.9.6l14.1-8.4c.4-.2.4-.8 0-1L6.4 3c-.4-.2-.9.1-.9.6z"/><path d="M5.8 3.4 15 12l-9.2 8.6M12.2 9.4l3.6 2.6M12.2 14.6l3.6-2.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="soonG">Скоро в</small> <b data-t="gplay">Google Play</b></span></span>
+      <a class="store tg tgapp" href="https://t.me/aifafinancebot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 4.2 2.9 11.2c-.6.2-.6 1.1 0 1.3l4.5 1.5 1.7 5.4c.2.6.9.8 1.4.4l2.5-2.1 4.6 3.4c.5.4 1.3.1 1.4-.5L22 5.1c.1-.6-.5-1.1-1-.9z"/><path d="m7.4 14 9.8-6.6-7.3 7.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="nowT">Уже в</small> <b data-t="tgN">Telegram</b></span></a>
+    </div></div>
     <div class="ph"><img id="shot" src="shots/home-ru.webp" alt="" width="640" height="1385"></div>
   </div>
 
@@ -268,7 +329,7 @@ footer a.ftfaq:hover{border-color:currentColor}
 
   <div class="t t-stmt center"><p class="big">Kaspi<br>Halyk</p><p class="cap" data-t="stmtC">и другие банки: выписка PDF или Excel</p></div>
 
-  <div class="t t-free center"><p class="big" data-t="freeB">3 дня</p><p class="cap" data-t="freeC">всё бесплатно</p></div>
+  <div class="t t-free center"><p class="big" data-t="freeB">7 дней</p><p class="cap" data-t="freeC">всё бесплатно</p></div>
 
   <div class="t t-debt center"><p class="am">70&nbsp;000&nbsp;₸</p><b data-t="debt">Долги и кредиты</b><p class="cap" data-t="debtC">кто кому должен и когда платёж</p></div>
 
@@ -281,12 +342,44 @@ footer a.ftfaq:hover{border-color:currentColor}
       <div class="ok" data-t="n2">Записано: Продукты −4 200 ₸</div>
     </div>
   </div>
+
+  <div class="t t-fam">
+    <div class="txt"><h2 data-t="famH">Общий бюджет для пары и семьи</h2><p class="cap" data-t="famC">Каждый записывает у себя, а общие траты видят все: кто сколько потратил и кто кому должен. Кошельки и остальное остаются личными</p></div>
+    <div class="notif">
+      <div><small data-t="famM">Потрачено вместе за ноябрь</small><span><b class="nw">249&nbsp;000&nbsp;₸</b> <span data-t="famOf">из</span> <span class="nw">300&nbsp;000&nbsp;₸</span></span></div>
+      <div><small data-t="famD">Кто кому должен</small><span>Алия → Ержан <b class="nw">17&nbsp;500&nbsp;₸</b></span></div>
+    </div>
+  </div>
+
+  <div class="t t-lim t-plan">
+    <div class="txt"><h2 data-t="limH">Лимиты на месяц</h2><p class="cap" data-t="limC">AIFA предупредит на 80% и на 100%</p></div>
+    <div class="bar">
+      <div class="row"><b data-t="limN">Еда</b><span>65&nbsp;000 / 80&nbsp;000&nbsp;₸</span></div>
+      <div class="track"><i style="width:81%"></i></div>
+      <div class="note" data-t="limL">Осталось 15&nbsp;000&nbsp;₸ до конца месяца</div>
+    </div>
+  </div>
+
+  <div class="t t-goal t-plan">
+    <div class="txt"><h2 data-t="goalH">Копилки</h2><p class="cap" data-t="goalC">«на телефон 400 000 к марту»</p></div>
+    <div class="bar">
+      <div class="row"><b data-t="goalN">Телефон</b><span>120&nbsp;000 / 400&nbsp;000&nbsp;₸</span></div>
+      <div class="track"><i style="width:30%;background:var(--ring2)"></i></div>
+      <div class="note" data-t="goalL">Откладывайте по 70&nbsp;000&nbsp;₸ в месяц</div>
+    </div>
+  </div>
 </main>
 
 <section class="final">
   <h2 data-t="fin">Начните с одной траты.</h2>
-  <div class="cta"><a class="btn signup" data-outside href="#" data-t="go">Начать бесплатно</a><p class="fine" data-t="fine">3 дня бесплатно.</p></div>
+  <div class="cta"><a class="btn signup" data-outside href="#" data-t="go">Начать бесплатно</a><p class="fine" data-t="fine">7 дней бесплатно.</p>
+    <div class="stores">
+      <span class="store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="soonA">Скоро в</small> <b data-t="appst">App Store</b></span></span>
+      <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.6v16.8c0 .5.5.8.9.6l14.1-8.4c.4-.2.4-.8 0-1L6.4 3c-.4-.2-.9.1-.9.6z"/><path d="M5.8 3.4 15 12l-9.2 8.6M12.2 9.4l3.6 2.6M12.2 14.6l3.6-2.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="soonG">Скоро в</small> <b data-t="gplay">Google Play</b></span></span>
+      <a class="store tg tgapp" href="https://t.me/aifafinancebot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 4.2 2.9 11.2c-.6.2-.6 1.1 0 1.3l4.5 1.5 1.7 5.4c.2.6.9.8 1.4.4l2.5-2.1 4.6 3.4c.5.4 1.3.1 1.4-.5L22 5.1c.1-.6-.5-1.1-1-.9z"/><path d="m7.4 14 9.8-6.6-7.3 7.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="nowT">Уже в</small> <b data-t="tgN">Telegram</b></span></a>
+    </div></div>
 </section>
+<div class="dock" id="dock" aria-hidden="true"><a class="btn signup" data-outside href="#" data-t="go" tabindex="-1">Начать бесплатно</a></div>
 <footer><span>© AIFA</span><span>Telegram: <a href="https://t.me/mcsombie" target="_blank" rel="noopener">@mcsombie</a></span><span>Email: <a href="mailto:aifa.finance.app@gmail.com">aifa.finance.app@gmail.com</a></span><span><a class="ftfaq" href="faq.html" data-t="faq">Частые вопросы</a></span><span><a href="support.html" data-t="sup">Поддержка</a></span><span><a href="privacy.html" data-t="priv">Политика конфиденциальности</a></span></footer>
 
 <script>
@@ -294,35 +387,47 @@ footer a.ftfaq:hover{border-color:currentColor}
 'use strict';
 var STR = {
  ru:{h1a:'Учёт денег', h1b:'одной фразой.', sub:'Введите трату за 5 секунд. AIFA сама всё посчитает.',
-     go:'Начать бесплатно', go2:'Начать', fine:'3 дня бесплатно.', demo:'Демо',
+     go:'Начать бесплатно', go2:'Начать', fine:'7 дней бесплатно.',
      chatH:'Пишете как другу', chatC:'AIFA сама понимает, что, сколько и на что',
      m1:'кофе 1500', m2:'такси 2300 и обед 3500', recd:'✓ Записано', r1:'Кофе', r2:'Такси', r3:'Обед',
      voice:'Голосом', voiceC:'скажите, и записано', langC:'понимает три языка',
      ringT:'за октябрь', ringH:'Весь месяц на&nbsp;одном экране', c1:'Продукты', c2:'Еда вне дома', c3:'Такси', c4:'Другое',
      rcpt:'Чек или QR', rcptC:'сфотографируйте, и покупки разобраны', stmtC:'и другие банки: выписка PDF или Excel',
-     freeB:'3 дня', freeC:'всё бесплатно', debt:'Долги и кредиты', debtC:'кто кому должен и когда платёж',
+     freeB:'7 дней', freeC:'всё бесплатно', debt:'Долги и кредиты', debtC:'кто кому должен и когда платёж',
+     limH:'Лимиты на месяц', limC:'AIFA предупредит на 80% и на 100%', limN:'Еда', limL:'Осталось 15&nbsp;000&nbsp;₸ до конца месяца',
+     goalH:'Копилки', goalC:'«на телефон 400 000 к марту»', goalN:'Телефон', goalL:'Откладывайте по 70&nbsp;000&nbsp;₸ в месяц',
      curC:'кошельки в любой валюте', autoH:'Покупки записываются сами', autoC:'Оплатили картой, и AIFA уже записала трату',
-     n1:'Покупка <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Записано: Продукты <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'Как поставить AIFA иконкой на телефон', faq:'FAQ · Частые вопросы', sup:'Поддержка', priv:'Политика конфиденциальности', fin:'Начните с одной траты.'},
+     famH:'Общий бюджет для пары и семьи', famC:'Каждый записывает у себя, а общие траты видят все: кто сколько потратил и кто кому должен. Кошельки и остальное остаются личными', famM:'Потрачено вместе за ноябрь', famOf:'из', famD:'Кто кому должен',
+     n1:'Покупка <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Записано: Продукты <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'Как поставить AIFA иконкой на телефон', faq:'FAQ · Частые вопросы', sup:'Поддержка', priv:'Политика конфиденциальности', fin:'Начните с одной траты.',
+     soonA:'Скоро в', appst:'App Store', soonG:'Скоро в', gplay:'Google Play', nowT:'Уже в', tgN:'Telegram'},
  kk:{h1a:'Ақша есебі', h1b:'бір сөйлеммен.', sub:'Шығысты 5 секундта енгізіңіз. Қалғанын AIFA өзі есептейді.',
-     go:'Тегін бастау', go2:'Бастау', fine:'3 күн тегін.', demo:'Демо',
+     go:'Тегін бастау', go2:'Бастау', fine:'7 күн тегін.',
      chatH:'Досыңызға жазғандай', chatC:'AIFA не, қанша және неге екенін өзі түсінеді',
      m1:'кофе 1500', m2:'такси 2300 және түскі ас 3500', recd:'✓ Жазылды', r1:'Кофе', r2:'Такси', r3:'Түскі ас',
      voice:'Дауыспен', voiceC:'айтыңыз, жазылды', langC:'үш тілді түсінеді',
      ringT:'қазан', ringH:'Бүкіл ай бір экранда', c1:'Азық-түлік', c2:'Кафе', c3:'Такси', c4:'Басқа',
      rcpt:'Чек не QR', rcptC:'суретке түсіріңіз, сатып алулар бөлінеді', stmtC:'және басқа банктер: PDF не Excel үзінді',
-     freeB:'3 күн', freeC:'бәрі тегін', debt:'Қарыздар мен несиелер', debtC:'кім кімге қарыз, төлем қашан',
+     freeB:'7 күн', freeC:'бәрі тегін', debt:'Қарыздар мен несиелер', debtC:'кім кімге қарыз, төлем қашан',
+     limH:'Айлық лимиттер', limC:'AIFA 80% және 100%-да ескертеді', limN:'Тамақ', limL:'Ай соңына дейін 15&nbsp;000&nbsp;₸ қалды',
+     goalH:'Жинақтар', goalC:'«наурызға дейін телефонға 400 000»', goalN:'Телефон', goalL:'Айына 70&nbsp;000&nbsp;₸ салыңыз',
      curC:'кез келген валютадағы әмияндар', autoH:'Сатып алулар өзі жазылады', autoC:'Картамен төледіңіз, AIFA шығысты бірден жазды',
-     n1:'Сатып алу <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Жазылды: Азық-түлік <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'AIFA-ны телефонға белгіше ретінде қалай қою керек', faq:'FAQ · Жиі сұрақтар', sup:'Қолдау', priv:'Құпиялылық саясаты', fin:'Бір шығыстан бастаңыз.'},
+     famH:'Жұп пен отбасыға ортақ бюджет', famC:'Әркім өзінде жазады, ал ортақ шығындарды бәрі көреді: кім қанша жұмсады және кім кімге қарыз. Әмияндар мен қалғаны жеке қалады', famM:'Қарашада бірге жұмсалды', famOf:'/', famD:'Кім кімге қарыз',
+     n1:'Сатып алу <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Жазылды: Азық-түлік <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'AIFA-ны телефонға белгіше ретінде қалай қою керек', faq:'FAQ · Жиі сұрақтар', sup:'Қолдау', priv:'Құпиялылық саясаты', fin:'Бір шығыстан бастаңыз.',
+     soonA:'Жақында', appst:'App Store-да', soonG:'Жақында', gplay:'Google Play-де', nowT:'Қазір', tgN:'Telegram-да'},
  en:{h1a:'Track money', h1b:'in one phrase.', sub:'Add a spend in 5 seconds. AIFA does the maths.',
-     go:'Start for free', go2:'Start', fine:'3 days free.', demo:'Demo',
+     go:'Start for free', go2:'Start', fine:'7 days free.',
      chatH:'Text it like to a friend', chatC:'AIFA works out what, how much and on what',
      m1:'coffee 1500', m2:'taxi 2300 and lunch 3500', recd:'✓ Recorded', r1:'Coffee', r2:'Taxi', r3:'Lunch',
      voice:'By voice', voiceC:'say it, it’s recorded', langC:'understands three languages',
      ringT:'October', ringH:'Your whole month on one screen', c1:'Groceries', c2:'Eating out', c3:'Taxi', c4:'Other',
      rcpt:'Receipt or QR', rcptC:'snap it, the items are sorted', stmtC:'and other banks: PDF or Excel statements',
-     freeB:'3 days', freeC:'everything free', debt:'Debts and loans', debtC:'who owes whom and when to pay',
+     freeB:'7 days', freeC:'everything free', debt:'Debts and loans', debtC:'who owes whom and when to pay',
+     limH:'Monthly limits', limC:'AIFA warns you at 80% and at 100%', limN:'Food', limL:'15&nbsp;000&nbsp;₸ left until the end of the month',
+     goalH:'Savings', goalC:'“save 400k for a phone by March”', goalN:'Phone', goalL:'Put aside 70&nbsp;000&nbsp;₸ a month',
      curC:'wallets in any currency', autoH:'Purchases record themselves', autoC:'Paid by card, and AIFA has already recorded it',
-     n1:'Purchase <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Recorded: Groceries <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'How to put AIFA on your phone as an icon', faq:'FAQ', sup:'Support', priv:'Privacy Policy', fin:'Start with one spend.'}
+     famH:'A shared budget for couples and families', famC:'Everyone records on their own phone, and shared spending is seen by all: who spent what and who owes whom. Wallets and the rest stay private', famM:'Spent together in November', famOf:'of', famD:'Who owes whom',
+     n1:'Purchase <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Recorded: Groceries <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'How to put AIFA on your phone as an icon', faq:'FAQ', sup:'Support', priv:'Privacy Policy', fin:'Start with one spend.',
+     soonA:'Coming soon to', appst:'App Store', soonG:'Coming soon to', gplay:'Google Play', nowT:'Now on', tgN:'Telegram'}
 };
 var APP='https://manmanpoove.github.io/AIFA-app/lite/';
 var API = /(^|\.)tail7106db\.ts\.net$/.test(location.hostname) ? '/api/v1' : 'https://aifa.tail7106db.ts.net/api/v1';
@@ -349,7 +454,15 @@ var VISITOR = (function(){
 // visitor here), so the short-path test is over: no variant, «F» to the app.
 var FORCED = true;
 var VARIANT = '';
-var INTERNAL = store('aifa_internal') === '1';
+// ?internal=1 marks the team's own browser (index.html does the same); the
+// page also opens on GitHub Pages, whose storage is separate, so it is read
+// here too.
+var INTERNAL = (function(){
+  var v = q.get('internal');
+  if (v === '1') store('aifa_internal', '1');
+  if (v === '0') try { localStorage.removeItem('aifa_internal'); } catch (e) {}
+  return store('aifa_internal') === '1';
+})();
 
 function beacon(kind, extra){
   var body = {src: SRC, visitor: VISITOR, kind: kind, variant: VARIANT, internal: INTERNAL};
@@ -378,28 +491,96 @@ document.addEventListener('visibilitychange', function(){
   else shownAt = Date.now();
 });
 
-function tail(l){ return '&lang=' + l + '&src=' + encodeURIComponent(SRC) + '&vid=' + VISITOR + '&ab=' + (FORCED ? 'F' : 'B'); }
-document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('click', function(){ beacon('click_signup'); }); });
-document.querySelectorAll('.demo').forEach(function(a){ a.addEventListener('click', function(){ beacon('click_demo'); }); });
+// Meta (Facebook/Instagram) pixel (Maksat, 2026-11-28): off while the id is
+// empty; put the same id in app/web/index.html, which sends
+// «CompleteRegistration» when the account is made. The ad click's fbclid is
+// passed on to the app in the link, so the app's pixel ties that sign-up to
+// the ad even though the app lives on another site.
+var META_PIXEL_ID = '';
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+function px(name){ try { if (window.fbq) fbq('trackCustom', name); } catch (e) {} }
+var FBCLID = (function(){
+  var v = (q.get('fbclid') || '').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 300);
+  if (v) { store('aifa_fbclid', JSON.stringify({v: v, t: Date.now()})); return v; }
+  try { var kept = JSON.parse(store('aifa_fbclid') || 'null'); if (kept && Date.now() - kept.t < 7 * 864e5) return kept.v; } catch (e) {}
+  return '';
+})();
+function tail(l){ return '&lang=' + l + '&src=' + encodeURIComponent(SRC) + '&vid=' + VISITOR + '&ab=' + (FORCED ? 'F' : 'B') + (FBCLID ? '&fbclid=' + FBCLID : ''); }
+document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('click', function(){ beacon('click_signup'); px('StartSignup'); }); });
+// Warm the app up while the page is read (Maksat, 2026-11-28: after
+// «Начать бесплатно» the app took 10-14 s on phones). Browsers keep a
+// separate cache per site, so this only pays off when the page and the app
+// share one (this page's copy on manmanpoove.github.io/AIFA-app/site/): then
+// the 3.7 MB of engine and code are already on the phone when the button is
+// pressed. On another site the bytes could not be reused, so nothing is
+// fetched; nor when the visitor asked the browser to save data.
+(function(){
+  var app; try { app = new URL(APP); } catch (e) { return; }
+  if (app.hostname !== location.hostname) return;
+  var c = navigator.connection || {};
+  if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
+  function go(){
+    var ua = navigator.userAgent;
+    var blink = navigator.vendor === 'Google Inc.' || ua.indexOf('Edg/') >= 0;
+    var chromium = blink && typeof ImageDecoder !== 'undefined' &&
+        typeof Intl.v8BreakIterator !== 'undefined' && typeof Intl.Segmenter !== 'undefined';
+    var ck = chromium ? 'canvaskit/chromium/' : 'canvaskit/';
+    // The same list (and the same cors mode) as the app's own preloads in
+    // app/web/index.html, so the app finds them in the cache.
+    [['flutter_bootstrap.js', 0], ['main.dart.js', 0], [ck + 'canvaskit.js', 1], [ck + 'canvaskit.wasm', 1],
+     ['assets/assets/fonts/Onest-Regular.ttf', 1], ['assets/assets/fonts/Onest-Medium.ttf', 1],
+     ['assets/assets/fonts/Onest-SemiBold.ttf', 1], ['assets/assets/fonts/Onest-Bold.ttf', 1],
+     ['assets/assets/fonts/AifaTenge-Regular.ttf', 1], ['assets/assets/fonts/AifaTenge-Medium.ttf', 1],
+     ['assets/assets/fonts/AifaTenge-SemiBold.ttf', 1], ['assets/assets/fonts/AifaTenge-Bold.ttf', 1],
+     ['assets/fonts/MaterialIcons-Regular.otf', 1], ['assets/FontManifest.json', 1]].forEach(function(f){
+      var l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = APP + f[0];
+      if (f[1]) l.crossOrigin = 'anonymous';
+      document.head.appendChild(l);
+    });
+  }
+  // After the page itself is in, so the first screen is not slowed down.
+  function later(){ setTimeout(go, 1200); }
+  if (document.readyState === 'complete') later(); else addEventListener('load', later);
+})();
+// «Уже в Telegram» opens the Mini App with the channel label: Telegram hands
+// startapp=<src> to the app as start_param inside its signed launch data, and
+// the server files the new account under that label instead of plain
+// «telegram» (backend/internal/auth/handler.go, telegramSignIn).
+document.querySelectorAll('.tgapp').forEach(function(a){
+  a.href = 'https://t.me/aifafinancebot?startapp=' + encodeURIComponent(SRC);
+  a.addEventListener('click', function(){ beacon('click_tg'); px('OpenTelegram'); });
+});
 
 function setLang(l){
   if(!STR[l]) l='ru'; var s=STR[l];
   document.documentElement.lang=l;
   document.querySelectorAll('[data-t]').forEach(function(n){ if(s[n.dataset.t]!=null) n.innerHTML=s[n.dataset.t]; });
   document.querySelectorAll('#langsw button').forEach(function(b){ b.classList.toggle('on', b.dataset.l===l); });
-  document.querySelectorAll('.signup').forEach(function(a){ a.href=APP+'?signup=1'+tail(l); a.target='_blank'; a.rel='noopener'; });
-  document.querySelectorAll('.demo').forEach(function(a){ a.href=APP+'?demo=1'+tail(l); a.target='_blank'; a.rel='noopener'; });
+  // Same tab (Maksat, 2026-11-28): a new tab left the landing behind and,
+  // in Instagram/TikTok's browser, opened a second window for nothing.
+  document.querySelectorAll('.signup').forEach(function(a){ a.href=APP+'?signup=1'+tail(l); a.removeAttribute('target'); a.removeAttribute('rel'); });
   document.getElementById('shot').src='shots/home-'+l+'.webp';
   store('aifa-lang', l);
 }
 document.querySelectorAll('#langsw button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.dataset.l); }); });
-// Theme: dark is variant D (main tile inside the grid), light is variant E
+// Theme: dark and light both put the main message and «Начать бесплатно»
+// above the grid (Maksat, 2026-11-11); before, dark had it as the centre tile.
+// Was: dark is variant D (main tile inside the grid), light is variant E
 // (light colours, main message above the grid). Dark unless the visitor
 // picked light before or ?theme=light is in the link.
 var TH={ru:['Светлая тема','Тёмная тема'],kk:['Ашық тақырып','Қараңғы тақырып'],en:['Light theme','Dark theme']};
 function setTheme(t){
   var light=t==='light';
-  document.documentElement.className=light?'light top':'dark';
+  document.documentElement.className=light?'light top':'dark top';
   var l=document.documentElement.lang; document.getElementById('theme').setAttribute('aria-label',(TH[l]||TH.ru)[light?1:0]);
   document.querySelector('meta[name=theme-color]').content=light?'#ECE9E3':'#0B0A09';
   try{ localStorage.setItem('aifa-theme', light?'light':'dark'); }catch(e){}
@@ -412,6 +593,17 @@ if (!start) {
   start = /^kk/i.test(nl) ? 'kk' : (!nl || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(nl)) ? 'ru' : 'en';
 }
 setLang(start);
+// The bottom button on phones: shown while no other «Начать бесплатно» is on screen.
+(function(){
+  var dock=document.getElementById('dock'); if(!dock||!('IntersectionObserver' in window)) return;
+  var seen=new Set();
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    var on=seen.size===0 && scrollY>40; dock.classList.toggle('on',on); dock.setAttribute('aria-hidden',on?'false':'true');
+    dock.querySelector('a').tabIndex=on?0:-1;
+  });
+  document.querySelectorAll('.tophero .btn, .t-hero .btn, .final .btn').forEach(function(b){ io.observe(b); });
+})();
 setTheme(th==='light'?'light':'dark');
 })();
 </script>
