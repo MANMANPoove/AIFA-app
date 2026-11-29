@@ -8,7 +8,14 @@
    leave by hand (the «•••» menu, or the copied link) or to go on here and
    register with an e-mail, which works everywhere.
 
-   The same detection lives in the app: app/lib/core/in_app_browser.dart. */
+   The same detection lives in the app: app/lib/core/in_app_browser.dart.
+
+   No sign-up button carries `data-outside` any more (Maksat, 2026-11-29: from
+   Instagram ads both people who tapped «Начать бесплатно» left while Chrome
+   or Safari loaded the app from nothing). The app now opens right here, in
+   the in-app browser, from the cache the landing filled; there it offers
+   e-mail and password and points Google users to the real browser itself
+   (features/auth/presentation/in_app_notice.dart). */
 (function () {
   'use strict';
   var ua = navigator.userAgent || '';

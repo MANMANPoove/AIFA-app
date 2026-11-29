@@ -36,7 +36,7 @@ try{
 <meta name="description" content="AIFA: учёт личных финансов. Напишите «кофе 1500» на русском, казахском или английском, и трата записана.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23F4F1EB'/%3E%3Cpath d='M50 22A28 28 0 1 1 25.75 36' fill='none' stroke='%231C1917' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='25.75' cy='36' r='11' fill='%23B59877'/%3E%3C/svg%3E">
-<style>@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/Onest-Regular.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/Onest-Medium.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/Onest-SemiBold.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url(fonts/Onest-Bold.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:800;font-display:swap;src:url(fonts/Onest-Bold.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/JetBrainsMono-Regular.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/JetBrainsMono-Medium.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(fonts/JetBrainsMono-SemiBold.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/JetBrainsMono-Bold.ttf) format("truetype")}</style>
+<style>@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/Onest-Regular.woff2) format("woff2"),url(fonts/Onest-Regular.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/Onest-Medium.woff2) format("woff2"),url(fonts/Onest-Medium.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/Onest-SemiBold.woff2) format("woff2"),url(fonts/Onest-SemiBold.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url(fonts/Onest-Bold.woff2) format("woff2"),url(fonts/Onest-Bold.ttf) format("truetype")}@font-face{font-family:"Onest";font-weight:800;font-display:swap;src:url(fonts/Onest-Bold.woff2) format("woff2"),url(fonts/Onest-Bold.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/JetBrainsMono-Regular.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/JetBrainsMono-Medium.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(fonts/JetBrainsMono-SemiBold.ttf) format("truetype")}@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/JetBrainsMono-Bold.ttf) format("truetype")}</style>
 <style>
 /* Layout concept: the app's two grounds, alternating. The assistant talks on
    the dark ground, your money settles on the ivory one, as in the app itself.
@@ -840,7 +840,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
       <i aria-hidden="true"></i>
       <button type="button" data-l="ru" class="on" lang="ru">RU</button><button type="button" data-l="kk" lang="kk">ҚАЗ</button><button type="button" data-l="en" lang="en">EN</button>
     </div>
-    <a class="btn btn--sm magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup" data-outside data-i18n="cta.signup">Создать аккаунт</a>
+    <a class="btn btn--sm magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup" data-i18n="cta.signup">Создать аккаунт</a>
   </div>
 </header>
 
@@ -865,7 +865,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
         <div class="res" id="res" aria-live="polite"></div>
       </div>
       <div class="hero-cta">
-        <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup" data-outside><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup"><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
       </div>
       <p class="cta-note" data-i18n="cta.note">Регистрация за минуту, 7 дней всё бесплатно.</p>
     </div>
@@ -1187,7 +1187,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
           <li><svg><use href="#i-check"/></svg><span data-i18n="pr.f3">Автозапись покупок, чеки, выписки и чат</span></li>
           <li><svg><use href="#i-check"/></svg><span data-i18n="pr.f4">Отчёт в Excel</span></li>
         </ul>
-        <a class="btn btn--line" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup" data-outside><span data-i18n="cta.signup">Создать аккаунт</span></a>
+        <a class="btn btn--line" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup"><span data-i18n="cta.signup">Создать аккаунт</span></a>
       </article>
       <article class="tier hot rv" style="--d:.08s">
         <p class="tag" data-i18n="pr.t2">Подписка</p>
@@ -1201,7 +1201,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
           <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p4">Аналитика за любой период</span></li>
           <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p5">Новые функции по мере выхода</span></li>
         </ul>
-        <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup" data-outside><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup"><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
         <p class="fine" data-i18n="pr.fine">Подписку можно отменить в любой момент.</p>
       </article>
     </div>
@@ -1249,7 +1249,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
     <h2 class="rv" data-i18n="fn.h">Попробуйте сами</h2>
     <p class="lede rv" data-i18n="fn.p">Создайте аккаунт за минуту: первые 7 дней всё бесплатно.</p>
     <div class="hero-cta rv">
-      <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup" data-outside><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup"><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
     </div>
     <p class="inst rv"><a href="install.html" data-i18n="cta.inst">Как поставить AIFA иконкой на телефон или компьютер</a></p>
     <div class="ask rv" id="contacts">

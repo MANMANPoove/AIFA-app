@@ -24,10 +24,10 @@
    on <html> picks the look: dark (ink + bronze), light (ivory + ink) or
    color (dark with one colour accent per tile); .top moves the main
    message out of the grid to a hero above it. */
-@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/Onest-Regular.ttf) format("truetype")}
-@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/Onest-Medium.ttf) format("truetype")}
-@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/Onest-SemiBold.ttf) format("truetype")}
-@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url(fonts/Onest-Bold.ttf) format("truetype")}
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(fonts/Onest-Regular.woff2) format("woff2"),url(fonts/Onest-Regular.ttf) format("truetype")}
+@font-face{font-family:"Onest";font-weight:500;font-display:swap;src:url(fonts/Onest-Medium.woff2) format("woff2"),url(fonts/Onest-Medium.ttf) format("truetype")}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(fonts/Onest-SemiBold.woff2) format("woff2"),url(fonts/Onest-SemiBold.ttf) format("truetype")}
+@font-face{font-family:"Onest";font-weight:700;font-display:swap;src:url(fonts/Onest-Bold.woff2) format("woff2"),url(fonts/Onest-Bold.ttf) format("truetype")}
 :root{
   --bg:#0B0A09; --tile:#1A1816; --tile2:#221F1C; --on:#F7F3EE; --soft:#8F8A83; --hair:rgba(247,243,238,.08);
   --btn:#F7F3EE; --btn-on:#141210;
@@ -259,13 +259,13 @@ footer a.ftfaq:hover{border-color:currentColor}
   <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22A28 28 0 1 1 25.75 36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="25.75" cy="36" r="11" fill="#B59877"/></svg>AIFA</span>
   <div class="langsw" id="langsw"><button data-l="ru" class="on">RU</button><button data-l="kk">KZ</button><button data-l="en">EN</button></div>
   <button class="theme" id="theme" type="button" aria-label="Светлая тема"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-  <a class="mini signup" data-outside href="#" data-t="go2">Начать</a>
+  <a class="mini signup" href="#" data-t="go2">Начать</a>
 </div></nav>
 
 <header class="tophero">
   <h1><span data-t="h1a">Учёт денег</span><br><span class="grad" data-t="h1b">одной фразой.</span></h1>
   <p class="sub" data-t="sub">Введите трату за 5 секунд. AIFA сама всё посчитает.</p>
-  <div class="cta"><a class="btn signup" data-outside href="#" data-t="go">Начать бесплатно</a>
+  <div class="cta"><a class="btn signup" href="#" data-t="go">Начать бесплатно</a>
     <p class="fine"><span data-t="fine">7 дней бесплатно.</span></p>
     <div class="stores">
       <span class="store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="soonA">Скоро в</small> <b data-t="appst">App Store</b></span></span>
@@ -278,7 +278,7 @@ footer a.ftfaq:hover{border-color:currentColor}
   <div class="t t-hero">
     <h1><span data-t="h1a">Учёт денег</span><br><span class="grad" data-t="h1b">одной фразой.</span></h1>
     <p class="sub" data-t="sub">Введите трату за 5 секунд. AIFA сама всё посчитает.</p>
-    <div class="cta"><a class="btn signup" data-outside href="#" data-t="go">Начать бесплатно</a>
+    <div class="cta"><a class="btn signup" href="#" data-t="go">Начать бесплатно</a>
       <p class="fine"><span data-t="fine">7 дней бесплатно.</span></p>
     <div class="stores">
       <span class="store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="soonA">Скоро в</small> <b data-t="appst">App Store</b></span></span>
@@ -372,14 +372,14 @@ footer a.ftfaq:hover{border-color:currentColor}
 
 <section class="final">
   <h2 data-t="fin">Начните с одной траты.</h2>
-  <div class="cta"><a class="btn signup" data-outside href="#" data-t="go">Начать бесплатно</a><p class="fine" data-t="fine">7 дней бесплатно.</p>
+  <div class="cta"><a class="btn signup" href="#" data-t="go">Начать бесплатно</a><p class="fine" data-t="fine">7 дней бесплатно.</p>
     <div class="stores">
       <span class="store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="soonA">Скоро в</small> <b data-t="appst">App Store</b></span></span>
       <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.6v16.8c0 .5.5.8.9.6l14.1-8.4c.4-.2.4-.8 0-1L6.4 3c-.4-.2-.9.1-.9.6z"/><path d="M5.8 3.4 15 12l-9.2 8.6M12.2 9.4l3.6 2.6M12.2 14.6l3.6-2.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="soonG">Скоро в</small> <b data-t="gplay">Google Play</b></span></span>
       <a class="store tg tgapp" href="https://t.me/aifafinancebot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21 4.2 2.9 11.2c-.6.2-.6 1.1 0 1.3l4.5 1.5 1.7 5.4c.2.6.9.8 1.4.4l2.5-2.1 4.6 3.4c.5.4 1.3.1 1.4-.5L22 5.1c.1-.6-.5-1.1-1-.9z"/><path d="m7.4 14 9.8-6.6-7.3 7.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="nowT">Уже в</small> <b data-t="tgN">Telegram</b></span></a>
     </div></div>
 </section>
-<div class="dock" id="dock" aria-hidden="true"><a class="btn signup" data-outside href="#" data-t="go" tabindex="-1">Начать бесплатно</a></div>
+<div class="dock" id="dock" aria-hidden="true"><a class="btn signup" href="#" data-t="go" tabindex="-1">Начать бесплатно</a></div>
 <footer><span>© AIFA</span><span>Telegram: <a href="https://t.me/mcsombie" target="_blank" rel="noopener">@mcsombie</a></span><span>Email: <a href="mailto:aifa.finance.app@gmail.com">aifa.finance.app@gmail.com</a></span><span><a class="ftfaq" href="faq.html" data-t="faq">Частые вопросы</a></span><span><a href="support.html" data-t="sup">Поддержка</a></span><span><a href="privacy.html" data-t="priv">Политика конфиденциальности</a></span></footer>
 
 <script>
@@ -535,17 +535,33 @@ document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('cl
     var ck = chromium ? 'canvaskit/chromium/' : 'canvaskit/';
     // The same list (and the same cors mode) as the app's own preloads in
     // app/web/index.html, so the app finds them in the cache.
-    [['flutter_bootstrap.js', 0], ['main.dart.js', 0], [ck + 'canvaskit.js', 1], [ck + 'canvaskit.wasm', 1],
+    var files = [['flutter_bootstrap.js', 0], ['main.dart.js', 0], [ck + 'canvaskit.js', 1], [ck + 'canvaskit.wasm', 1],
      ['assets/assets/fonts/Onest-Regular.ttf', 1], ['assets/assets/fonts/Onest-Medium.ttf', 1],
      ['assets/assets/fonts/Onest-SemiBold.ttf', 1], ['assets/assets/fonts/Onest-Bold.ttf', 1],
      ['assets/assets/fonts/AifaTenge-Regular.ttf', 1], ['assets/assets/fonts/AifaTenge-Medium.ttf', 1],
      ['assets/assets/fonts/AifaTenge-SemiBold.ttf', 1], ['assets/assets/fonts/AifaTenge-Bold.ttf', 1],
-     ['assets/fonts/MaterialIcons-Regular.otf', 1], ['assets/FontManifest.json', 1]].forEach(function(f){
-      var l = document.createElement('link');
-      l.rel = 'prefetch'; l.href = APP + f[0];
-      if (f[1]) l.crossOrigin = 'anonymous';
-      document.head.appendChild(l);
-    });
+     ['assets/fonts/MaterialIcons-Regular.otf', 1], ['assets/FontManifest.json', 1]];
+    var probe = document.createElement('link');
+    if (probe.relList && probe.relList.supports && probe.relList.supports('prefetch')) {
+      files.forEach(function(f){
+        var l = document.createElement('link');
+        l.rel = 'prefetch'; l.href = APP + f[0];
+        if (f[1]) l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      });
+      return;
+    }
+    // Safari and every iPhone browser, Instagram's included, ignore
+    // rel=prefetch; a plain fetch fills the same cache. One file at a time,
+    // so the page itself stays quick to scroll.
+    if (!window.fetch) return;
+    (function next(i){
+      if (i >= files.length) return;
+      fetch(APP + files[i][0], {credentials: 'same-origin'})
+        .then(function(r){ return r.arrayBuffer(); })
+        .catch(function(){})
+        .then(function(){ next(i + 1); });
+    })(0);
   }
   // After the page itself is in, so the first screen is not slowed down.
   function later(){ setTimeout(go, 1200); }
