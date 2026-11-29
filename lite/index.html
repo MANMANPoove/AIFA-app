@@ -201,6 +201,59 @@
     window.__aifaBootPush = function (entry) { window.__aifaBoot.push(entry); };
   </script>
   <script>
+    // The app page's own steps for admin «Источники → Воронка по шагам»
+    // (Maksat, 2026-11-29: 2 of 57 ad visitors pressed «Создать аккаунт»
+    // and nobody registered, with nothing to say where they stopped). With
+    // the landing browser's id: the page opened, the app painted its first
+    // screen and how long that took, or the visitor left / it failed while
+    // still loading. Only for a visit that came from the landing (?vid=, kept
+    // for this tab so a reload during the load still counts); nothing typed,
+    // nothing that names a person. Dart adds the form's steps
+    // (core/signup_funnel.dart).
+    (function () {
+      var q = new URLSearchParams(location.search);
+      function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+      var vid = q.get('vid') || '';
+      var src = (q.get('src') || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '').slice(0, 40);
+      if (/^[0-9a-z]{16,40}$/.test(vid)) { ss('aifa_funnel', vid + ' ' + src); }
+      else { var kept = (ss('aifa_funnel') || '').split(' '); vid = kept[0] || ''; src = kept[1] || ''; }
+      var host = location.hostname;
+      var off = !/^[0-9a-z]{16,40}$/.test(vid) || host === 'localhost' || host === '127.0.0.1';
+      var api = /(^|\.)tail7106db\.ts\.net$/.test(host) ? '/api/v1' : 'https://aifa.tail7106db.ts.net/api/v1';
+      var internal = false;
+      try { internal = localStorage.getItem('aifa_internal') === '1'; } catch (e) {}
+      var sent = {}, ready = false;
+      function ms() { return Math.max(0, Math.min(600000, Math.round(window.performance && performance.now ? performance.now() : 0))); }
+      function send(kind, detail) {
+        if (off) return;
+        var key = kind + ':' + (detail || '');
+        if (sent[key]) return;
+        sent[key] = 1;
+        try {
+          fetch(api + '/sources/hit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ src: src, visitor: vid, kind: kind, detail: detail || '', ms: ms(), internal: internal }) })
+            .catch(function () {});
+        } catch (e) {}
+      }
+      window.__aifaFunnel = send;
+      window.__aifaFunnelReady = function () { if (!ready) { ready = true; send('app_ready'); } };
+      send('app_page');
+      window.addEventListener('flutter-first-frame', window.__aifaFunnelReady);
+      document.addEventListener('visibilitychange', function () { if (document.hidden && !ready) send('app_leave'); });
+      window.addEventListener('pagehide', function () { if (!ready) send('app_leave'); });
+      // The app's own script that did not arrive (main.dart.js, the engine)
+      // or broke before the first screen. Not the pixel or an extension: an
+      // ad blocker stopping fbevents.js is not the app failing.
+      var own = /(main\.dart|flutter|canvaskit)[^/]*\.(js|mjs|wasm)/;
+      window.addEventListener('error', function (e) {
+        if (ready || !e) return;
+        var t = e.target;
+        if (t && t.tagName === 'SCRIPT') { if (own.test(t.src || '')) send('app_error', 'script'); return; }
+        if (own.test(e.filename || '')) send('app_error', 'js');
+      }, true);
+    })();
+  </script>
+  <script>
     (function () {
       var boot = document.getElementById('boot');
       if (!boot) return;
@@ -258,6 +311,7 @@
       }, 7000);
 
       function dismiss() {
+        if (window.__aifaFunnelReady) window.__aifaFunnelReady();
         pauseCountdown();
         clearInterval(creep);
         clearTimeout(slowTimer);
@@ -300,6 +354,7 @@
 
       function giveUp() {
         if (!document.getElementById('boot')) return;
+        if (window.__aifaFunnel) window.__aifaFunnel('app_error', 'timeout');
         clearInterval(creep);
         label.innerHTML = T.fail;
         var ring = boot.querySelector('.ring');

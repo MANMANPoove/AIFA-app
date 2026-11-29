@@ -480,9 +480,15 @@ beacon('start_view');
 // How long the page was looked at, once it is hidden (the tab closed or
 // left). The page fits one screen, so scroll is 100 unless it did not.
 var shownAt = Date.now(), maxScroll = 0;
+var scrollSent = {};
 function scrolled(){
   var h = document.documentElement.scrollHeight - innerHeight;
   maxScroll = Math.max(maxScroll, h <= 0 ? 100 : Math.round(scrollY / h * 100));
+  // «Долистал»: only on a phone where the page is taller than the screen,
+  // so a page that fits is not counted as read to the end.
+  if (h > 60) [50, 100].forEach(function(m){
+    if (maxScroll >= (m === 100 ? 95 : m) && !scrollSent[m]) { scrollSent[m] = 1; beacon('scroll', {detail: String(m)}); }
+  });
 }
 addEventListener('scroll', scrolled, {passive: true});
 scrolled();
@@ -515,6 +521,29 @@ var FBCLID = (function(){
 })();
 function tail(l){ return '&lang=' + l + '&src=' + encodeURIComponent(SRC) + '&vid=' + VISITOR + '&ab=' + (FORCED ? 'F' : 'B') + (FBCLID ? '&fbclid=' + FBCLID : ''); }
 document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('click', function(){ beacon('click_signup'); px('StartSignup'); }); });
+// Every other press too, with which button it was (Maksat, 2026-11-29:
+// «видеть каждое действие»): admin «Источники → Воронка по шагам». A name,
+// never text: signup_top / signup_1.., tg_1.., lang_kk, theme, faq, support…
+(function(){
+  function name(a){
+    var all = function(sel){ return Array.prototype.indexOf.call(document.querySelectorAll(sel), a) + 1; };
+    if (a.classList.contains('signup')) return a.classList.contains('mini') ? 'signup_top' : 'signup_' + all('.signup:not(.mini)');
+    if (a.classList.contains('tgapp')) return 'tg_' + all('.tgapp');
+    if (a.dataset.l) return 'lang_' + a.dataset.l;
+    if (a.id) return a.id;
+    var href = a.getAttribute('href') || '';
+    if (/^mailto:/.test(href)) return 'mail';
+    if (/t\.me\/mcsombie/.test(href)) return 'tg_support';
+    var m = href.match(/([a-z0-9_-]+)\.html/i);
+    return m ? m[1].toLowerCase() : (a.className.split(' ')[0] || a.tagName).toLowerCase();
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a, button') : null;
+    if (!a) return;
+    var n = String(name(a)).toLowerCase().replace(/[^a-z0-9_.-]+/g, '').slice(0, 40);
+    if (n) beacon('click', {detail: n});
+  }, true);
+})();
 // Warm the app up while the page is read (Maksat, 2026-11-28: after
 // «Начать бесплатно» the app took 10-14 s on phones). Browsers keep a
 // separate cache per site, so this only pays off when the page and the app
