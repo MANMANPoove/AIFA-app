@@ -566,12 +566,24 @@ if (ARM === 'tg') document.querySelectorAll('.cta .fine').forEach(function(f){
 });
 // Every other press too, with which button it was (Maksat, 2026-11-29:
 // «видеть каждое действие»): admin «Источники → Воронка по шагам». A name,
-// never text: signup_top / signup_1.., tg_1.., lang_kk, theme, faq, support…
+// never text: signup_hero, tg_final, altsignup_hero, lang_kk, theme, faq…
 (function(){
+  // The main buttons by where they sit, not by their order on the page
+  // (Maksat, 2026-11-30: «"создать аккаунт" №N ни о чем не говорит»):
+  // top bar, first screen, the old layout's hero tile, the bottom of the
+  // page, the bar pinned to the bottom of a phone's screen.
+  function spot(a){
+    if (a.classList.contains('mini')) return 'top';
+    if (a.closest('#dock')) return 'dock';
+    if (a.closest('.tophero')) return 'hero';
+    if (a.closest('.t-hero')) return 'tile';
+    if (a.closest('.final')) return 'final';
+    return 'page';
+  }
   function name(a){
-    var all = function(sel){ return Array.prototype.indexOf.call(document.querySelectorAll(sel), a) + 1; };
-    if (a.classList.contains('signup')) return a.classList.contains('mini') ? 'signup_top' : 'signup_' + all('.signup:not(.mini)');
-    if (a.classList.contains('tgapp')) return 'tg_' + all('.tgapp');
+    if (a.classList.contains('signup')) return 'signup_' + spot(a);
+    if (a.classList.contains('tgapp')) return 'tg_' + spot(a);
+    if (a.classList.contains('altsignup')) return 'altsignup_' + spot(a);
     if (a.dataset.l) return 'lang_' + a.dataset.l;
     if (a.id) return a.id;
     var href = a.getAttribute('href') || '';
