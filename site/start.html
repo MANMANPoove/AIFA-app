@@ -102,6 +102,12 @@ body,.t,.btn,.mini{transition:background-color .35s ease,color .35s ease}
 }
 .fine{font-size:.82rem;color:var(--soft)}
 .fine a{text-decoration:underline;text-underline-offset:3px}
+/* Meta ads A/B (Maksat, 2026-11-30): no «Скоро в App Store / Google Play»
+   (a dead end for someone who just tapped a reel) and no second Telegram
+   link beside the main button, so each half sees one clear way in. */
+[data-arm] .stores{display:none}
+.alt{font-size:.88rem;color:var(--on);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hair)}
+.alt:hover{text-decoration-color:currentColor}
 /* «Coming soon» store badges (Maksat, 2026-11-11): not links yet, so they
    are quiet outlined pills in the page's own ink/ivory, not the official
    black badges. Swap for real store links once the apps are published. */
@@ -388,6 +394,8 @@ footer a.ftfaq:hover{border-color:currentColor}
 var STR = {
  ru:{h1a:'Учёт денег', h1b:'одной фразой.', sub:'Введите трату за 5 секунд. AIFA сама всё посчитает.',
      go:'Начать бесплатно', go2:'Начать', fine:'7 дней бесплатно.',
+     goD:'Попробовать без регистрации', go2D:'Попробовать', fineD:'Без почты и пароля. 7 дней бесплатно.',
+     goT:'Открыть в Telegram', go2T:'Открыть', fineT:'Вход в один тап. 7 дней бесплатно.', noTg:'Нет Telegram? Создать аккаунт',
      chatH:'Пишете как другу', chatC:'AIFA сама понимает, что, сколько и на что',
      m1:'кофе 1500', m2:'такси 2300 и обед 3500', recd:'✓ Записано', r1:'Кофе', r2:'Такси', r3:'Обед',
      voice:'Голосом', voiceC:'скажите, и записано', langC:'понимает три языка',
@@ -402,6 +410,8 @@ var STR = {
      soonA:'Скоро в', appst:'App Store', soonG:'Скоро в', gplay:'Google Play', nowT:'Уже в', tgN:'Telegram'},
  kk:{h1a:'Ақша есебі', h1b:'бір сөйлеммен.', sub:'Шығысты 5 секундта енгізіңіз. Қалғанын AIFA өзі есептейді.',
      go:'Тегін бастау', go2:'Бастау', fine:'7 күн тегін.',
+     goD:'Тіркелусіз байқап көру', go2D:'Байқау', fineD:'Поштасыз және құпиясөзсіз. 7 күн тегін.',
+     goT:'Telegram-да ашу', go2T:'Ашу', fineT:'Бір түртумен кіру. 7 күн тегін.', noTg:'Telegram жоқ па? Аккаунт ашу',
      chatH:'Досыңызға жазғандай', chatC:'AIFA не, қанша және неге екенін өзі түсінеді',
      m1:'кофе 1500', m2:'такси 2300 және түскі ас 3500', recd:'✓ Жазылды', r1:'Кофе', r2:'Такси', r3:'Түскі ас',
      voice:'Дауыспен', voiceC:'айтыңыз, жазылды', langC:'үш тілді түсінеді',
@@ -416,6 +426,8 @@ var STR = {
      soonA:'Жақында', appst:'App Store-да', soonG:'Жақында', gplay:'Google Play-де', nowT:'Қазір', tgN:'Telegram-да'},
  en:{h1a:'Track money', h1b:'in one phrase.', sub:'Add a spend in 5 seconds. AIFA does the maths.',
      go:'Start for free', go2:'Start', fine:'7 days free.',
+     goD:'Try without signing up', go2D:'Try it', fineD:'No e-mail, no password. 7 days free.',
+     goT:'Open in Telegram', go2T:'Open', fineT:'One-tap sign-in. 7 days free.', noTg:'No Telegram? Create an account',
      chatH:'Text it like to a friend', chatC:'AIFA works out what, how much and on what',
      m1:'coffee 1500', m2:'taxi 2300 and lunch 3500', recd:'✓ Recorded', r1:'Coffee', r2:'Taxi', r3:'Lunch',
      voice:'By voice', voiceC:'say it, it’s recorded', langC:'understands three languages',
@@ -442,6 +454,25 @@ var SRC = (function(){
   try { var kept = JSON.parse(store('aifa_src') || 'null'); if (kept && kept.v && Date.now() - kept.t < 30 * 864e5) return clean(kept.v) || 'landing'; } catch (e) {}
   return 'landing';
 })();
+// Meta ads A/B (Maksat, 2026-11-30: 8 people opened the sign-up form from
+// meta-reel40 and 0 filled it in). Visitors with a meta-* label are split
+// 50/50, remembered in this browser: A «demo» tries AIFA without signing up
+// (the app offers an account after the first record), B «tg» opens the
+// Telegram Mini App. The half is added to the label (meta-reel40-demo,
+// meta-reel40-tg) before the first beacon, so «Источники → Воронка по
+// шагам» shows the two as rows of their own. A link that already names a
+// half (?src=meta-reel40-tg) opens that half, for checking each by hand.
+// Every other label keeps the page as it was.
+var ARM = (function(){
+  if (!/^meta-/.test(SRC)) return '';
+  var m = SRC.match(/-(demo|tg)$/);
+  if (m) return m[1];
+  var a = store('aifa_meta_arm');
+  if (a !== 'demo' && a !== 'tg') { a = Math.random() < 0.5 ? 'demo' : 'tg'; store('aifa_meta_arm', a); }
+  SRC = clean(SRC.slice(0, 40 - a.length - 1) + '-' + a);
+  return a;
+})();
+if (ARM) document.documentElement.setAttribute('data-arm', ARM);
 var VISITOR = (function(){
   var id = store('aifa_vid') || '';
   if (!/^[0-9a-z]{16,40}$/.test(id)) {
@@ -520,7 +551,19 @@ var FBCLID = (function(){
   return '';
 })();
 function tail(l){ return '&lang=' + l + '&src=' + encodeURIComponent(SRC) + '&vid=' + VISITOR + '&ab=' + (FORCED ? 'F' : 'B') + (FBCLID ? '&fbclid=' + FBCLID : ''); }
-document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('click', function(){ beacon('click_signup'); px('StartSignup'); }); });
+document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('click', function(){
+  if (ARM === 'demo') { beacon('click_demo'); px('StartDemo'); }
+  else if (ARM === 'tg') { beacon('click_tg'); px('OpenTelegram'); }
+  else { beacon('click_signup'); px('StartSignup'); }
+}); });
+// Half B: «Нет Telegram? Создать аккаунт» under each main button, so a
+// visitor without Telegram is not stuck (the account keeps the -tg label).
+if (ARM === 'tg') document.querySelectorAll('.cta .fine').forEach(function(f){
+  var a = document.createElement('a');
+  a.className = 'altsignup alt'; a.href = '#'; a.setAttribute('data-t', 'noTg');
+  a.addEventListener('click', function(){ beacon('click_signup'); px('StartSignup'); });
+  f.parentNode.insertBefore(a, f.nextSibling);
+});
 // Every other press too, with which button it was (Maksat, 2026-11-29:
 // «видеть каждое действие»): admin «Источники → Воронка по шагам». A name,
 // never text: signup_top / signup_1.., tg_1.., lang_kk, theme, faq, support…
@@ -600,19 +643,28 @@ document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('cl
 // startapp=<src> to the app as start_param inside its signed launch data, and
 // the server files the new account under that label instead of plain
 // «telegram» (backend/internal/auth/handler.go, telegramSignIn).
+// Half B adds this browser's id after «__» (auth.SplitStartParam), so the
+// account made inside Telegram joins this visit in the step funnel; a
+// start parameter may be at most 64 characters.
+var START_PARAM = ARM === 'tg' && (SRC + '__' + VISITOR).length <= 64 ? SRC + '__' + VISITOR : SRC;
+var TG_LINK = 'https://t.me/aifafinancebot?startapp=' + encodeURIComponent(START_PARAM);
 document.querySelectorAll('.tgapp').forEach(function(a){
-  a.href = 'https://t.me/aifafinancebot?startapp=' + encodeURIComponent(SRC);
+  a.href = TG_LINK;
   a.addEventListener('click', function(){ beacon('click_tg'); px('OpenTelegram'); });
 });
 
 function setLang(l){
   if(!STR[l]) l='ru'; var s=STR[l];
   document.documentElement.lang=l;
-  document.querySelectorAll('[data-t]').forEach(function(n){ if(s[n.dataset.t]!=null) n.innerHTML=s[n.dataset.t]; });
+  // The two halves of the Meta test name their own way in on every button.
+  var sw = ARM === 'demo' ? {go: 'goD', go2: 'go2D', fine: 'fineD'} : ARM === 'tg' ? {go: 'goT', go2: 'go2T', fine: 'fineT'} : {};
+  document.querySelectorAll('[data-t]').forEach(function(n){ var k = sw[n.dataset.t] || n.dataset.t; if(s[k]!=null) n.innerHTML=s[k]; });
   document.querySelectorAll('#langsw button').forEach(function(b){ b.classList.toggle('on', b.dataset.l===l); });
   // Same tab (Maksat, 2026-11-28): a new tab left the landing behind and,
   // in Instagram/TikTok's browser, opened a second window for nothing.
-  document.querySelectorAll('.signup').forEach(function(a){ a.href=APP+'?signup=1'+tail(l); a.removeAttribute('target'); a.removeAttribute('rel'); });
+  var main = ARM === 'demo' ? APP + '?demo=1' + tail(l) : ARM === 'tg' ? TG_LINK : APP + '?signup=1' + tail(l);
+  document.querySelectorAll('.signup').forEach(function(a){ a.href=main; a.removeAttribute('target'); a.removeAttribute('rel'); });
+  document.querySelectorAll('.altsignup').forEach(function(a){ a.href=APP+'?signup=1'+tail(l); });
   document.getElementById('shot').src='shots/home-'+l+'.webp';
   store('aifa-lang', l);
 }
