@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AIFA Demo Day v7</title>
+<title>AIFA Demo Day v8</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="AIFA: личные финансы одной фразой. Презентация для Demo Day.">
 <style>
@@ -126,25 +126,14 @@ b,strong{font-weight:600;color:var(--fg)}
 .s-cover .ppl b{font-size:28px;font-weight:500;letter-spacing:-.005em;text-transform:none;color:var(--fg)}
 .s-cover .where{font-size:24px;color:var(--sub)}
 
-/* 02 problem: three facts on the left; on the right the tracker and the chat from version 1, side by side */
-.s-problem>.h1{width:900px;font-size:66px;line-height:1.05}
-.s-problem .facts{position:absolute;left:120px;top:436px;width:900px;display:flex;flex-direction:column;gap:30px}
-.s-problem .fact{display:flex;align-items:center;gap:26px;min-width:0}
-.s-problem .fact .n{width:404px;flex:none;font-size:72px;font-weight:600;letter-spacing:-.045em;line-height:1;white-space:nowrap}
-.s-problem .fact .t{flex:1;min-width:0;margin:0;font-size:23px;line-height:1.36;color:var(--sub);text-wrap:pretty}
+/* 02 problem: three facts in a row, nothing else to look at */
+.s-problem>.h1{width:1500px}
+.s-problem .facts{position:absolute;left:120px;right:120px;top:520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px}
+.s-problem .fact{display:flex;flex-direction:column;gap:22px;padding-top:30px;border-top:2px solid var(--ink);min-width:0}
+.s-problem .fact .n{font-size:92px;font-weight:600;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.s-problem .fact .t{margin:0;font-size:28px;line-height:1.36;color:var(--sub);text-wrap:pretty}
 .s-problem .fact .t b{color:var(--ink)}
-.s-problem .fact .na,.s-problem .fact .nb{display:inline-block}
-.s-problem .fact .nb b{color:var(--bronze)}
-.s-problem .places{display:flex;flex-wrap:wrap;gap:9px;margin-top:-8px}
-.s-problem .pl{display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 11px;border-radius:999px;background:var(--card);border:1px solid var(--cardln);box-shadow:0 10px 22px -16px rgba(20,18,16,.38);font-size:19px;font-weight:500;color:var(--ink2);white-space:nowrap}
-.s-problem .pl .ic{font-size:19px;color:var(--bronze)}
 .s-problem .src{position:absolute;left:120px;right:120px;bottom:96px}
-.s-problem .phone{top:196px;scale:.8;transform-origin:0 0}
-.s-problem .ph-a{left:1040px}
-.s-problem .ph-b{left:1440px}
-.s-problem .cap{position:absolute;top:150px;width:336px;text-align:center;font-size:18px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.s-problem .cap.a{left:1040px}.s-problem .cap.b{left:1440px;color:var(--bronze)}
-.s-problem .vs{position:absolute;left:1376px;width:64px;top:528px;text-align:center;font-size:22px;font-weight:600;letter-spacing:.1em;color:var(--mut)}
 
 /* 03 solution */
 .s-sol>.h1{width:1080px;font-size:80px}
@@ -260,10 +249,10 @@ b,strong{font-weight:600;color:var(--fg)}
 .ml .t b{color:var(--fg2)}
 .s-mkt .next{position:absolute;left:900px;top:800px;display:flex;gap:14px;align-items:center;font-size:23px;color:var(--fg2)}
 .s-mkt .next .pill{border-color:rgba(244,241,235,.18);color:#F4F1EB;font-size:22px}
-.s-mkt .src{position:absolute;left:900px;top:896px;width:900px}
+.s-mkt .src{position:absolute;left:900px;top:840px;width:900px}
 
 /* 05 rivals: v4 — four rows, marks instead of text in the cells */
-.s-rivals .tbl{position:absolute;left:120px;top:290px;width:1680px}
+.s-rivals .tbl{position:absolute;left:120px;top:330px;width:1680px}
 .s-rivals .hd,.s-rivals .rw{position:relative;z-index:1;display:grid;grid-template-columns:600px 240px repeat(3,minmax(0,1fr))}
 .s-rivals .hd>div{height:104px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:23px;font-weight:600;color:var(--ink2);line-height:1.2;padding:0 10px}
 .s-rivals .hd>.crit{align-items:flex-start}
@@ -279,7 +268,7 @@ b,strong{font-weight:600;color:var(--fg)}
 .s-rivals i.h,.s-rivals i.n{width:26px;height:26px;border-radius:50%;flex:none}
 .s-rivals i.h{background:linear-gradient(90deg,var(--slate) 50%,transparent 50%);box-shadow:inset 0 0 0 2.5px var(--slate)}
 .s-rivals i.n{box-shadow:inset 0 0 0 2.5px var(--faint)}
-.s-rivals .key{position:absolute;right:120px;top:826px;display:flex;gap:30px;font-size:18px;color:var(--mut)}
+.s-rivals .key{position:absolute;right:120px;top:880px;display:flex;gap:30px;font-size:18px;color:var(--mut)}
 .s-rivals .key span{display:flex;align-items:center;gap:10px}
 .s-rivals .key i.h,.s-rivals .key i.n{width:16px;height:16px}
 .s-rivals .key i.h{box-shadow:inset 0 0 0 2px var(--slate)}
@@ -288,7 +277,7 @@ b,strong{font-weight:600;color:var(--fg)}
 .s-rivals .punch span{color:var(--bronze)}
 
 /* 06 traction */
-.s-trac .kpis{position:absolute;left:120px;right:120px;top:376px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.s-trac .kpis{position:absolute;left:120px;right:120px;top:540px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .kpi{height:344px;padding:38px 40px 34px;display:flex;flex-direction:column;min-width:0}
 .kpi .n{font-size:104px;font-weight:600;letter-spacing:-.05em;line-height:1}
 .kpi .n.acc{color:var(--bronze)}
@@ -296,7 +285,9 @@ b,strong{font-weight:600;color:var(--fg)}
 .kpi .l{font-size:25px;color:var(--fg2);margin-top:16px;line-height:1.32}
 .kpi .l .ph{font-size:22px}
 .kpi .s{font-size:20px;color:var(--mut);margin-top:auto;line-height:1.38}
-.s-trac .tl{position:absolute;left:120px;right:120px;top:790px;height:170px}
+.s-trac .tl{position:absolute;left:120px;right:120px;top:340px;height:130px}
+.s-trac .kpi{height:260px}
+.s-trac>.h1,.s-mkt>.h1,.s-rivals>.h1{font-size:68px}
 .s-trac .tl .ln{position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
 .s-trac .tl .ln i{display:block;height:100%;width:1331px;background:var(--ink);transform-origin:left center}
 .s-trac .tl .ev{position:absolute;top:0;width:340px}
@@ -308,6 +299,7 @@ b,strong{font-weight:600;color:var(--fg)}
 .s-trac .tl .ev>span{display:block;font-size:20px;color:var(--mut);margin-top:6px;line-height:1.32}
 
 /* 07 roadmap */
+.s-road>.h1{font-size:64px}
 .s-road .fc{position:absolute;left:120px;top:356px;width:1010px;height:556px;padding:34px 40px}
 .s-road .fh{display:flex;justify-content:space-between;align-items:center}
 .s-road .lg{display:flex;align-items:center;gap:10px;font-size:19px;color:var(--sub)}
@@ -341,45 +333,27 @@ b,strong{font-weight:600;color:var(--fg)}
 .s-road .ms .ds{display:block;font-size:21px;color:var(--sub);margin-top:6px;line-height:1.34}
 
 /* 08 team */
-.s-team .lead{position:absolute;left:120px;top:262px;width:1680px}
-.s-team .ppl{position:absolute;left:120px;right:120px;top:360px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.person{display:flex;gap:30px;align-items:flex-start;padding:38px 40px;min-height:300px;min-width:0}
-.person>div{min-width:0}
-.person .av{width:120px;height:120px;border-radius:50%;background:linear-gradient(160deg,#3B3732,#141210);color:#F4F1EB;display:grid;place-items:center;font-size:50px;font-weight:600;flex:none}
-.person b{display:block;font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
-.person em{display:block;font-style:normal;font-size:19px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);margin-top:8px}
-.person div>span{display:block;font-size:24px;color:var(--sub);margin-top:14px;line-height:1.42}
-.person .xp{color:var(--fg2)}
-.s-team .cnts{position:absolute;left:120px;right:120px;top:730px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:40px;border-top:1px solid var(--line)}
-.s-team .cnts>div{display:flex;flex-direction:column;min-width:0}
-.s-team .cnts .n{display:block;font-size:72px;font-weight:600;letter-spacing:-.045em;line-height:1}
-.s-team .cnts .l{display:block;font-size:22px;color:var(--mut);margin-top:12px;line-height:1.32}
+.s-team .ppl{position:absolute;left:120px;right:120px;top:230px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.person{display:flex;flex-direction:column;gap:34px;padding:44px 48px;min-width:0}
+.person .who{display:flex;gap:30px;align-items:center}
+.person .who>div{min-width:0}
+.person .av{width:168px;height:168px;border-radius:50%;object-fit:cover;display:block;flex:none;background:var(--well)}
+.person .who b{display:block;font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.person em{display:block;font-style:normal;font-size:20px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-top:10px}
+.person .ach{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.person .ach li{position:relative;padding-left:30px;font-size:25px;line-height:1.4;color:var(--fg2)}
+.person .ach li::before{content:"";position:absolute;left:4px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--bronze)}
 
-/* 09 round */
-.s-round .use{position:absolute;left:120px;top:316px;width:1040px;height:360px;padding:36px 40px}
-.s-round .bar{display:flex;gap:6px;height:22px;margin-top:26px}
-.s-round .bar i{display:block;height:100%;border-radius:11px;flex:1 1 0;transform-origin:left center}
-.s-round .bar .u1{background:var(--bronze-hi)}
-.s-round .bar .u2{background:rgba(244,241,235,.42)}
-.s-round .ul{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
-.s-round .ul>div{min-width:0}
-.s-round .ul .pc{display:block;font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--fg)}
-.s-round .ul>div:first-child .pc{color:var(--bronze-hi)}
-.s-round .ul .pc .ph{font-size:44px;padding:.04em .3em}
-.s-round .ul b{display:block;font-size:26px;font-weight:600;margin-top:14px}
-.s-round .ul>div>span:not(.pc){display:block;font-size:21px;color:var(--sub);margin-top:6px;line-height:1.36}
-.s-round .goal{position:absolute;left:1200px;top:316px;width:600px;height:360px;padding:36px 40px;display:flex;flex-direction:column}
-.s-round .goal .big{font-size:120px;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:20px;color:var(--bronze-hi)}
-.s-round .goal .bt{font-size:30px;font-weight:600;margin-top:4px}
-.s-round .goal p{margin:auto 0 0;font-size:21px;color:var(--sub);line-height:1.38}
-.s-round .econ{position:absolute;left:120px;right:120px;top:722px;display:flex;align-items:flex-start;gap:22px}
-.s-round .econ>div{flex:1 1 0;min-width:0}
-.s-round .econ b{display:block;font-size:48px;font-weight:600;letter-spacing:-.035em;line-height:1}
-.s-round .econ>div>span{display:block;font-size:20px;color:var(--sub);margin-top:12px;line-height:1.36}
-.s-round .econ .ar{font-size:30px;color:var(--mut);margin-top:10px}
-.s-round .fn{position:absolute;left:120px;top:860px;width:1680px;margin:0;font-size:18px;color:var(--mut)}
-.s-round .intro{position:absolute;left:120px;top:910px;margin:0;display:flex;gap:14px;align-items:center;font-size:24px;color:var(--fg2)}
-.s-round .intro .ic{font-size:28px;color:var(--bronze-hi)}
+/* 09 partners */
+.s-round .prt{position:absolute;left:120px;right:120px;top:330px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.s-round .prt .card{height:340px;padding:40px;display:flex;flex-direction:column;min-width:0}
+.s-round .prt .ic{font-size:48px;color:var(--bronze-hi)}
+.s-round .prt b{display:block;font-size:36px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin-top:48px}
+.s-round .prt span{display:block;font-size:24px;color:var(--sub);margin-top:12px;line-height:1.38}
+.s-round .give{position:absolute;left:120px;right:120px;top:740px}
+.s-round .give ul{list-style:none;margin:22px 0 0;padding:0;display:flex;gap:64px;font-size:30px;color:var(--fg2)}
+.s-round .give li{display:flex;align-items:center;gap:16px}
+.s-round .give .ic{font-size:34px;color:var(--bronze-hi)}
 
 /* 10 contacts */
 .s-end .left{position:absolute;left:120px;top:150px;width:1060px}
@@ -561,12 +535,12 @@ body.blackout #black{display:block}
     <p class="tag" data-split>Личные финансы одной фразой</p>
   </div>
   <div class="cfoot">
-    <div class="ppl"><span><b>Мақсат Мұхтарұлы</b>CTO</span><span><b>Анжелика Чернова</b>CEO</span></div>
+    <div class="ppl"><span><b>Мақсат Мұхтарұлы</b>Founder, CEO</span><span><b>Анжелика Чернова</b>Co-Founder, CMO</span></div>
     <div class="where">aifa.tail7106db.ts.net</div>
   </div>
   <aside class="notes">
     <p class="t">0:00 – 0:15 · дайте знаку дорисоваться (2 секунды), потом говорите</p>
-    <p>Добрый день! Я Анжелика Чернова, CEO <b>AIFA</b>.</p>
+    <p>Добрый день! Я Анжелика Чернова, сооснователь <b>AIFA</b>.</p>
     <p>AIFA — ассистент по личным финансам для Казахстана: траты, долги и кредиты записываются <b>одной фразой</b>.</p>
     <p class="t">Весь питч — не дольше 3:00. Цель 2:40: время у каждого слайда в первой строке заметок, таймер выше станет оранжевым в 2:30 и красным в 3:00.</p>
   </aside>
@@ -579,65 +553,20 @@ body.blackout #black{display:block}
   <div class="facts">
     <div class="fact">
       <div class="n num"><span class="cnt" data-count="10.5" data-dec="1">10,5</span>&nbsp;млн</div>
-      <p class="t">казахстанцев с&nbsp;кредитом, половина страны. <b>Каждый третий</b> тянет несколько займов сразу.</p>
+      <p class="t">казахстанцев с&nbsp;кредитом&nbsp;— <b>половина страны</b>.</p>
     </div>
     <div class="fact">
       <div class="n num">10&nbsp;мест</div>
-      <p class="t">где лежат деньги у&nbsp;обычного человека. <b>Банк видит только свои счета.</b></p>
-    </div>
-    <div class="places" aria-label="Где лежат деньги">
-      <span class="pl"><svg class="ic"><use href="#i-card"/></svg>Kaspi Gold</span>
-      <span class="pl"><svg class="ic"><use href="#i-trend"/></svg>Kaspi Депозит</span>
-      <span class="pl"><svg class="ic"><use href="#i-pct"/></svg>Kaspi Red</span>
-      <span class="pl"><svg class="ic"><use href="#i-bank"/></svg>Halyk</span>
-      <span class="pl"><svg class="ic"><use href="#i-card"/></svg>Freedom</span>
-      <span class="pl"><svg class="ic"><use href="#i-cash"/></svg>Наличные</span>
-      <span class="pl"><svg class="ic"><use href="#i-lock"/></svg>Заначка</span>
-      <span class="pl"><svg class="ic"><use href="#i-cal"/></svg>Кредит</span>
-      <span class="pl"><svg class="ic"><use href="#i-users"/></svg>Долг другу</span>
-      <span class="pl"><svg class="ic"><use href="#i-users"/></svg>Мне должны</span>
+      <p class="t">где лежат деньги у&nbsp;обычного человека. <b>Банк видит только свои&nbsp;счета.</b></p>
     </div>
     <div class="fact">
-      <div class="n num"><span class="na">11</span>&nbsp;<span class="nw">нажатий</span></div>
-      <p class="t">чтобы записать одну трату в&nbsp;обычном трекере. <span class="nb">В&nbsp;AIFA&nbsp;— <b>одна фраза</b>.</span></p>
+      <div class="n num">11&nbsp;нажатий</div>
+      <p class="t">чтобы записать одну трату в&nbsp;трекере. <b>В&nbsp;AIFA&nbsp;— одна&nbsp;фраза.</b></p>
     </div>
   </div>
-  <div class="cap a">Обычный трекер</div>
-  <div class="cap b">AIFA</div>
-  <div class="phone ph-a" aria-hidden="true">
-    <div class="scr trk">
-      <div class="island"></div>
-      <div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="16" height="8" rx="1.5"/><rect x="23" y="4" width="2" height="4" rx="1"/></svg></span></div>
-      <div class="hd"><svg class="ic"><use href="#i-chevl"/></svg>Новая операция</div>
-      <div class="body">
-        <div class="fld" data-tap="1"><span>Сумма</span><b class="v-amt num">2&nbsp;500&nbsp;₸</b></div>
-        <div class="fld" data-tap="6"><span>Категория</span><b class="v-cat">Транспорт · Такси</b></div>
-        <div class="chips"><span>Еда</span><span class="sel" data-tap="7" data-fx="sel">Транспорт</span><span>Покупки</span><span>Дом</span></div>
-        <div class="chips"><span class="sel" data-tap="8" data-fx="sel">Такси</span><span>Автобус</span><span>Бензин</span><span>Метро</span></div>
-        <div class="fld" data-tap="9"><span>Счёт</span><b class="v-acc">Kaspi Gold</b></div>
-        <div class="chips"><span class="sel" data-tap="10" data-fx="sel">Kaspi Gold</span><span>Halyk</span><span>Наличные</span></div>
-        <div class="keys"><span>1</span><span data-tap="2" data-fx="key" data-d="2">2</span><span>3</span><span>4</span><span data-tap="3" data-fx="key" data-d="5">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>,</span><span data-tap="4 5" data-fx="key" data-d="0">0</span><span>⌫</span></div>
-        <div class="save" data-tap="11" data-fx="save"><svg class="ic"><use href="#i-check"/></svg>Сохранить</div>
-      </div>
-    </div>
-  </div>
-  <div class="vs">VS</div>
-  <div class="phone ph-b" aria-hidden="true">
-    <div class="scr chat">
-      <div class="island"></div>
-      <div class="sb"><span>9:41</span><span class="sbi"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="16" height="8" rx="1.5"/><rect x="23" y="4" width="2" height="4" rx="1"/></svg></span></div>
-      <div class="top"><svg class="ic bk"><use href="#i-chevl"/></svg><svg class="mark" viewBox="0 0 100 100"><path class="arc" d="M50 22 A28 28 0 1 1 25.75 36"/><circle class="dt" cx="25.75" cy="36" r="11"/></svg>AIFA<svg class="ic tr"><use href="#i-trash"/></svg></div>
-      <div class="feed">
-        <div class="msg ai">Привет! Я&nbsp;AIFA. Просто напиши или скажи, что потратил или заработал, — и&nbsp;я&nbsp;всё запишу.</div>
-        <div class="msg me m1">такси 2500</div>
-        <div class="res m2"><div class="rt">Расход добавлен</div><div class="rr"><span class="ri"><svg class="ic"><use href="#i-car"/></svg></span><span class="rn"><b>Такси</b><small>Транспорт · с «Kaspi Gold»</small></span><span class="ra neg num">−2&nbsp;500&nbsp;₸</span></div></div>
-      </div>
-      <div class="comp"><svg class="ic ci"><use href="#i-cam"/></svg><span class="tx" data-ph="Сообщение…">Сообщение…</span><span class="mic"><svg class="ic"><use href="#i-mic"/></svg></span></div>
-    </div>
-  </div>
-  <p class="src">Первое кредитное бюро, апрель 2026 · DEMOSCOPE, май 2026 · 10&nbsp;мест и&nbsp;11&nbsp;нажатий: наш подсчёт</p>
+  <p class="src">Первое кредитное бюро, апрель 2026 · 10&nbsp;мест и&nbsp;11&nbsp;нажатий: наш подсчёт</p>
   <aside class="notes">
-    <p class="t">0:15 – 0:35 · телефоны справа играют сами: слева 11 нажатий, справа одна фраза</p>
+    <p class="t">0:15 – 0:35 · три цифры, по фразе на каждую</p>
     <p>Сколько у вас останется до зарплаты? <b>Сразу ответить почти никто не может.</b></p>
     <p>В Казахстане <b>10,5 миллиона</b> человек с кредитом, а деньги у обычного человека лежат в <b>десяти местах</b>.</p>
     <p>Записать одну трату в обычном трекере — это <b>11 нажатий</b>, поэтому учёт бросают через пару недель.</p>
@@ -699,7 +628,7 @@ body.blackout #black{display:block}
 <section class="slide dark s-mkt" data-name="market" data-title="Рынок" data-tr="zoom">
   <div class="glow" style="left:-280px;top:180px"></div>
   <div class="kicker">Рынок</div>
-  <h2 class="h1" data-split>Только в&nbsp;Казахстане — 56&nbsp;млрд&nbsp;₸ в&nbsp;год.</h2>
+  <h2 class="h1" data-split>Рынок&nbsp;— 56&nbsp;млрд&nbsp;₸ в&nbsp;год. Наша цель&nbsp;— 840&nbsp;млн&nbsp;₸.</h2>
   <div class="rings" aria-hidden="true">
     <div class="rg tam"></div>
     <div class="rg sam"></div>
@@ -708,80 +637,78 @@ body.blackout #black{display:block}
     <span class="lb tam">TAM</span><span class="lb sam">SAM</span><span class="lb som">SOM</span>
   </div>
   <div class="legend">
-    <div class="ml"><span class="sw tam"></span><div><div class="n num"><span class="cnt" data-count="10.5" data-dec="1">10,5</span>&nbsp;млн <small>· 188&nbsp;млрд&nbsp;₸ в&nbsp;год</small></div><div class="t"><b>TAM.</b> Все заёмщики страны × подписка 1&nbsp;490&nbsp;₸ × 12&nbsp;месяцев</div></div></div>
-    <div class="ml"><span class="sw sam"></span><div><div class="n num"><span class="cnt" data-count="3.1" data-dec="1">3,1</span>&nbsp;млн <small>· 56&nbsp;млрд&nbsp;₸ в&nbsp;год</small></div><div class="t"><b>SAM.</b> Горожане 20–44 лет с&nbsp;кредитами: с&nbsp;них начинаем</div></div></div>
-    <div class="ml"><span class="sw som"></span><div><div class="n num">≈&nbsp;<span class="cnt" data-count="6700">6&nbsp;700</span> <small>платящих · ≈&nbsp;120&nbsp;млн&nbsp;₸ в&nbsp;год</small></div><div class="t"><b>SOM.</b> 0,2&nbsp;% от&nbsp;SAM за&nbsp;2&nbsp;года: цель из&nbsp;нашей финмодели</div></div></div>
+    <div class="ml"><span class="sw tam"></span><div><div class="n num"><span class="cnt" data-count="188">188</span>&nbsp;млрд&nbsp;₸ <small>в&nbsp;год</small></div><div class="t"><b>TAM.</b> Все заёмщики Казахстана × подписка 1&nbsp;490&nbsp;₸ в&nbsp;месяц</div></div></div>
+    <div class="ml"><span class="sw sam"></span><div><div class="n num"><span class="cnt" data-count="56">56</span>&nbsp;млрд&nbsp;₸ <small>в&nbsp;год</small></div><div class="t"><b>SAM.</b> Горожане 20–44 лет с&nbsp;кредитами: с&nbsp;них начинаем</div></div></div>
+    <div class="ml"><span class="sw som"></span><div><div class="n num">≈&nbsp;<span class="cnt" data-count="840">840</span>&nbsp;млн&nbsp;₸ <small>в&nbsp;год</small></div><div class="t"><b>SOM.</b> 1,5&nbsp;% от&nbsp;SAM: доля, которую забираем</div></div></div>
   </div>
-  <div class="next"><span>Дальше:</span><span class="pill"><svg class="ic"><use href="#i-globe"/></svg>Узбекистан и&nbsp;Кыргызстан</span><span class="pill">Open Banking: выписки придут сами</span></div>
-  <p class="src">Первое кредитное бюро, апрель 2026 · Бюро национальной статистики, январь 2026 · DEMOSCOPE, май 2026 · финмодель AIFA</p>
+  <p class="src">Первое кредитное бюро, апрель 2026 · Бюро национальной статистики, январь 2026 · DEMOSCOPE, май 2026</p>
   <aside class="notes">
     <p class="t">0:55 – 1:10 · кольца вырастают сами</p>
-    <p>Начинаем с горожан 20–44 лет с кредитами: это <b>3,1 миллиона человек и 56 миллиардов тенге в год</b>.</p>
-    <p>Цель на два года по нашей финмодели — <b>около 6 700 платящих</b>.</p>
+    <p>Наш рынок — горожане 20–44 лет с кредитами: <b>56 миллиардов тенге в год</b>.</p>
+    <p>Наша цель — <b>1,5 % этого рынка, около 840 миллионов тенге в год</b>.</p>
     <p class="t">Если спросят</p>
     <p><b>«Почему не 188 миллиардов?»</b> Это все заёмщики страны, потолок, а не наш рынок. Начинаем с горожан 20–44 лет с кредитами.</p>
-    <p><b>«Что дальше?»</b> Узбекистан и Кыргызстан, и Open Banking, чтобы выписки приходили сами.</p>
+    <p><b>«Сколько это людей?»</b> TAM — 10,5 млн заёмщиков, SAM — 3,1 млн горожан, SOM — около 47 тысяч платящих.</p>
+    <p><b>«Когда 1,5 %?»</b> Это цель, а не прогноз на два года. Финмодель в оптимистичном сценарии даёт около 6 700 платящих к ноябрю 2028, так что 47 тысяч — следующий горизонт, после того как найдём канал, который приводит платящих.</p>
     <p><b>TAM:</b> 10 496 525 заёмщиков (Первое кредитное бюро, 6 апреля 2026, это 51,2 % населения) × 1 490 ₸ × 12 = 188 млрд ₸.</p>
     <p><b>SAM:</b> 13,0 млн горожан (Бюро национальной статистики, 1 января 2026) × 33 % в возрасте 20–44 лет × 72,7 % взрослых с кредитами (DEMOSCOPE, май 2026) ≈ 3,1 млн; × 1 490 ₸ × 12 ≈ 56 млрд ₸. Долю заёмщиков берём от взрослых, а не от всего населения: 51,2 % считаются вместе с детьми.</p>
-    <p><b>SOM:</b> оптимистичный сценарий нашей финмодели к ноябрю 2028 — 6 739 платящих, это 0,2 % от SAM; × 1 490 ₸ × 12 ≈ 120 млн ₸. Модель со второго года считает цену 1 990 ₸, на слайде — сегодняшняя.</p>
+    <p><b>SOM:</b> 1,5 % от SAM: 3,12 млн × 1,5 % ≈ 46 800 платящих × 1 490 ₸ × 12 ≈ 840 млн ₸ в год.</p>
   </aside>
 </section>
 
 <!-- ============ 05 RIVALS ============ -->
 <section class="slide light s-rivals" data-name="rivals" data-title="Конкуренты" data-tr="push">
   <div class="kicker">Конкуренты</div>
-  <h2 class="h1" data-split>А&nbsp;Kaspi так не&nbsp;сделает?</h2>
+  <h2 class="h1" data-split>В&nbsp;трекерах всё вбивают руками. AIFA собирает&nbsp;сама.</h2>
   <div class="tbl">
     <div class="mecol"></div>
     <div class="hd">
       <div class="crit"></div>
       <div class="me"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path class="arc" d="M50 22 A28 28 0 1 1 25.75 36"/><circle class="dt" cx="25.75" cy="36" r="11"/></svg>AIFA</div>
-      <div>Приложения банков<small>видят только свои счета</small></div>
-      <div>Трекеры расходов<small>всё вбивать вручную</small></div>
+      <div>CoinKeeper<small>всё вбивать вручную</small></div>
+      <div>Monefy<small>всё вбивать вручную</small></div>
       <div>Excel и&nbsp;«Заметки»<small>формулы самому</small></div>
     </div>
     <div class="rw"><div class="crit">Все банки, наличные и&nbsp;долги вместе</div><div class="me"><i class="y"><svg class="ic"><use href="#i-check"/></svg></i></div><div><i class="h"></i></div><div><i class="h"></i></div><div><i class="h"></i></div></div>
     <div class="rw"><div class="crit">Запись одной фразой или голосом</div><div class="me"><i class="y"><svg class="ic"><use href="#i-check"/></svg></i></div><div><i class="n"></i></div><div><i class="n"></i></div><div><i class="n"></i></div></div>
-    <div class="rw"><div class="crit">Чеки, QR и&nbsp;выписки банков Казахстана</div><div class="me"><i class="y"><svg class="ic"><use href="#i-check"/></svg></i></div><div><i class="h"></i></div><div><i class="n"></i></div><div><i class="n"></i></div></div>
-    <div class="rw"><div class="crit">Сколько можно потратить сегодня</div><div class="me"><i class="y"><svg class="ic"><use href="#i-check"/></svg></i></div><div><i class="n"></i></div><div><i class="h"></i></div><div><i class="h"></i></div></div>
+    <div class="rw"><div class="crit">Чеки, QR и&nbsp;выписки банков Казахстана</div><div class="me"><i class="y"><svg class="ic"><use href="#i-check"/></svg></i></div><div><i class="n"></i></div><div><i class="n"></i></div><div><i class="n"></i></div></div>
+    <div class="rw"><div class="crit">Сколько можно потратить сегодня</div><div class="me"><i class="y"><svg class="ic"><use href="#i-check"/></svg></i></div><div><i class="h"></i></div><div><i class="h"></i></div><div><i class="h"></i></div></div>
   </div>
   <div class="key" aria-label="Обозначения"><span><i class="h"></i>частично</span><span><i class="n"></i>нет</span></div>
-  <p class="punch">Банк зарабатывает на&nbsp;займах, мы&nbsp;— на&nbsp;подписке. <span>Скопировать можно кнопку, а&nbsp;не&nbsp;мотивацию.</span></p>
   <aside class="notes">
-    <p class="t">1:10 – 1:25 · последнюю фразу медленно, с паузой</p>
-    <p><b>А Kaspi так не сделает?</b> Нет: банк видит только свои счета и зарабатывает на займах, а мы на подписке.</p>
-    <p>Трекеры и Excel требуют вбивать всё руками. <b>Скопировать можно кнопку, а не мотивацию.</b></p>
+    <p class="t">1:10 – 1:25</p>
+    <p>Наши конкуренты — трекеры расходов и Excel. <b>Там всё вбивают руками</b>, поэтому учёт бросают через пару недель.</p>
+    <p>AIFA записывает из одной фразы, голоса, чеков и выписок казахстанских банков и сразу показывает, сколько можно потратить сегодня.</p>
     <p class="t">Если спросят</p>
-    <p><b>«Почему Kaspi не сделает?»</b> Kaspi не покажет рассрочку в Halyk и наличные в кошельке. И банку невыгодно отговаривать от новой рассрочки: он зарабатывает на займах, а мы на подписке.</p>
-    <p><b>«Чем вы лучше трекеров и Excel?»</b> Там формы, кнопки и формулы, всё вбивать вручную, поэтому их бросают. AIFA собирает всё сама: из одной фразы, чеков и выписок казахстанских банков, и сразу видно, сколько можно потратить сегодня.</p>
-    <p><b>«Какие трекеры?»</b> Например, CoinKeeper, Monefy и Money Manager: записи в основном вручную, через формы и кнопки.</p>
+    <p><b>«А Kaspi или другой банк так не сделает?»</b> У банка другая мотивация. Он зарабатывает на кредитах и рассрочках, а AIFA показывает, сколько они на самом деле стоят и сколько можно потратить без новой рассрочки: банку это против выгоды. Ещё банк видит только свои счета: карты других банков, наличные и долги друзьям у него не появятся, а показывать клиенту счета конкурентов он не станет. Мы зарабатываем на подписке, то есть на том, что человеку стало проще с деньгами, а не на том, что он взял ещё один заём.</p>
+    <p><b>«Какие ещё трекеры?»</b> Money Manager, Дзен-мани и похожие: записи в основном вручную, через формы и кнопки, без казахского языка и выписок казахстанских банков.</p>
+    <p><b>«Чем лучше Excel?»</b> Excel бесплатный и гибкий, но формулы и записи — всё самому, поэтому его бросают. AIFA собирает картину сама.</p>
   </aside>
 </section>
 
 <!-- ============ 06 TRACTION ============ -->
 <section class="slide light s-trac" data-name="traction" data-title="Трекшн" data-tr="lift">
   <div class="kicker">Трекшн</div>
-  <h2 class="h1" data-split>Публичный запуск 24&nbsp;октября. Без&nbsp;рекламного бюджета.</h2>
-  <div class="kpis">
-    <div class="card kpi"><div class="n num"><span data-fill="users" data-ph="N"></span></div><div class="l">пользователей, из&nbsp;них <b data-fill="paying" data-ph="N"></b> платят</div><div class="s">Платный вход с&nbsp;4&nbsp;ноября: 7&nbsp;дней бесплатно, дальше подписка</div></div>
-    <div class="card kpi"><div class="n num"><span class="cnt" data-count="20315">20&nbsp;315</span></div><div class="l">просмотров роликов за&nbsp;первые 10&nbsp;дней</div><div class="s">0&nbsp;₸ на&nbsp;рекламу. Лучший ролик: 12&nbsp;200 просмотров и&nbsp;98 репостов</div></div>
-    <div class="card kpi"><div class="n num acc"><span class="cnt" data-count="57">57</span>&nbsp;%</div><div class="l">первых пользователей начали вести учёт</div><div class="s">17 из&nbsp;первых 30 настоящих аккаунтов сделали записи сами</div></div>
-  </div>
+  <h2 class="h1" data-split>Первые платящие&nbsp;— без бюджета на&nbsp;рекламу.</h2>
   <div class="tl">
     <div class="ln"><i></i></div>
-    <div class="ev" style="left:0"><i class="pt"></i><b>Старт</b><span>начало сентября</span></div>
-    <div class="ev" style="left:440px"><i class="pt"></i><b>24 октября</b><span>публичный запуск, веб-версия работает</span></div>
-    <div class="ev" style="left:880px"><i class="pt"></i><b>4 ноября</b><span>Android: закрытый тест Google Play, платный вход</span></div>
+    <div class="ev" style="left:0"><i class="pt"></i><b>Сентябрь</b><span>старт</span></div>
+    <div class="ev" style="left:440px"><i class="pt"></i><b>24 октября</b><span>веб-версия</span></div>
+    <div class="ev" style="left:880px"><i class="pt"></i><b>4 ноября</b><span>Google Play, платный вход</span></div>
     <div class="ev now" style="left:1320px"><i class="pt" data-iris></i><b>Сейчас</b><span>App&nbsp;Store и&nbsp;Google&nbsp;Play: <span data-fill="appStore" data-ph="статус"></span></span></div>
+  </div>
+  <div class="kpis">
+    <div class="card kpi"><div class="n num"><span data-fill="users" data-ph="N"></span></div><div class="l">пользователей, из&nbsp;них <b data-fill="paying" data-ph="N"></b> платят</div></div>
+    <div class="card kpi"><div class="n num"><span class="cnt" data-count="57">57</span>&nbsp;%</div><div class="l">первых пользователей начали вести учёт сами</div></div>
+    <div class="card kpi"><div class="n num acc"><span class="cnt" data-count="300">300</span>&nbsp;₸</div><div class="l">за&nbsp;регистрацию в&nbsp;первой платной рекламе</div></div>
   </div>
   <aside class="notes">
     <p class="t">1:25 – 1:45 · говорите цифрами, не называйте это ростом</p>
-    <p>Публичный запуск — <b>24 октября</b>, без рекламного бюджета. 57 % первых пользователей начали вести учёт сами.</p>
-    <p>Сейчас у нас <b><span data-fill="users" data-ph="[N]"></span> пользователей, и <span data-fill="paying" data-ph="[N]"></span> из них уже платят</b>. App Store и Google Play — <span data-fill="appStore" data-ph="[статус]"></span>.</p>
+    <p>Запустились <b>24 октября</b>, без бюджета на рекламу. Сейчас у нас <b><span data-fill="users" data-ph="[N]"></span> пользователей, и <span data-fill="paying" data-ph="[N]"></span> из них уже платят</b>.</p>
+    <p>57 % первых пользователей начали вести учёт сами. Первая платная реклама — <b>300 тенге за регистрацию</b>.</p>
     <p class="t">Если спросят</p>
     <p><b>«Откуда 57 %?»</b> Из первых 30 настоящих аккаунтов 17 начали вести учёт сами. Стартовали в начале сентября, публичный запуск 24 октября, платный вход с 4 ноября.</p>
-    <p><b>«Сколько просмотров?»</b> 20 315 за первые 10 дней, без рекламы. Лучший ролик — 12 200 просмотров и 98 репостов: люди узнают свою боль.</p>
-    <p><b>«Как привлекаете людей?»</b> TikTok и Instagram без бюджета: досмотр до 32 %, лучший ролик — 12 200 просмотров. 29–30 ноября запустили первый маленький тест рекламы в Instagram: 109 кликов примерно по 0,05 $, но регистраций ноль. Ускорили загрузку сайта и с 1 декабря сравниваем два входа: сначала попробовать без регистрации или сразу в Telegram. Дальше — блогеры с оплатой за результат и амбассадоры в вузах.</p>
+    <p><b>«Как привлекаете людей?»</b> TikTok и Instagram: за первые 10 дней 20 315 просмотров без рекламы, досмотр до 32 %, лучший ролик — 12 200 просмотров и 98 репостов. Первая платная реклама дала 11 регистраций за сутки, по 300 ₸ за регистрацию. Дальше — блогеры с оплатой за результат и амбассадоры в вузах.</p>
     <p><b>«Как платят 5 человек, если сторов ещё нет?»</b> Платный вход включили 4 ноября: после 7 дней без подписки остаётся только просмотр. Пока сторы на проверке, подписку оплачивают переводом через Telegram, и мы включаем её вручную. Первым пользователям — 990 ₸ в месяц на 3 месяца.</p>
   </aside>
 </section>
@@ -790,7 +717,7 @@ body.blackout #black{display:block}
 <section class="slide dark s-road" data-name="roadmap" data-title="Дорожная карта" data-tr="iris">
   <div class="glow" style="left:1060px;top:-320px"></div>
   <div class="kicker">Дорожная карта</div>
-  <h2 class="h1" data-split>Дальше: сторы, рост и&nbsp;соседние страны.</h2>
+  <h2 class="h1" data-split>Дальше&nbsp;— найти канал, который приводит платящих, и&nbsp;масштабировать&nbsp;его.</h2>
   <div class="card fc">
     <div class="fh"><span class="lab">Прогноз чистой выручки, ₸ в&nbsp;месяц</span><span class="lg"><i class="o"></i>оптимистичный<i class="b"></i>базовый</span></div>
     <svg class="chart" viewBox="0 0 930 300" aria-label="График: чистая выручка в месяц с декабря 2026 по ноябрь 2028, оптимистичный и базовый сценарии"></svg>
@@ -802,96 +729,84 @@ body.blackout #black{display:block}
   </div>
   <ol class="ms">
     <li class="rail" aria-hidden="true"><i></i></li>
-    <li><i class="pt"></i><span class="when">Уже</span><strong>Реклама запущена</strong><span class="ds">таргет в&nbsp;Instagram, сравниваем два входа в&nbsp;приложение</span></li>
+    <li><i class="pt"></i><span class="when">Уже</span><strong>Реклама запущена</strong><span class="ds">таргет в&nbsp;Instagram: 300&nbsp;₸ за&nbsp;регистрацию</span></li>
     <li><i class="pt"></i><span class="when">Сначала</span><strong>Полный запуск</strong><span class="ds">App Store и&nbsp;Google Play, подписка в&nbsp;приложении</span></li>
-    <li><i class="pt"></i><span class="when">Затем</span><strong>Таргет и&nbsp;сервер</strong><span class="ds">на&nbsp;деньги раунда: узнаём, сколько стоит платящий</span></li>
-    <li><i class="pt"></i><span class="when">Дальше</span><strong>Узбекистан и&nbsp;Кыргызстан</strong><span class="ds">русский язык и&nbsp;38 валют уже работают</span></li>
+    <li><i class="pt"></i><span class="when">Затем</span><strong>Тест каналов</strong><span class="ds">таргет, блогеры с&nbsp;оплатой за&nbsp;результат, амбассадоры в&nbsp;вузах</span></li>
+    <li><i class="pt"></i><span class="when">Дальше</span><strong>Масштабируем лучший</strong><span class="ds">вкладываемся в&nbsp;канал с&nbsp;самой низкой ценой платящего</span></li>
   </ol>
   <aside class="notes">
     <p class="t">1:45 – 1:55 · график прогноза не пересказывайте, дат не называйте</p>
-    <p><b>Реклама уже идёт.</b> Дальше — полный запуск в сторах, а на деньги раунда — таргет и сервер.</p>
-    <p>Потом — Узбекистан и Кыргызстан.</p>
+    <p><b>Реклама уже идёт.</b> Дальше — полный запуск в сторах и тест каналов: таргет, блогеры и амбассадоры в вузах.</p>
+    <p>Находим канал, где платящий обходится дешевле всего, и масштабируем его.</p>
     <p class="t">Если спросят</p>
     <p><b>«Сколько заработаете?»</b> По финмодели через два года чистая выручка — от 440 тысяч до 11 миллионов тенге в месяц, в зависимости от рекламы, конверсии и оттока. Это расчёт, а не обещание.</p>
-    <p><b>«Как идёт реклама?»</b> Таргет в Instagram запустили 29–30 ноября: 109 кликов примерно по 0,05 $, но регистраций ноль. Ускорили загрузку сайта и с 1 декабря сравниваем два входа: сначала попробовать без регистрации или сразу в Telegram. Деньги раунда идут на этот же таргет.</p>
-    <p><b>«Почему Узбекистан и Кыргызстан?»</b> Русский язык и 38 валют в приложении уже работают.</p>
+    <p><b>«Как идёт реклама?»</b> Первая платная реклама в Instagram дала 11 регистраций за сутки, по 300 ₸ за регистрацию. Параллельно сравниваем два входа: сначала попробовать без регистрации или сразу в Telegram.</p>
+    <p><b>«Как поймёте, какой канал лучший?»</b> По цене платящего: сколько тенге стоит один человек, который оплатил подписку, в каждом канале.</p>
     <p><b>«Когда полный запуск?»</b> Как только App Store и Google Play одобрят приложения: они на проверке, срок зависит от сторов. Веб-версия и Telegram работают уже сейчас.</p>
     <p><b>Как читать прогноз.</b> Базовый сценарий: реклама 150 тыс. ₸ в месяц с марта 2027, конверсия активного в платящего 8 %, отток 9 % в месяц — 341 платящий к ноябрю 2028. Оптимистичный: реклама 600 тыс. ₸ с января 2027, конверсия 12 %, отток 5 %, цена 1 990 ₸ со второго года — 6 739 платящих. Обе цифры — расчёт, а не обещание.</p>
-    <p><b>«Как прогноз сходится с раундом в 500 тыс. ₸?»</b> Никак, и это честно: на 500 тыс. мы узнаём, сколько стоит платящий из таргета. Даже базовый сценарий тратит на рекламу 150 тыс. ₸ в месяц, так что 400 тыс. на таргет хватит меньше чем на 3 месяца такого темпа. Какой сценарий ближе к жизни, покажет настоящая цена платящего, а рост — задача следующего раунда.</p>
   </aside>
 </section>
 
 <!-- ============ 08 TEAM ============ -->
 <section class="slide light s-team" data-name="team" data-title="Команда" data-tr="scroll">
   <div class="kicker">Команда</div>
-  <h2 class="h1" data-split>Нас двое. Весь продукт сделали сами.</h2>
-  <p class="lead">Работаем над AIFA с&nbsp;начала сентября.</p>
   <div class="ppl">
-    <div class="card person"><span class="av">М</span><div><b>Мақсат Мұхтарұлы</b><em>CTO</em><span>Написал весь продукт: Android, iPhone и&nbsp;веб из&nbsp;одного кода, сервер и&nbsp;свой движок разбора фраз на&nbsp;трёх языках.</span><span class="xp" data-fill-opt="expMaksat"></span></div></div>
-    <div class="card person"><span class="av">А</span><div><b>Анжелика Чернова</b><em>CEO</em><span>Пользователи, продажи, маркетинг и&nbsp;питч.</span><span class="xp" data-fill-opt="expAnzhelika"></span></div></div>
-  </div>
-  <div class="cnts">
-    <div><span class="n num"><span class="cnt" data-count="477">477</span></span><span class="l">коммитов</span></div>
-    <div><span class="n num"><span class="cnt" data-count="53">53</span></span><span class="l">модуля на&nbsp;сервере</span></div>
-    <div><span class="n num"><span class="cnt" data-count="36">36</span></span><span class="l">разделов в&nbsp;приложении</span></div>
-    <div><span class="n num"><span class="cnt" data-count="310663">310&nbsp;663</span></span><span class="l">тестовых фраз, точность выше 99&nbsp;%</span></div>
+    <div class="card person">
+      <div class="who"><img class="av" src="data:image/webp;base64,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" alt="Мақсат Мұхтарұлы"><div><b>Мақсат Мұхтарұлы</b><em>Founder, CEO</em></div></div>
+      <ul class="ach">
+        <li>Весь продукт в&nbsp;одиночку за&nbsp;полгода: Android, iPhone и&nbsp;веб из&nbsp;одного кода, сервер из&nbsp;53&nbsp;модулей</li>
+        <li>Свой движок разбора фраз на&nbsp;русском, казахском и&nbsp;английском: точность выше 99&nbsp;% на&nbsp;310&nbsp;663 тестовых фразах, без внешних&nbsp;ИИ</li>
+        <li>Голос и&nbsp;чеки распознаются на&nbsp;своём сервере: себестоимость платящего ≈&nbsp;20&nbsp;₸ в&nbsp;месяц</li>
+      </ul>
+    </div>
+    <div class="card person">
+      <div class="who"><img class="av" src="data:image/webp;base64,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" alt="Анжелика Чернова"><div><b>Анжелика Чернова</b><em>Co-Founder, CMO</em></div></div>
+      <ul class="ach">
+        <li>5 лет в&nbsp;edTech. Руковожу клиентским продуктом в&nbsp;Umschool&nbsp;KZ (подготовка к&nbsp;ЕНТ): 4&nbsp;000 учеников, 70&nbsp;кураторов, продления 80&nbsp;%</li>
+        <li>Запустила маркетинг AIFA с&nbsp;нуля: 40+ роликов, досмотр 32&nbsp;% при среднем ~20&nbsp;%</li>
+        <li>Первая платная реклама: 11&nbsp;регистраций за&nbsp;сутки, 300&nbsp;₸ за&nbsp;регистрацию</li>
+      </ul>
+    </div>
   </div>
   <aside class="notes">
     <p class="t">1:55 – 2:10</p>
-    <p>Нас двое. <b>Мақсат</b> написал весь продукт: приложения, сервер и собственный движок разбора фраз на трёх языках.</p>
-    <p>Я отвечаю за пользователей, продажи и маркетинг.</p>
+    <p><b>Мақсат</b> — основатель и CEO. Весь продукт, приложения, сервер и собственный движок разбора фраз на трёх языках, сделан Мақсатом за полгода.</p>
+    <p>Я — сооснователь и CMO: 5 лет в edTech, руковожу клиентским продуктом в Umschool, а маркетинг AIFA запустила с нуля.</p>
     <p class="t">Если спросят</p>
-    <p><b>«Сколько работаете?»</b> Над AIFA — с начала сентября. В репозитории 477 коммитов и 310 тысяч тестовых фраз; Мақсат сделал Android, iPhone и веб из одного кода.</p>
-    <p><b>«477 коммитов с сентября?»</b> В репозитории 477 коммитов всего. Код Мақсат начал летом: первый коммит 19 июня, до сентября их было 110, с сентября 367.</p>
+    <p><b>«Сколько работаете?»</b> Над AIFA — с начала сентября. Код Мақсат начал летом: первый коммит 19 июня, всего 477 коммитов, до сентября их было 110, с сентября 367.</p>
+    <p><b>«Кто пишет код?»</b> Мақсат: Android, iPhone и веб из одного кода, сервер из 53 модулей и 310 663 тестовые фразы, точность выше 99 %.</p>
   </aside>
 </section>
 
-<!-- ============ 09 ROUND ============ -->
-<section class="slide dark s-round" data-name="round" data-title="Раунд" data-tr="curtain">
+<!-- ============ 09 PARTNERS ============ -->
+<section class="slide dark s-round" data-name="partners" data-title="Партнёры" data-tr="curtain">
   <div class="glow" style="left:700px;top:-340px"></div>
-  <div class="kicker">Раунд</div>
-  <h2 class="h1" data-split>Привлекаем <em data-fill="askAmount" data-ph="сумма"></em> при&nbsp;оценке <em data-fill="valuation" data-ph="оценка"></em>.</h2>
-  <div class="card use">
-    <div class="lab">На что пойдут деньги</div>
-    <div class="bar"><i class="u1"></i><i class="u2"></i></div>
-    <div class="ul">
-      <div><span class="pc"><span data-fill="useAcq" data-ph="X"></span>&nbsp;%</span><b>Таргет</b><span>реклама уже идёт: на&nbsp;деньги раунда узнаём, сколько стоит платящий</span></div>
-      <div><span class="pc"><span data-fill="useServer" data-ph="Y"></span>&nbsp;%</span><b>Сервер в&nbsp;Казахстане</b><span>в&nbsp;дата-центре, с&nbsp;резервной копией: голос и&nbsp;чеки распознаём у&nbsp;себя</span></div>
-    </div>
+  <div class="kicker">Партнёры</div>
+  <h2 class="h1" data-split>Ищем партнёров, чтобы продвигать&nbsp;AIFA.</h2>
+  <div class="prt">
+    <div class="card"><svg class="ic"><use href="#i-users"/></svg><b>Вузы и&nbsp;студсообщества</b><span>амбассадоры AIFA и&nbsp;выход к&nbsp;студентам: они откликаются лучше всех</span></div>
+    <div class="card"><svg class="ic"><use href="#i-megaphone"/></svg><b>Блогеры и&nbsp;медиа про&nbsp;деньги</b><span>ролики и&nbsp;посты с&nbsp;оплатой за&nbsp;результат</span></div>
+    <div class="card"><svg class="ic"><use href="#i-bank"/></svg><b>Банки, МФО и&nbsp;финтех</b><span>эксперт, который проверит нашу кредитную математику</span></div>
   </div>
-  <div class="card goal">
-    <div class="lab">Что даст таргет</div>
-    <div class="big num">≈&nbsp;<span class="cnt" data-count="20">20</span></div>
-    <div class="bt">платящих</div>
-    <p>из&nbsp;≈&nbsp;440 регистраций и&nbsp;настоящая цена платящего для&nbsp;следующего раунда</p>
+  <div class="give">
+    <div class="lab">Что получит партнёр</div>
+    <ul>
+      <li><svg class="ic"><use href="#i-pct"/></svg>Процент с&nbsp;каждой подписки по&nbsp;своей ссылке</li>
+      <li><svg class="ic"><use href="#i-zap"/></svg>Premium для своей аудитории</li>
+    </ul>
   </div>
-  <div class="econ">
-    <div><b class="num">1&nbsp;490&nbsp;₸</b><span>подписка в&nbsp;месяц, первые 7&nbsp;дней бесплатно</span></div>
-    <svg class="ic ar"><use href="#i-arrow"/></svg>
-    <div><b class="num">1&nbsp;278&nbsp;₸</b><span>остаётся после комиссий сторов и&nbsp;налога</span></div>
-    <svg class="ic ar"><use href="#i-arrow"/></svg>
-    <div><b class="num">≈&nbsp;20&nbsp;₸</b><span>себестоимость платящего: только сервер, без внешних ИИ</span></div>
-    <svg class="ic ar"><use href="#i-arrow"/></svg>
-    <div><b class="num">17</b><span>платящих, чтобы выйти в&nbsp;ноль без&nbsp;зарплат</span></div>
-  </div>
-  <p class="fn">Комиссии: App Store и&nbsp;Google Play 15&nbsp;%, оплата на&nbsp;сайте 3,5&nbsp;%, налог 4&nbsp;%. Себестоимость ≈&nbsp;20&nbsp;₸ при 2&nbsp;000+ платящих, при 500 — около 60&nbsp;₸.</p>
-  <p class="intro"><svg class="ic"><use href="#i-users"/></svg>И&nbsp;одно знакомство: советник из&nbsp;банка или&nbsp;МФО, чтобы проверить нашу кредитную математику.</p>
   <aside class="notes">
-    <p class="t">2:10 – 2:30 · сумму и оценку скажите медленно, отдельно от остального</p>
-    <p>Мы привлекаем <b><span data-fill="askAmount" data-ph="[сумма]"></span> при оценке <span data-fill="valuation" data-ph="[оценка]"></span></b>: <span data-fill="useAcq" data-ph="[X]"></span> % на таргет, <span data-fill="useServer" data-ph="[Y]"></span> % на сервер в Казахстане.</p>
-    <p>Таргет даст <b>около 20 платящих</b> и настоящую цену платящего. А без зарплат в ноль выходим уже при <b>17 платящих</b>.</p>
+    <p class="t">2:10 – 2:30 · главное — кого ищем, говорите медленно</p>
+    <p>Сейчас мы ищем <b>партнёров</b>, которые помогут продвигать AIFA.</p>
+    <p>Вузы и студенческие сообщества — для амбассадоров, блогеры — с оплатой за результат, и эксперт из банка или МФО, чтобы проверить нашу кредитную математику.</p>
+    <p>Партнёр получает <b>процент с каждой подписки</b> по своей ссылке и Premium для своей аудитории.</p>
     <p class="t">Если спросят</p>
-    <p><b>«Чем ещё можете помочь?»</b> Одно знакомство: советник из банка или МФО, чтобы проверить нашу кредитную математику.</p>
-    <p><b>«Какая экономика?»</b> С 1 490 тенге после комиссий сторов и налога остаётся 1 278. Себестоимость платящего — около 20 тенге: всё работает на нашем сервере, без внешних ИИ. На новом сервере все текущие расходы оплачивают 34 платящих.</p>
+    <p><b>«Какой процент?»</b> Обсуждаем с каждым партнёром отдельно, по результату.</p>
+    <p><b>«Вы привлекаете инвестиции?»</b> Сейчас нет. Сначала найдём канал, который приводит платящих, и узнаем настоящую цену платящего. С этими цифрами вернёмся к разговору о раунде.</p>
+    <p><b>«Какая экономика?»</b> С 1 490 тенге после комиссий сторов и налога остаётся 1 278. Себестоимость платящего — около 20 тенге: всё работает на нашем сервере, без внешних ИИ. Без зарплат в ноль выходим при 17 платящих, на новом сервере — при 34.</p>
     <p><b>1 278 ₸:</b> 1 490 ₸ минус комиссии (App Store и Google Play 15 %, сайт 3,5 %, Telegram Stars) = 1 332 ₸, минус налог 4 % = 1 278 ₸.</p>
     <p><b>≈ 20 ₸:</b> только сервер — голос, чеки и данные на своём сервере, внешних ИИ нет. При 2 000+ платящих сервер 43 050 ₸ в месяц, это ≈ 21 ₸ на платящего; при 500 — около 60 ₸. Раньше было 90 ₸: внешний ИИ и поддержка, сейчас их нет.</p>
     <p><b>17 платящих:</b> постоянные расходы 21 485 ₸ в месяц (сервер 7 300, Claude 10 400, Apple 3 785) / 1 278 ₸. После переезда на сервер 4 ядра и 8 ГБ за 28 750 ₸ в месяц — 34 платящих.</p>
-    <p><b>≈ 20 платящих из таргета:</b> 400 тыс. ₸ по финмодели (900 ₸ за регистрацию, 60 % начинают вести учёт, 8 % из них платят) — это ≈ 440 регистраций, ≈ 270 начнут вести учёт, ≈ 20 заплатят. Это расчёт: настоящую цену регистрации и платящего покажет сам таргет.</p>
-    <p><b>Зарплаты:</b> из раунда не берём. Две зарплаты по 300 тыс. ₸ выручка покроет при ≈ 500 платящих (642 935 ₸ в месяц / 1 278 ₸ ≈ 503), это цель следующего раунда.</p>
-    <p><b>Сумма и оценка.</b> 500 тыс. ₸ (≈ 980 $) при оценке до раунда 50 млн ₸ (≈ 98 тыс. $): инвестор получает 0,5 / 50,5 ≈ 1 %. Формат обсуждаем: доля или SAFE с потолком оценки.</p>
-    <p><b>Почему 500 тыс. ₸.</b> Реклама уже идёт, деньги нужны только на таргет и сервер. 400 тыс. ₸ (80 %) — таргет: ≈ 440 регистраций и ≈ 20 платящих, этого хватит, чтобы увидеть цену платящего. 100 тыс. ₸ (20 %) — сервер 4 ядра и 8 ГБ в дата-центре в Казахстане на первые 3 месяца (28 750 ₸ × 3 ≈ 86 тыс.) и резервная копия. Дальше сервер оплачивают подписки: со всеми расходами в ноль выходим при 34 платящих.</p>
-    <p><b>Почему оценка 50 млн ₸.</b> Маленький чек покупает маленькую долю: за 500 тыс. инвестор получает около 1 %. Продукт уже работает на Android, iPhone и в вебе, есть свой движок разбора фраз и первые платящие. Это не отчёт о выручке, а цена за готовый продукт и команду.</p>
-    <p><b>«Почему так мало?»</b> Реклама уже идёт, и сначала хотим узнать настоящую цену платящего, а не тратить большие деньги вслепую. Когда цифры по таргету будут, придём за следующим раундом уже с ними.</p>
     <p><b>«Почему платный вход, а не бесплатная версия?»</b> RevenueCat, 2026: при платном входе к 35-му дню платят 10,7 %, при бесплатной версии — 2,1 %. Удержание за год почти одинаковое: 27 % и 28 %.</p>
     <p><b>«Почему заплатят 1 490 ₸?»</b> Это меньше 0,5 % медианной зарплаты. Платят за готовый ответ: сколько можно потратить и сколько на самом деле стоит кредит.</p>
   </aside>
@@ -915,7 +830,7 @@ body.blackout #black{display:block}
     <p class="t">2:30 – 2:40 · не переключайте слайд, пока идут вопросы: QR должен оставаться на экране</p>
     <p>Скажите <b>«кофе 1500»</b> — остальное AIFA сделает сама. QR на экране: попробуйте прямо сейчас. <b>Спасибо!</b></p>
     <p class="t">Откуда цифры, если спросят</p>
-    <p>10,5 млн заёмщиков, 51,2 % населения — Первое кредитное бюро, апрель 2026. Каждый третий с несколькими займами — опрос DEMOSCOPE, май 2026. 10 мест для денег и 11 нажатий — наш подсчёт для обычного горожанина. 3,1 млн и 56 млрд ₸ — горожане 20–44 лет (Бюро национальной статистики, январь 2026) × 72,7 % взрослых с кредитами (DEMOSCOPE, май 2026). 20 315 просмотров, 12 200 и 98 репостов, досмотр 32 % — Metricool и TikTok Studio. 310 663 тестовые фразы, 477 коммитов (первый 19 июня, с сентября 367), 53 модуля, 36 разделов — репозиторий AIFA на 1 декабря 2026. Прогноз, ≈ 20 платящих из таргета, 17, 34 и 500 платящих — финмодель AIFA. 10,7 % и 2,1 % — RevenueCat, State of Subscription Apps 2026.</p>
+    <p>10,5 млн заёмщиков, 51,2 % населения — Первое кредитное бюро, апрель 2026. Каждый третий с несколькими займами — опрос DEMOSCOPE, май 2026. 10 мест для денег и 11 нажатий — наш подсчёт для обычного горожанина. 188 млрд, 56 млрд и 840 млн ₸ — расчёт рынка на слайде 4; 3,1 млн и 56 млрд ₸ — горожане 20–44 лет (Бюро национальной статистики, январь 2026) × 72,7 % взрослых с кредитами (DEMOSCOPE, май 2026). 20 315 просмотров, 12 200 и 98 репостов, досмотр 32 % — Metricool и TikTok Studio. 310 663 тестовые фразы, 477 коммитов (первый 19 июня, с сентября 367), 53 модуля, 36 разделов — репозиторий AIFA на 1 декабря 2026. 300 ₸ за регистрацию — первая платная реклама в Instagram. Прогноз, 17 и 34 платящих — финмодель AIFA. 10,7 % и 2,1 % — RevenueCat, State of Subscription Apps 2026.</p>
     <p>Финансовые показатели — расчёт, а не отчёт, так и говорите. Если не знаете цифру — скажите, что пришлёте.</p>
   </aside>
 </section>
@@ -971,13 +886,7 @@ const FILL = {
   users: '30',        // сколько пользователей сейчас (Мақсат, 1 декабря)
   paying: '5',        // сколько из них платят
   appStore: 'на\u00a0рассмотрении', // статус App Store и Google Play
-  askAmount: '500 тыс. ₸', // сколько привлекаем (Мақсат, 2 декабря: «не 2 млн, не выше 500к»)
-  valuation: '50 млн ₸',  // оценка до раунда (предложение: инвестору 0,5 / 50,5 ≈ 1 %)
-  useAcq: '80',       // % денег на таргет (реклама уже идёт)
-  useServer: '20',    // % денег на сервер в Казахстане
   whatsapp: '+7 706 810 70 38',
-  expMaksat: '',      // необязательно: опыт Мақсата одной строкой (пусто = строки нет)
-  expAnzhelika: '',   // необязательно: опыт Анжелики одной строкой
 };
 
 const QR = {"url": "https://aifa.tail7106db.ts.net/?src=demoday", "rows": ["111111100101110111100011001111111", "100000100101110101011010101000001", "101110101001001010011110101011101", "101110100111000101100000001011101", "101110101000111100111001001011101", "100000101101100100011010001000001", "111111101010101010101010101111111", "000000000011100101000111100000000", "010010101011111101010111110110100", "001001011000001000101001110001100", "101111100111001011000101111001010", "001000011001001011100101011000000", "000111100010010100111110011011001", "000101010111011001011001100000100", "001010101111101101101111111110110", "010010000001001010100100011011000", "111010101011100010100110101010010", "111111011001011001101101010001100", "001000111010100110101101011101010", "111000011110011001000100111100001", "000111101000110101110110101111000", "101111001110011110100101000101010", "000010110101110010001111000011110", "000111010100111100100100010010011", "110010100101010011010110111110010", "000000001101100110101100100010110", "111111100011011001101000101011000", "100000100101011010011100100010001", "101110101100001010011110111111011", "101110100010010010100101101111010", "101110100000010001000101101111100", "100000101101010111001110100000000", "111111100010010000010101100000001"]};
@@ -1120,11 +1029,6 @@ function build() {
   }
 
   buildChart();
-
-  // use of funds bar follows the filled percentages
-  const u1 = $('.s-round .bar .u1'), u2 = $('.s-round .bar .u2');
-  const a = parseFloat(String(FILL.useAcq).replace(',', '.')), b = parseFloat(String(FILL.useServer).replace(',', '.'));
-  if (u1 && u2 && a > 0 && b > 0) { u1.style.flexGrow = a; u2.style.flexGrow = b; }
 
   $$('[data-split]').forEach(split);
 }
@@ -1387,82 +1291,9 @@ const scenes = {
   problem: {
     enter(c) {
       const s = c.el; head(c);
-      const facts = $$('.fact', s);
-      facts.forEach((f, j) => {
-        c.rise($('.n', f), 300 + j * 260, { dy: 30, duration: 900 });
-        c.rise($('.t', f), 420 + j * 260, { dy: 24, duration: 900 });
-      });
-      $$('.fact .cnt', s).forEach((e, j) => c.count(e, 320 + j * 260, 1400));
-      c.a($$('.places .pl', s), [{ opacity: 0, scale: .7 }, { opacity: 1, scale: 1 }], { duration: 700, delay: 640, stagger: 55, easing: EASE.spring });
-      c.a($('.ph-a', s), [{ opacity: 0, translate: '0 90px' }, { opacity: 1, translate: '0 0' }], { duration: 1200, delay: 250 });
-      c.a($('.ph-b', s), [{ opacity: 0, translate: '0 90px' }, { opacity: 1, translate: '0 0' }], { duration: 1200, delay: 380 });
-      c.fade($$('.cap', s), 800);
-      c.fade($('.vs', s), 900);
-      c.fade($('.src', s), 1600);
-
-      // left phone: eleven taps to save one expense; right phone: one phrase
-      const scr = $('.ph-a .scr', s);
-      const amt = $('.v-amt', scr), cat = $('.v-cat', scr), acc = $('.v-acc', scr);
-      const na = $('.na', s), nw = $('.nw', s), nb = $('.nb', s);
-      const m1 = $('.m1', s), m2 = $('.m2', s);
-      const tx = $('.ph-b .tx', s), mic = $('.ph-b .mic', s), use = $('use', mic);
-      const ph = tx.dataset.ph || 'Сообщение…';
-      c.text(amt, '0' + NB + '₸');
-      c.text(cat, 'не выбрана'); c.cls(cat, 'empty', true);
-      c.text(acc, 'не выбран'); c.cls(acc, 'empty', true);
-      $$('.chips .sel', scr).forEach(e => c.cls(e, 'sel', false));
-      c.text(na, '0'); c.text(nw, tapsWord(0));
-      c.hid(m1, true); c.hid(m2, true);
-      c.hide(nb);
-      c.restore.push(() => {
-        $$('.ripple', scr).forEach(r => r.remove());
-        $$('.keys .prs', scr).forEach(k => k.classList.remove('prs'));
-        tx.textContent = ph; tx.classList.remove('typing');
-        mic.classList.remove('send'); if (use) use.setAttribute('href', '#i-mic');
-      });
-
-      const T0 = 1350, DT = 370;
-      const targets = $$('[data-tap]', scr), marks = $$('.tap', scr);
-      let digits = '';
-      for (let n = 1; n <= 11; n++) {
-        const t = T0 + (n - 1) * DT;
-        marks.filter(m => +m.dataset.n === n).forEach(m => c.a(m, [{ opacity: 0, scale: 0 }, { opacity: 1, scale: 1 }], { duration: 550, delay: t + 60, easing: EASE.spring }));
-        const el = targets.find(e => e.dataset.tap.split(' ').includes(String(n)));
-        if (!el) continue;
-        c.later(t, () => {
-          ripple(c, scr, el);
-          na.textContent = String(n); nw.textContent = tapsWord(n);
-          c.a(na, [{ scale: 1.12 }, { scale: 1 }], { duration: 280, fill: 'none' });
-          const fx = el.dataset.fx;
-          if (fx === 'key') {
-            el.classList.add('prs');
-            c.later(170, () => el.classList.remove('prs'));
-            digits += el.dataset.d;
-            amt.textContent = fmt(+digits) + NB + '₸';
-          } else if (fx === 'sel') {
-            c.cls(el, 'sel', true);
-            if (n === 7) { cat.textContent = 'Транспорт'; c.cls(cat, 'empty', false); }
-            if (n === 8) cat.textContent = 'Транспорт · Такси';
-            if (n === 10) { acc.textContent = 'Kaspi Gold'; c.cls(acc, 'empty', false); }
-          } else if (fx === 'save') {
-            c.a(el, [{ scale: .94 }, { scale: 1 }], { duration: 400, fill: 'none', easing: EASE.spring });
-          } else {
-            c.a(el, [{ backgroundColor: '#EDE9E2' }, { backgroundColor: '#FFFFFF' }], { duration: 520, fill: 'none' });
-          }
-        });
-      }
-
-      c.later(T0 + 11 * DT + 350, async () => {
-        mic.classList.add('send'); if (use) use.setAttribute('href', '#i-send');
-        if (!(await c.type(tx, 'такси 2500', 15))) return;
-        await c.wait(260); if (!c.alive()) return;
-        tx.classList.remove('typing'); tx.textContent = ph;
-        mic.classList.remove('send'); if (use) use.setAttribute('href', '#i-mic');
-        flipShow(c, m1);
-        await c.wait(650); if (!c.alive()) return;
-        flipShow(c, m2, CARD, { duration: 700, easing: EASE.spring });
-        c.show(nb, [{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 900 });
-      });
+      rows(c, $$('.fact', s), 300, { dy: 30, duration: 900, stagger: 200 });
+      $$('.fact .cnt', s).forEach((e, j) => c.count(e, 320 + j * 200, 1400));
+      c.fade($('.src', s), 1400);
     },
   },
 
@@ -1488,7 +1319,6 @@ const scenes = {
       c.a($$('.lb', s), [{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 700, delay: 900, stagger: 180 });
       rows(c, $$('.ml', s), 450, { dy: 30, duration: 900, stagger: 170 });
       $$('.ml .cnt', s).forEach((e, j) => c.count(e, 500 + j * 170, 1500));
-      rows(c, $$('.next > *', s), 1300, { dy: 16, duration: 800, stagger: 90 });
       c.fade($('.src', s), 1600);
     },
   },
@@ -1501,20 +1331,19 @@ const scenes = {
       rows(c, $$('.rw', s), 480, { dy: 24, duration: 800, stagger: 110 });
       c.a($$('.rw i.y', s), [{ opacity: 0, scale: 0 }, { opacity: 1, scale: 1 }], { duration: 700, delay: 820, stagger: 110, easing: EASE.spring });
       c.fade($('.key', s), 1300, { duration: 800 });
-      c.rise($('.punch', s), 1450, { dy: 20, duration: 900 });
     },
   },
 
   traction: {
     enter(c) {
       const s = c.el; head(c);
-      rows(c, $$('.kpi', s), 300, { dy: 40, duration: 1000, stagger: 140 });
-      $$('.kpi .cnt', s).forEach((e, j) => c.count(e, 500 + j * 140, 1600));
-      c.a($('.tl .ln i', s), [{ scale: '0 1' }, { scale: '1 1' }], { duration: 1500, delay: 800, easing: 'cubic-bezier(.3,0,.3,1)' });
+      c.a($('.tl .ln i', s), [{ scale: '0 1' }, { scale: '1 1' }], { duration: 1500, delay: 300, easing: 'cubic-bezier(.3,0,.3,1)' });
       $$('.tl .ev', s).forEach((ev, j) => {
-        c.a($('.pt', ev), [{ opacity: 0, scale: 0 }, { opacity: 1, scale: 1 }], { duration: 600, delay: 800 + j * 420, easing: EASE.spring });
-        c.a([$('b', ev), $(':scope > span', ev)], [{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: 860 + j * 420, stagger: 80 });
+        c.a($('.pt', ev), [{ opacity: 0, scale: 0 }, { opacity: 1, scale: 1 }], { duration: 600, delay: 300 + j * 300, easing: EASE.spring });
+        c.a([$('b', ev), $(':scope > span', ev)], [{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: 360 + j * 300, stagger: 80 });
       });
+      rows(c, $$('.kpi', s), 900, { dy: 40, duration: 1000, stagger: 140 });
+      $$('.kpi .cnt', s).forEach((e, j) => c.count(e, 1100 + j * 140, 1600));
     },
   },
 
@@ -1537,25 +1366,18 @@ const scenes = {
   team: {
     enter(c) {
       const s = c.el; head(c);
-      c.fade($('.lead', s), 400);
-      rows(c, $$('.person', s), 480, { dy: 40, duration: 1000, stagger: 160 });
-      c.a($$('.person .av', s), [{ opacity: 0, scale: .5 }, { opacity: 1, scale: 1 }], { duration: 900, delay: 700, stagger: 160, easing: EASE.spring });
-      rows(c, $$('.cnts > div', s), 1000, { dy: 24, duration: 800, stagger: 100 });
-      $$('.cnts .cnt', s).forEach((e, j) => c.count(e, 1050 + j * 100, 1500));
+      rows(c, $$('.person', s), 300, { dy: 40, duration: 1000, stagger: 160 });
+      c.a($$('.person .av', s), [{ opacity: 0, scale: .5 }, { opacity: 1, scale: 1 }], { duration: 900, delay: 500, stagger: 160, easing: EASE.spring });
+      rows(c, $$('.person .ach li', s), 800, { dy: 16, duration: 800, stagger: 90 });
     },
   },
 
-  round: {
+  partners: {
     enter(c) {
       const s = c.el; head(c);
-      c.rise($('.use', s), 250, { dy: 40, duration: 1000 });
-      c.rise($('.goal', s), 380, { dy: 40, duration: 1000 });
-      c.a($$('.bar i', s), [{ scale: '0 1' }, { scale: '1 1' }], { duration: 1000, delay: 700, stagger: 160, easing: EASE.inout });
-      rows(c, $$('.ul > div', s), 850, { dy: 20, duration: 800, stagger: 120 });
-      c.count($('.goal .cnt', s), 600, 1500);
-      c.a($$('.econ > *', s), [{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: 1100, stagger: 110 });
-      c.fade($('.fn', s), 1800);
-      c.rise($('.intro', s), 1950, { dy: 16, duration: 900 });
+      rows(c, $$('.prt .card', s), 300, { dy: 40, duration: 1000, stagger: 140 });
+      c.fade($('.give .lab', s), 900);
+      rows(c, $$('.give li', s), 1000, { dy: 16, duration: 800, stagger: 120 });
     },
   },
 
