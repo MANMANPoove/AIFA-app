@@ -463,14 +463,13 @@ var SRC = (function(){
 // шагам» shows the two as rows of their own. A link that already names a
 // half (?src=meta-reel40-tg) opens that half, for checking each by hand.
 // Every other label keeps the page as it was.
+// Test over (2026-12-02): every meta-* visitor goes to Telegram, including
+// browsers that remembered the demo half and ?src=…-demo links.
 var ARM = (function(){
   if (!/^meta-/.test(SRC)) return '';
-  var m = SRC.match(/-(demo|tg)$/);
-  if (m) return m[1];
-  var a = store('aifa_meta_arm');
-  if (a !== 'demo' && a !== 'tg') { a = Math.random() < 0.5 ? 'demo' : 'tg'; store('aifa_meta_arm', a); }
-  SRC = clean(SRC.slice(0, 40 - a.length - 1) + '-' + a);
-  return a;
+  var base = SRC.replace(/-(demo|tg)$/, '');
+  SRC = clean(base.slice(0, 40 - 3) + '-tg');
+  return 'tg';
 })();
 if (ARM) document.documentElement.setAttribute('data-arm', ARM);
 var VISITOR = (function(){
