@@ -210,13 +210,34 @@
     // for this tab so a reload during the load still counts); nothing typed,
     // nothing that names a person. Dart adds the form's steps
     // (core/signup_funnel.dart).
+    //
+    // Inside Telegram (the landing's «Открыть в Telegram», Maksat 2026-12-01:
+    // those visitors were missing from the funnel) the landing's id comes in
+    // the start parameter, startapp=<src>__<id>, which Telegram hands over as
+    // ?tgWebAppStartParam= and inside the launch data in the address's #.
+    // Those steps have their own kinds (tg_open, tg_ready, tg_leave,
+    // tg_error), so the web sign-up path is not mixed with them.
     (function () {
       var q = new URLSearchParams(location.search);
       function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+      function clean(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '').slice(0, 40); }
+      function tgStart() {
+        var sp = q.get('tgWebAppStartParam') || '';
+        if (!sp) {
+          try { sp = new URLSearchParams(new URLSearchParams(location.hash.slice(1)).get('tgWebAppData') || '').get('start_param') || ''; } catch (e) { sp = ''; }
+        }
+        return sp.toLowerCase();
+      }
       var vid = q.get('vid') || '';
-      var src = (q.get('src') || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '').slice(0, 40);
-      if (/^[0-9a-z]{16,40}$/.test(vid)) { ss('aifa_funnel', vid + ' ' + src); }
-      else { var kept = (ss('aifa_funnel') || '').split(' '); vid = kept[0] || ''; src = kept[1] || ''; }
+      var src = clean(q.get('src'));
+      var tg = '';
+      var sp = tgStart(), cut = sp.indexOf('__');
+      if (!/^[0-9a-z]{16,40}$/.test(vid) && cut > 0) { vid = sp.slice(cut + 2); src = clean(sp.slice(0, cut)); tg = 'tg'; }
+      if (/^[0-9a-z]{16,40}$/.test(vid)) { ss('aifa_funnel', vid + ' ' + src + ' ' + tg); }
+      else { var kept = (ss('aifa_funnel') || '').split(' '); vid = kept[0] || ''; src = kept[1] || ''; tg = kept[2] || ''; }
+      // The same step, named for where the app runs.
+      var K = tg ? { page: 'tg_open', ready: 'tg_ready', leave: 'tg_leave', error: 'tg_error' }
+        : { page: 'app_page', ready: 'app_ready', leave: 'app_leave', error: 'app_error' };
       var host = location.hostname;
       var off = !/^[0-9a-z]{16,40}$/.test(vid) || host === 'localhost' || host === '127.0.0.1';
       var api = /(^|\.)tail7106db\.ts\.net$/.test(host) ? '/api/v1' : 'https://aifa.tail7106db.ts.net/api/v1';
@@ -235,12 +256,12 @@
             .catch(function () {});
         } catch (e) {}
       }
-      window.__aifaFunnel = send;
-      window.__aifaFunnelReady = function () { if (!ready) { ready = true; send('app_ready'); } };
-      send('app_page');
+      window.__aifaFunnel = function (kind, detail) { send(K[{ app_error: 'error' }[kind]] || kind, detail); };
+      window.__aifaFunnelReady = function () { if (!ready) { ready = true; send(K.ready); } };
+      send(K.page);
       window.addEventListener('flutter-first-frame', window.__aifaFunnelReady);
-      document.addEventListener('visibilitychange', function () { if (document.hidden && !ready) send('app_leave'); });
-      window.addEventListener('pagehide', function () { if (!ready) send('app_leave'); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden && !ready) send(K.leave); });
+      window.addEventListener('pagehide', function () { if (!ready) send(K.leave); });
       // The app's own script that did not arrive (main.dart.js, the engine)
       // or broke before the first screen. Not the pixel or an extension: an
       // ad blocker stopping fbevents.js is not the app failing.
@@ -248,8 +269,8 @@
       window.addEventListener('error', function (e) {
         if (ready || !e) return;
         var t = e.target;
-        if (t && t.tagName === 'SCRIPT') { if (own.test(t.src || '')) send('app_error', 'script'); return; }
-        if (own.test(e.filename || '')) send('app_error', 'js');
+        if (t && t.tagName === 'SCRIPT') { if (own.test(t.src || '')) send(K.error, 'script'); return; }
+        if (own.test(e.filename || '')) send(K.error, 'js');
       }, true);
     })();
   </script>
