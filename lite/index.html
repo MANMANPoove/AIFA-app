@@ -529,6 +529,22 @@
           var u = tg.initDataUnsafe && tg.initDataUnsafe.user;
           return (u && u.language_code) || '';
         },
+        // Notifications come as messages from the AIFA bot (no Web Push in
+        // Telegram): may the bot write to this person?
+        canWrite: function () {
+          var u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+          return !!(u && u.allows_write_to_pm);
+        },
+        // Telegram's own «allow the bot to message you?»; resolves 'allowed',
+        // 'denied' or 'unsupported' (Telegram older than 6.9).
+        requestWrite: function () {
+          return new Promise(function (resolve) {
+            try {
+              if (!tg.isVersionAtLeast('6.9')) { resolve('unsupported'); return; }
+              tg.requestWriteAccess(function (ok) { resolve(ok ? 'allowed' : 'denied'); });
+            } catch (e) { resolve('unsupported'); }
+          });
+        },
         // A page in the phone's browser, outside Telegram.
         openLink: function (url) { tg.openLink(url); },
         // Premium for Stars: resolves 'paid', 'cancelled', 'failed' or 'pending'.
