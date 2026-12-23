@@ -11,6 +11,10 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Safari on iPhone offers the App Store app in Apple's own strip at the
+       top (Smart App Banner); not shown inside Telegram or once added to
+       the home screen. -->
+  <meta name="apple-itunes-app" content="app-id=6829686656">
   <meta name="description" content="AIFA — личный финансовый помощник. Записывайте траты одной фразой.">
   <meta name="theme-color" content="#F4F1EB">
 
@@ -290,11 +294,11 @@
       }
       var T = {
         ru: { open: 'Открываем AIFA…', slow: 'Ещё пара секунд: первый запуск дольше, дальше AIFA открывается быстрее',
-              fail: 'Не удалось загрузить приложение.<br>Обновите страницу — если не помогает, попробуйте другой браузер.' },
+              fail: 'Не удалось загрузить приложение.<br>Обновите страницу. Если не поможет, попробуйте другой браузер.' },
         kk: { open: 'AIFA ашылып жатыр…', slow: 'Тағы бірнеше секунд: алғашқы іске қосу ұзағырақ, кейін AIFA тезірек ашылады',
-              fail: 'Қолданба жүктелмеді.<br>Бетті жаңартыңыз — көмектеспесе, басқа браузерді қолданып көріңіз.' },
+              fail: 'Қосымша жүктелмеді.<br>Бетті жаңартыңыз. Көмектеспесе, басқа браузерді қолданып көріңіз.' },
         en: { open: 'Opening AIFA…', slow: 'A few more seconds: the first start takes longer, after that AIFA opens faster',
-              fail: 'Could not load the app.<br>Refresh the page — if that does not help, try another browser.' }
+              fail: 'Could not load the app.<br>Refresh the page. If that does not help, try another browser.' }
       }[lang];
       label.textContent = T.open;
 

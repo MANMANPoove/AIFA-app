@@ -103,6 +103,23 @@ body,.t,.btn,.mini{transition:background-color .35s ease,color .35s ease}
   .dock.on{transform:none}
   .dock .btn{width:100%;padding:15px 24px;font-size:1.04rem}
 }
+/* «Открыть на компьютере» (Maksat, 2026-12-23: the computer version is on
+   the site, the landing needs a button that opens it). It goes to the app
+   itself, not to the sign-up form, so a person who already has an account
+   gets to their money in one press. Outlined, so the bronze button stays the
+   one the eye lands on. Only where there is a mouse and a wide window: on a
+   phone the words would be untrue, and «Начать бесплатно» opens the same app. */
+.ways{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.desk{display:none;align-items:center;justify-content:center;gap:10px;color:var(--on);font-weight:600;font-size:1.1rem;letter-spacing:-.01em;padding:17px 28px;border-radius:999px;border:1px solid color-mix(in srgb,var(--on) 26%,transparent);transition:border-color .2s,background-color .2s}
+.desk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.desk:hover{border-color:color-mix(in srgb,var(--on) 60%,transparent);background:color-mix(in srgb,var(--on) 5%,transparent)}
+.btn:focus-visible,.desk:focus-visible{outline:2px solid var(--on);outline-offset:3px}
+@media(min-width:700px) and (any-hover:hover){
+  .ways{flex-direction:row;justify-content:center}
+  .ways .btn{width:auto}
+  .desk{display:inline-flex}
+}
+[data-arm] .desk{display:none}
 .fine{font-size:.82rem;color:var(--soft)}
 .fine a{text-decoration:underline;text-underline-offset:3px}
 /* Meta ads A/B (Maksat, 2026-11-30): no «Скоро в App Store / Google Play»
@@ -275,7 +292,8 @@ footer a.ftfaq:hover{border-color:currentColor}
 <header class="tophero">
   <h1><span data-t="h1a">Учёт денег</span><br><span class="grad" data-t="h1b">одной фразой.</span></h1>
   <p class="sub" data-t="sub">Введите трату за 5 секунд. AIFA сама всё посчитает.</p>
-  <div class="cta"><a class="btn signup" href="#" data-t="go">Начать бесплатно</a>
+  <div class="cta"><div class="ways"><a class="btn signup" href="#" data-t="go">Начать бесплатно</a>
+      <a class="desk" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span data-t="desk">Открыть на компьютере</span></a></div>
     <p class="fine"><span data-t="fine">7 дней бесплатно.</span></p>
     <div class="stores">
       <a class="store appstore" href="https://apps.apple.com/app/id6829686656" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="nowA">Уже в</small> <b data-t="appst">App Store</b></span></a>
@@ -382,7 +400,8 @@ footer a.ftfaq:hover{border-color:currentColor}
 
 <section class="final">
   <h2 data-t="fin">Начните с одной траты.</h2>
-  <div class="cta"><a class="btn signup" href="#" data-t="go">Начать бесплатно</a><p class="fine" data-t="fine">7 дней бесплатно.</p>
+  <div class="cta"><div class="ways"><a class="btn signup" href="#" data-t="go">Начать бесплатно</a>
+      <a class="desk" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg><span data-t="desk">Открыть на компьютере</span></a></div><p class="fine" data-t="fine">7 дней бесплатно.</p>
     <div class="stores">
       <a class="store appstore" href="https://apps.apple.com/app/id6829686656" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.79c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.22.87-1.28 1.23-2.51 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 6.03c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small data-t="nowA">Уже в</small> <b data-t="appst">App Store</b></span></a>
       <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.6v16.8c0 .5.5.8.9.6l14.1-8.4c.4-.2.4-.8 0-1L6.4 3c-.4-.2-.9.1-.9.6z"/><path d="M5.8 3.4 15 12l-9.2 8.6M12.2 9.4l3.6 2.6M12.2 14.6l3.6-2.6" stroke-width="1.3" opacity=".55"/></svg><span><small data-t="soonG">Скоро в</small> <b data-t="gplay">Google Play</b></span></span>
@@ -397,7 +416,7 @@ footer a.ftfaq:hover{border-color:currentColor}
 'use strict';
 var STR = {
  ru:{h1a:'Учёт денег', h1b:'одной фразой.', sub:'Введите трату за 5 секунд. AIFA сама всё посчитает.',
-     go:'Начать бесплатно', go2:'Начать', fine:'7 дней бесплатно.',
+     go:'Начать бесплатно', go2:'Начать', desk:'Открыть на компьютере', fine:'7 дней бесплатно.',
      goD:'Попробовать без регистрации', go2D:'Попробовать', fineD:'Без почты и пароля. 7 дней бесплатно.',
      goT:'Открыть в Telegram', go2T:'Открыть', fineT:'Вход в один тап. 7 дней бесплатно.', noTg:'Нет Telegram? Создать аккаунт',
      chatH:'Пишете как другу', chatC:'AIFA сама понимает, что, сколько и на что',
@@ -413,14 +432,14 @@ var STR = {
      n1:'Покупка <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Записано: Продукты <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'Как поставить AIFA иконкой на телефон', faq:'FAQ · Частые вопросы', sup:'Поддержка', priv:'Политика конфиденциальности', fin:'Начните с одной траты.',
      nowA:'Уже в', appst:'App Store', soonG:'Скоро в', gplay:'Google Play', nowT:'Уже в', tgN:'Telegram'},
  kk:{h1a:'Ақша есебі', h1b:'бір сөйлеммен.', sub:'Шығысты 5 секундта енгізіңіз. Қалғанын AIFA өзі есептейді.',
-     go:'Тегін бастау', go2:'Бастау', fine:'7 күн тегін.',
+     go:'Тегін бастау', go2:'Бастау', desk:'Компьютерде ашу', fine:'7 күн тегін.',
      goD:'Тіркелусіз байқап көру', go2D:'Байқау', fineD:'Поштасыз және құпиясөзсіз. 7 күн тегін.',
      goT:'Telegram-да ашу', go2T:'Ашу', fineT:'Бір түртумен кіру. 7 күн тегін.', noTg:'Telegram жоқ па? Аккаунт ашу',
      chatH:'Досыңызға жазғандай', chatC:'AIFA не, қанша және неге екенін өзі түсінеді',
      m1:'кофе 1500', m2:'такси 2300 және түскі ас 3500', recd:'✓ Жазылды', r1:'Кофе', r2:'Такси', r3:'Түскі ас',
      voice:'Дауыспен', voiceC:'айтыңыз, жазылды', langC:'үш тілді түсінеді',
      ringT:'қазан', ringH:'Бүкіл ай бір экранда', c1:'Азық-түлік', c2:'Кафе', c3:'Такси', c4:'Басқа',
-     rcpt:'Чек не QR', rcptC:'суретке түсіріңіз, сатып алулар бөлінеді', stmtC:'және басқа банктер: PDF не Excel үзінді',
+     rcpt:'Чек не QR', rcptC:'суретке түсіріңіз, сатып алулар бөлінеді', stmtC:'және басқа банктер: PDF не Excel көшірмесі',
      freeB:'7 күн', freeC:'бәрі тегін', debt:'Қарыздар мен несиелер', debtC:'кім кімге қарыз, төлем қашан',
      limH:'Айлық лимиттер', limC:'AIFA 80% және 100%-да ескертеді', limN:'Тамақ', limL:'Ай соңына дейін 15&nbsp;000&nbsp;₸ қалды',
      goalH:'Жинақтар', goalC:'«наурызға дейін телефонға 400 000»', goalN:'Телефон', goalL:'Айына 70&nbsp;000&nbsp;₸ салыңыз',
@@ -429,7 +448,7 @@ var STR = {
      n1:'Сатып алу <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Жазылды: Азық-түлік <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'AIFA-ны телефонға белгіше ретінде қалай қою керек', faq:'FAQ · Жиі сұрақтар', sup:'Қолдау', priv:'Құпиялылық саясаты', fin:'Бір шығыстан бастаңыз.',
      nowA:'Қазір', appst:'App Store-да', soonG:'Жақында', gplay:'Google Play-де', nowT:'Қазір', tgN:'Telegram-да'},
  en:{h1a:'Track money', h1b:'in one phrase.', sub:'Add a spend in 5 seconds. AIFA does the maths.',
-     go:'Start for free', go2:'Start', fine:'7 days free.',
+     go:'Start for free', go2:'Start', desk:'Open on your computer', fine:'7 days free.',
      goD:'Try without signing up', go2D:'Try it', fineD:'No e-mail, no password. 7 days free.',
      goT:'Open in Telegram', go2T:'Open', fineT:'One-tap sign-in. 7 days free.', noTg:'No Telegram? Create an account',
      chatH:'Text it like to a friend', chatC:'AIFA works out what, how much and on what',
@@ -559,6 +578,10 @@ document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('cl
   else if (ARM === 'tg') { beacon('click_tg'); px('OpenTelegram'); }
   else { beacon('click_signup'); px('StartSignup'); }
 }); });
+// «Открыть на компьютере» leads to the app too, so in the step funnel it is
+// the same step; which button it was is in the «click» beacon (desk_hero).
+// No pixel event: it opens the app, it does not start a sign-up.
+document.querySelectorAll('.desk').forEach(function(a){ a.addEventListener('click', function(){ beacon('click_signup'); }); });
 // Half B: «Нет Telegram? Создать аккаунт» under each main button, so a
 // visitor without Telegram is not stuck (the account keeps the -tg label).
 if (ARM === 'tg') document.querySelectorAll('.cta .fine').forEach(function(f){
@@ -585,6 +608,7 @@ if (ARM === 'tg') document.querySelectorAll('.cta .fine').forEach(function(f){
   }
   function name(a){
     if (a.classList.contains('signup')) return 'signup_' + spot(a);
+    if (a.classList.contains('desk')) return 'desk_' + spot(a);
     if (a.classList.contains('appstore')) return 'appstore_' + spot(a);
     if (a.classList.contains('tgapp')) return 'tg_' + spot(a);
     if (a.classList.contains('altsignup')) return 'altsignup_' + spot(a);
@@ -681,6 +705,7 @@ function setLang(l){
   var main = ARM === 'demo' ? APP + '?demo=1' + tail(l) : ARM === 'tg' ? TG_LINK : APP + '?signup=1' + tail(l);
   document.querySelectorAll('.signup').forEach(function(a){ a.href=main; a.removeAttribute('target'); a.removeAttribute('rel'); });
   document.querySelectorAll('.altsignup').forEach(function(a){ a.href=APP+'?signup=1'+tail(l); });
+  document.querySelectorAll('.desk').forEach(function(a){ a.href=APP+'?'+tail(l).slice(1); });
   document.getElementById('shot').src='shots/home-'+l+'.webp';
   store('aifa-lang', l);
 }

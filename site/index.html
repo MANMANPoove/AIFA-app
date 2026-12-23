@@ -538,6 +538,11 @@ svg{display:block}
 .final h2{font-size:var(--s4);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:14ch;margin-inline:auto}
 .final .lede{margin-inline:auto}
 .final .hero-cta{justify-content:center}
+/* «Открыть на компьютере»: only with a mouse and a wide window (start.html). */
+.hero-cta .desk{display:none}
+.hero-cta .desk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero-cta .desk:hover svg{transform:none}
+@media(min-width:700px) and (any-hover:hover){.hero-cta .desk{display:inline-flex}}
 .contact{margin-top:2.6rem;font-family:var(--mono);font-size:.78rem;color:var(--soft-d);letter-spacing:.04em;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.4rem}
 .contact span{user-select:all}
 .ask{margin:3.2rem auto 0;max-width:640px;padding-top:2.4rem;border-top:1px solid var(--hair-d)}
@@ -869,6 +874,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
       </div>
       <div class="hero-cta">
         <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup"><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line desk" href="https://manmanpoove.github.io/AIFA-app/lite/" data-app="open"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg> <span data-i18n="cta.desk">Открыть на компьютере</span></a>
       </div>
       <p class="cta-note" data-i18n="cta.note">Регистрация за минуту, 7 дней всё бесплатно.</p>
     </div>
@@ -1197,6 +1203,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
         <h3>Premium</h3>
         <p class="price"><span id="price-month">1 490 ₸</span> <small data-i18n="pr.month">в месяц</small></p>
         <p class="per-day" id="price-day" data-i18n="pr.day">около 50 ₸ в день</p>
+        <p class="per-day" id="price-alt" data-i18n="pr.alt">или 9 990 ₸ в год. Для семьи до 5 человек: 2 490 ₸ в месяц или 19 990 ₸ в год</p>
         <ul>
           <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p1">Всё, что было в пробном периоде</span></li>
           <li><svg><use href="#i-check"/></svg><span data-i18n="pr.p2">Автозапись покупок с телефона</span></li>
@@ -1253,6 +1260,7 @@ img.scr.shot[data-s="3"]{background:var(--dark)}
     <p class="lede rv" data-i18n="fn.p">Создайте аккаунт за минуту: первые 7 дней всё бесплатно.</p>
     <div class="hero-cta rv">
       <a class="btn magnet" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1" data-app="signup"><span data-i18n="cta.signup">Создать аккаунт</span> <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--line desk" href="https://manmanpoove.github.io/AIFA-app/lite/" data-app="open"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg> <span data-i18n="cta.desk">Открыть на компьютере</span></a>
     </div>
     <p class="inst rv"><a href="install.html" data-i18n="cta.inst">Как поставить AIFA иконкой на телефон или компьютер</a></p>
     <div class="ask rv" id="contacts">
@@ -1311,7 +1319,7 @@ kk: {
   'app.p':'Бұл нақты қосымшаның скриншоттары. Олардағы тіл сайт тілімен бірге ауысады.',
   'app.tabs':'Қосымша экрандары','app.phone':'AIFA қосымшасының экраны',
   's0.eb':'Басты бет','s0.h':'Баланс және жылдам енгізу',
-  's0.p':'Жоғарыда барлық әмиянның жалпы балансы. Төменде жазуға арналған түймелер: мәтінмен, дауыспен, чек суретімен, QR арқылы не үзіндіден.',
+  's0.p':'Жоғарыда барлық әмиянның жалпы балансы. Төменде жазуға арналған түймелер: мәтінмен, дауыспен, чек суретімен, QR арқылы не банк көшірмесінен.',
   's0.l1':'Енгізу жолы бірден ашылады','s0.l2':'Күн, апта және ай бойынша кіріс пен шығыс',
   's1.eb':'Әмияндар','s1.h':'Карталар, қолма-қол ақша, несиелер, қарыздар және жинақтар',
   's1.p':'Барлық әмиян бір экранда. Төменде бөліп төлеулер, қаншасы төленгені, қарыздар: кім кімге қанша қарыз, және жинақтар: мерзімге үлгеру үшін айына қанша салу керек.',
@@ -1321,13 +1329,13 @@ kk: {
   's2.l1':'Апта / ай / жыл ауыстырғышы','s2.l2':'Санаттарға лимит: AIFA 80% және 100%-да ескертеді',
   's3.eb':'Ассистент','s3.h':'Шығыстарды жазатын чат',
   's3.p':'Орысша, қазақша не ағылшынша жазыңыз. Қате жазбаны бір түймемен болдырмауға болады. Мысалы, бір айда кафеге қанша кеткенін сұрауға болады.',
-  's3.l1':'Дауыс, чек суреті және үзінділер чаттың ішінде','s3.l2':'Соңғы жазбаны бір түймемен болдырмау',
+  's3.l1':'Дауыс, чек суреті және банк көшірмелері чаттың ішінде','s3.l2':'Соңғы жазбаны бір түймемен болдырмау',
   'm.morning':'ҚАЙЫРЛЫ ТАҢ','m.ins2':'42 300 ₸, бұрын 35 800 ₸',
   'm.g1':'Түркияға демалыс','m.halyk':'HALYK ДЕПОЗИТ','m.sav':'ЖИНАҚ · 14,5%',
   'm.loans':'НЕСИЕЛЕР','m.loan':'Бөліп төлеу · iPhone 15','m.loan2':'12-ден 4','m.loan3':'ҚАЛДЫ 312 000 ₸ · ТӨЛЕМ 3-ІНДЕ',
   'm.debts':'ҚАРЫЗДАР','m.rec':'ТҰРАҚТЫ ТӨЛЕМДЕР',
   'm.exp':'Шығыстар','m.inc':'Кірістер','m.fc':'Болжам','m.total':'БАРЛЫҚ ШЫҒЫС','m.limits':'ЛИМИТТЕР','m.left':'70 000 ₸-ден 15 200 қалды',
-  'm.c1':'үзіндіні талдап, ақша неге көп кететінін айт','m.c2':'84 операция қостым, 6 көшірмені өткізіп жібердім. Ең көбі азық-түлікке кетеді:',
+  'm.c1':'банк көшірмесін талдап, ақша неге көп кететінін айт','m.c2':'84 операция қостым, 6 көшірмені өткізіп жібердім. Ең көбі азық-түлікке кетеді:',
   'm.c3':'ШЫҒЫСТАР · МАУСЫМ','m.c4':'Қалай азайтуға болады?','m.msg':'Хабарлама…',
   'cat.groceries':'Азық-түлік','cat.rent':'Жалдау ақысы','cat.cafe':'Кафе','cat.taxi':'Такси','cat.rest':'Қалғаны',
   'rc.eb':'Чектер','rc.h':'Қолмен енгізудің орнына чек суреті',
@@ -1363,7 +1371,7 @@ kk: {
   'pl.a2':'Осы айда кафеге жоспардан 6 400 ₸ көп кетті. Ай соңына дейін азайтамыз ба?',
   'in.eb':'Ішінде не бар','in.h':'AIFA-да тағы не бар',
   'in.debt':'Қарыздар','in.debtp':'Кім кімге, қанша және қай күнге дейін қарыз.',
-  'in.imp':'Үзінді импорты','in.impp':'PDF, CSV, XLSX. Қайталанған жолдар журналға түспейді.',
+  'in.imp':'Банк көшірмесін импорттау','in.impp':'PDF, CSV, XLSX. Қайталанған жолдар журналға түспейді.',
   'in.goal':'Мақсаттар','in.goalp':'Қанша жиналғаны және мерзімге үлгеретініңіз көрінеді.','in.goal2':'наурызға дейін 500 000-нан',
   'in.auto':'Автоматтандыру','in.autop':'Ереже бір рет қойылады да, әрі қарай өзі орындалады.',
   'in.auto1':'жалақы түскенде <i>→</i> 20% жина','in.auto2':'әр айдың 1-і <i>→</i> жалдау ақысы 150 000',
@@ -1372,15 +1380,15 @@ kk: {
   'in.lang':'Үш тіл','in.langp':'Орысша, қазақша және ағылшынша. Тілді ауыстырудың қажеті жоқ, AIFA әрқайсысын түсінеді.',
   'pr.eb':'Баға','pr.h':'7 күн тегін, одан кейін жазылым',
   'pr.t1':'Сынақ мерзімі','pr.free':'Бір апта бәрі тегін','pr.forever':'7 күн',
-  'pr.f1':'Барлық мүмкіндік, шектеусіз','pr.f2':'Картасыз және төлемсіз','pr.f3':'Сатып алуды автожазу, чектер, үзінділер және чат','pr.f4':'Excel есебі',
+  'pr.f1':'Барлық мүмкіндік, шектеусіз','pr.f2':'Картасыз және төлемсіз','pr.f3':'Сатып алуды автожазу, чектер, банк көшірмелері және чат','pr.f4':'Excel есебі',
   'pr.web':'Веб-нұсқаны ашу','pr.t2':'Жазылым','pr.month':'айына',
-  'pr.p1':'Сынақ мерзіміндегінің бәрі','pr.p2':'Телефоннан сатып алуды автожазу','pr.p3':'Шектеусіз чектер мен үзінділер','pr.p4':'Кез келген кезеңге аналитика','pr.p5':'Жаңа мүмкіндіктер шыққан сайын',
+  'pr.p1':'Сынақ мерзіміндегінің бәрі','pr.p2':'Телефоннан сатып алуды автожазу','pr.p3':'Шектеусіз чектер мен банк көшірмелері','pr.p4':'Кез келген кезеңге аналитика','pr.p5':'Жаңа мүмкіндіктер шыққан сайын',
   'pr.trial':'Алғашқы 7 күн тегін','pr.fine':'Жазылымды кез келген уақытта тоқтатуға болады.',
   'fn.h':'Өзіңіз байқап көріңіз','fn.p':'Аккаунтты бір минутта ашыңыз: алғашқы 7 күн бәрі тегін.','fn.again':'Талдауды қайта байқап көру','fn.city':'Алматы, Қазақстан','ct.eb':'Сұрақтар мен ұсыныстар','ct.p':'Бірдеңе түсініксіз болса, жұмыс істемесе не идея болса, бізге жазыңыз. Өзіміз жауап береміз.','ct.tg':'Телеграм','ct.mail':'Пошта',
   'ft':'Жеке қаржы есебі · 2026','ft.faq':'Жиі қойылатын сұрақтар','ft.priv':'Құпиялылық саясаты','cta.inst':'AIFA-ны телефон не компьютерге белгіше ретінде қалай қою керек','ft.inst':'AIFA телефон экранында','ui.top':'Жоғарыға',
   'cta.wl':'Ерте қолжетімділік алу','cta.note':'Тіркелу бір минут, 7 күн бәрі тегін.','wl.eb':'Жабық қолжетімділік','wl.badge':'Келесі топқа жазылу жүріп жатыр','wl.h':'AIFA-ға ерте қолжетімділік алыңыз','wl.p':'Біз адамдарды шағын топтармен қосамыз, әркімге жауап беріп, тапқаныңызды тез түзету үшін. Өтінім қалдырыңыз, сізді жақын топтардың біріне шақырамыз.','wl.name':'Аты','wl.contact':'Пошта','wl.ph':'you@mail.kz','wl.msgr':'WhatsApp не Telegram','wl.opt':'міндетті емес','wl.fine':'Байланыс тек шақыру үшін керек.',
-  'nav.new':'Автожазба','au.eb':'Жаңа','au.h':'Картамен сатып алу өзі жазылады','au.p':'Телефонмен не картамен төледіңіз, бірнеше секундтан кейін сатып алу AIFA-да дүкенімен және санатымен тұр. Android-та AIFA Google Wallet, Samsung Wallet және қазақстандық банктердің хабарламаларын оқиды. iPhone-да мұны «Командалар» қосымшасындағы автоматтандыру жасайды.','au.l1':'Банктен де, әмияннан да хабарлама келсе де, бір сатып алу бір рет жазылады','au.l2':'Сол сатып алудың чегі не үзіндісі жаңа жазба ашпайды, барын толықтырады','au.l3':'Санат осы дүкендегі бұрынғы сатып алуларыңыздан алынады','au.l4':'Хабарлама мәтіні сақталмайды, тек сома, дүкен және уақыт','au.now':'қазір','au.n1':'Сатып алу 4 520 ₸ · ЖАЙЛАУ МАРКЕТ','au.n2':'Жайлау Маркет · 4 520 ₸','au.dup':'сол сатып алу, қайталанбайды','au.cat':'Азық-түлік','au.src':'Жайлау Маркет · автожазба','au.rc':'Кешке чек келді: жазбаға 6 тауар қосылды','au.ios':'iPhone: «Командалар» → Apple Pay','in.multi':'Бір сөйлемде бірнеше шығыс','in.multip':'«кофе 1500 және такси 2300» екі жазба болады.','in.c1':'Кофе','in.c2':'Такси','in.merch':'Дүкендердің өз атаулары','in.merchp':'Чектегі дүкен атауын бір рет түзетіңіз, келесі чектерде AIFA оны солай жазады.','in.rate':'Жауаптарды бағалау','in.ratep':'Ассистенттің жауабын 👍 не 👎 деп белгілеңіз. Осылай AIFA қай жерде қателесетінін көріп, түзетеміз.','in.rate1':'пайдалы','in.rate2':'дұрыс емес','in.cred':'Несиелер мен бөліп төлеу','in.credp':'Әр бөліп төлеу бойынша қанша төлеу қалды, айлық төлем және қаншасы төленді.','in.cred1':'Бөліп төлеу · смартфон','in.cred2':'33% төленді · айына 30 000 ₸','pr.day':'күніне шамамен 50 ₸','pr.ro':'Жазылымды ұзартпасаңыз, деректер жоғалмайды: оларды қарап, Excel-ге жүктеуге болады. Жазылым белсенді болмайынша жаңа жазба қосу мүмкін емес.','wl.k1':'Әр топта орын аз, өтінімдерді кезекпен қараймыз','wl.k2':'Шақырудан кейін 7 күн бәрі тегін','wl.k3':'Бізге қосымшаның ішінен жазасыз, біз жауап береміз',
-  'cta.signup':'Аккаунт ашу','cta.demo':'Тіркелусіз демо'
+  'nav.new':'Автожазба','au.eb':'Жаңа','au.h':'Картамен сатып алу өзі жазылады','au.p':'Телефонмен не картамен төледіңіз, бірнеше секундтан кейін сатып алу AIFA-да дүкенімен және санатымен тұр. Android-та AIFA Google Wallet, Samsung Wallet және қазақстандық банктердің хабарламаларын оқиды. iPhone-да мұны «Командалар» қосымшасындағы автоматтандыру жасайды.','au.l1':'Банктен де, әмияннан да хабарлама келсе де, бір сатып алу бір рет жазылады','au.l2':'Сол сатып алудың чегі не банк көшірмесі жаңа жазба ашпайды, барын толықтырады','au.l3':'Санат осы дүкендегі бұрынғы сатып алуларыңыздан алынады','au.l4':'Хабарлама мәтіні сақталмайды, тек сома, дүкен және уақыт','au.now':'қазір','au.n1':'Сатып алу 4 520 ₸ · ЖАЙЛАУ МАРКЕТ','au.n2':'Жайлау Маркет · 4 520 ₸','au.dup':'сол сатып алу, қайталанбайды','au.cat':'Азық-түлік','au.src':'Жайлау Маркет · автожазба','au.rc':'Кешке чек келді: жазбаға 6 тауар қосылды','au.ios':'iPhone: «Командалар» → Apple Pay','in.multi':'Бір сөйлемде бірнеше шығыс','in.multip':'«кофе 1500 және такси 2300» екі жазба болады.','in.c1':'Кофе','in.c2':'Такси','in.merch':'Дүкендердің өз атаулары','in.merchp':'Чектегі дүкен атауын бір рет түзетіңіз, келесі чектерде AIFA оны солай жазады.','in.rate':'Жауаптарды бағалау','in.ratep':'Ассистенттің жауабын 👍 не 👎 деп белгілеңіз. Осылай AIFA қай жерде қателесетінін көріп, түзетеміз.','in.rate1':'пайдалы','in.rate2':'дұрыс емес','in.cred':'Несиелер мен бөліп төлеу','in.credp':'Әр бөліп төлеу бойынша қанша төлеу қалды, айлық төлем және қаншасы төленді.','in.cred1':'Бөліп төлеу · смартфон','in.cred2':'33% төленді · айына 30 000 ₸','pr.day':'күніне шамамен 50 ₸','pr.alt':'немесе жылына 9 990 ₸. 5 адамға дейінгі отбасыға: айына 2 490 ₸ немесе жылына 19 990 ₸','pr.ro':'Жазылымды ұзартпасаңыз, деректер жоғалмайды: оларды қарап, Excel-ге жүктеуге болады. Жазылым белсенді болмайынша жаңа жазба қосу мүмкін емес.','wl.k1':'Әр топта орын аз, өтінімдерді кезекпен қараймыз','wl.k2':'Шақырудан кейін 7 күн бәрі тегін','wl.k3':'Бізге қосымшаның ішінен жазасыз, біз жауап береміз',
+  'cta.signup':'Аккаунт ашу','cta.desk':'Компьютерде ашу','cta.demo':'Тіркелусіз демо'
 },
 en: {
   "m.all":"ALL ACCOUNTS","m.trend":"▲ 1.2% this month","m.ins":"Cafés are already at 42,300 ₸ this month — 18% more than usual.","m.goals":"Goals","m.goalsn":"2 GOALS ›","m.g2":"Safety net","m.ops":"Transactions","m.all2":"ALL","m.cash":"CASH","m.card":"DEBIT CARD · ₸","m.hint":"Long-press a card to edit or delete it","m.paid":"Paid 33%","m.permo":"26,000 ₸/mo","m.debt":"Lent to Asan","m.debt2":"Due back 25 Jun","m.rec2":"Monthly","m.june":"JUN","m.group":"GROCERIES","m.added":"Expense added","m.evt":"Food","m.evs":"Food · from Kaspi","m.undo":"Undo","m.q2":"how much went on cafés in June?","m.a2":"You spent 54,800 ₸ on cafés in June, 18% more than in May.",
@@ -1471,8 +1479,8 @@ en: {
   'fn.h':'Try it yourself','fn.p':'Create an account in a minute: the first 7 days are free.','fn.again':'Try the parser again','fn.city':'Almaty, Kazakhstan','ct.eb':'Questions and suggestions','ct.p':'Write to us if something is unclear, doesn’t work, or you have an idea. We answer personally.','ct.tg':'Telegram','ct.mail':'Email',
   'ft':'Personal finance tracker · 2026','ft.faq':'FAQ','ft.priv':'Privacy Policy','cta.inst':'How to put AIFA on your phone or computer as an icon','ft.inst':'AIFA on your home screen','ui.top':'Back to top',
   'cta.wl':'Get early access','cta.note':'Sign up in a minute, the first 7 days are free.','wl.eb':'Invite only','wl.badge':'Now signing up the next group','wl.h':'Get early access to AIFA','wl.p':'We let people in small groups so we can answer everyone and quickly fix what you find. Leave a request and we will invite you to one of the next groups.','wl.name':'Name','wl.contact':'Email','wl.ph':'you@mail.com','wl.msgr':'WhatsApp or Telegram','wl.opt':'optional','wl.fine':'We only use your contact for the invite.',
-  'nav.new':'Auto-recording','au.eb':'New','au.h':'Card purchases record themselves','au.p':'Pay with your phone or card, and a few seconds later the purchase is in AIFA with the store and category. On Android, AIFA reads notifications from Google Wallet, Samsung Wallet and banks in Kazakhstan (more countries are coming). On iPhone, an automation in the Shortcuts app does the same.','au.l1':'One purchase is recorded once, even when both the bank and the wallet send a notification','au.l2':'A receipt or statement for the same purchase fills in the entry instead of adding a new one','au.l3':'The category comes from your earlier purchases at that store','au.l4':'Notification text is not stored, only the amount, store and time','au.now':'now','au.n1':'Purchase 4,520 ₸ · ZHAILAU MARKET','au.n2':'Zhailau Market · 4,520 ₸','au.dup':'same purchase, not duplicated','au.cat':'Groceries','au.src':'Zhailau Market · auto-recorded','au.rc':'The receipt arrived in the evening: 6 items were added to the entry','au.ios':'iPhone: Shortcuts → Apple Pay','in.multi':'Several spends in one phrase','in.multip':'“coffee 1500 and taxi 2300” becomes two entries.','in.c1':'Coffee','in.c2':'Taxi','in.merch':'Your own store names','in.merchp':'Fix a store name on a receipt once, and AIFA uses your name on the next receipts too.','in.rate':'Rate the answers','in.ratep':'Mark an assistant answer 👍 or 👎. That shows us where AIFA gets it wrong, and we fix it.','in.rate1':'helpful','in.rate2':'not right','in.cred':'Loans and installments','in.credp':'What is left to pay, the monthly payment and how much is paid off, for each installment.','in.cred1':'Installment · smartphone','in.cred2':'33% paid · 30,000 ₸ a month','pr.day':'about 50 ₸ a day','pr.ro':'If you don’t renew, your data stays: you can view it and export it to Excel. You just can’t add new entries until the subscription is active again.','wl.k1':'Each group is small, and requests are handled in order','wl.k2':'After the invite, 7 days of everything for free','wl.k3':'You write to us right from the app, and we answer',
-  'cta.signup':'Create an account','cta.demo':'Demo, no sign-up'
+  'nav.new':'Auto-recording','au.eb':'New','au.h':'Card purchases record themselves','au.p':'Pay with your phone or card, and a few seconds later the purchase is in AIFA with the store and category. On Android, AIFA reads notifications from Google Wallet, Samsung Wallet and banks in Kazakhstan (more countries are coming). On iPhone, an automation in the Shortcuts app does the same.','au.l1':'One purchase is recorded once, even when both the bank and the wallet send a notification','au.l2':'A receipt or statement for the same purchase fills in the entry instead of adding a new one','au.l3':'The category comes from your earlier purchases at that store','au.l4':'Notification text is not stored, only the amount, store and time','au.now':'now','au.n1':'Purchase 4,520 ₸ · ZHAILAU MARKET','au.n2':'Zhailau Market · 4,520 ₸','au.dup':'same purchase, not duplicated','au.cat':'Groceries','au.src':'Zhailau Market · auto-recorded','au.rc':'The receipt arrived in the evening: 6 items were added to the entry','au.ios':'iPhone: Shortcuts → Apple Pay','in.multi':'Several spends in one phrase','in.multip':'“coffee 1500 and taxi 2300” becomes two entries.','in.c1':'Coffee','in.c2':'Taxi','in.merch':'Your own store names','in.merchp':'Fix a store name on a receipt once, and AIFA uses your name on the next receipts too.','in.rate':'Rate the answers','in.ratep':'Mark an assistant answer 👍 or 👎. That shows us where AIFA gets it wrong, and we fix it.','in.rate1':'helpful','in.rate2':'not right','in.cred':'Loans and installments','in.credp':'What is left to pay, the monthly payment and how much is paid off, for each installment.','in.cred1':'Installment · smartphone','in.cred2':'33% paid · 30,000 ₸ a month','pr.day':'about 50 ₸ a day','pr.alt':'or 9 990 ₸ a year. For a family of up to 5: 2 490 ₸ a month or 19 990 ₸ a year','pr.ro':'If you don’t renew, your data stays: you can view it and export it to Excel. You just can’t add new entries until the subscription is active again.','wl.k1':'Each group is small, and requests are handled in order','wl.k2':'After the invite, 7 days of everything for free','wl.k3':'You write to us right from the app, and we answer',
+  'cta.signup':'Create an account','cta.desk':'Open on your computer','cta.demo':'Demo, no sign-up'
 }};
 
 /* Strings built by script. */
@@ -1501,7 +1509,7 @@ kk: {
   'askLbl':'Нақтылау · оқиға жасалмады','askInc':'Қанша сома алдыңыз?','askCat':'Бұл қанша тұрды? Сомасыз оқиға жасамаймын.','askNone':'Соманы таппадым. Бұл қанша болды?',
   'L1':'Ережелер','L2':'Қате жазу','L3':'Модель','fired':'іске қосылды','unsure':'сенімсіз','skip':'қажет емес','noAmt':'сома жоқ',
   'conf':'сенімділік','toLog':'журналға ↓','last':'Соңғы сөйлеміңіз','noEvent':'оқиға жасалмады, сома күтілуде',
-  'src.statement':'үзінді · pdf','src.voiceKk':'дауыс · kk','src.voiceRu':'дауыс · ru','src.textRu':'мәтін · ru','src.textEn':'мәтін · en','src.photo':'чек фотосы','src.rec':'тұрақты','src.you':'сіз · мәтін',
+  'src.statement':'банк көшірмесі · pdf','src.voiceKk':'дауыс · kk','src.voiceRu':'дауыс · ru','src.textRu':'мәтін · ru','src.textEn':'мәтін · en','src.photo':'чек фотосы','src.rec':'тұрақты','src.you':'сіз · мәтін',
   'th.cash':'Қолма-қол','th.debts':'Қарыздар','th.inst':'Бөліп төлеу','th.all':'бәрі бірге',
   'rc.reading':'Чек оқылуда…','rc.check':'тексеру',
   'bn.again':'Тағы бір рет','bn.running':'Жүріп жатыр…','ms':'мс',
@@ -2590,6 +2598,8 @@ setLang(startLang, true);
   if (f) f.textContent = p[0];
   if (m) m.textContent = p[1];
   if (d) d.style.display = 'none';
+  var a = document.getElementById('price-alt');
+  if (a) a.style.display = 'none';
 })();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
 addEventListener('resize', placeInd);
