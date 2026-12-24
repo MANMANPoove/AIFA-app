@@ -6,10 +6,10 @@
 <title>AIFA — Как установить на телефон и компьютер</title>
 <meta name="description" content="AIFA как приложение: иконка на экране iPhone, Android или компьютера за минуту, без магазина приложений.">
 <meta name="theme-color" content="#FBFAF7">
-<link rel="canonical" href="https://aifa.tail7106db.ts.net/install.html">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/install.html">
 <meta property="og:title" content="AIFA как приложение — за минуту">
 <meta property="og:description" content="Иконка AIFA на экране iPhone, Android или компьютера, без магазина приложений.">
-<meta property="og:image" content="https://aifa.tail7106db.ts.net/og.png">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/og.png">
 <!-- «Сайт как приложение»: how to put the web version (GitHub Pages, lite)
      on the home screen of an iPhone or Android phone, or install it on a
      computer. For people who found it tiresome to open the site every time.
@@ -606,7 +606,7 @@ function render() {
 function pickLang() {
   var q = (location.search.match(/[?&]lang=(\w+)/) || [])[1], saved = null;
   try { saved = localStorage.getItem('aifa-lang'); } catch (e) {}
-  var l = q || saved || (/^kk/i.test(navigator.language || '') ? 'kk' : (!navigator.language || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(navigator.language)) ? 'ru' : 'en');
+  var l = q || saved || (/bot\/|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent) ? 'ru' : '') || (/^kk/i.test(navigator.language || '') ? 'kk' : (!navigator.language || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(navigator.language)) ? 'ru' : 'en');
   return T[l] ? l : 'ru';
 }
 var qos = (location.search.match(/[?&]os=(ios|android|pc)\b/) || [])[1];

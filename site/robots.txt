@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /d/
+Disallow: /join/
+
+Sitemap: https://manmanpoove.github.io/AIFA-app/site/sitemap.xml

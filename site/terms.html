@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIFA — Условия использования</title>
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://aifa.tail7106db.ts.net/terms.html">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/terms.html">
 <!-- Terms of Use (EULA). The App Store requires a link to them next to an
      auto-renewing subscription (guideline 3.1.2), and the app links here from
      the Premium screen. Keep the price, trial and cancellation wording in step
@@ -177,7 +177,7 @@ html[lang=ru] [data-l=ru],html[lang=kk] [data-l=kk],html[lang=en] [data-l=en]{di
   var q = (location.search.match(/[?&]lang=(\w+)/) || [])[1];
   var saved = null;
   try { saved = localStorage.getItem('aifa-lang'); } catch (e) {}
-  set(q || saved || (/^kk/i.test(navigator.language || '') ? 'kk' : (!navigator.language || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(navigator.language)) ? 'ru' : 'en'));
+  set(q || saved || (/bot\/|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent) ? 'ru' : '') || (/^kk/i.test(navigator.language || '') ? 'kk' : (!navigator.language || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(navigator.language)) ? 'ru' : 'en'));
   document.querySelectorAll('[data-set]').forEach(function (b) {
     b.addEventListener('click', function () {
       set(b.dataset.set);

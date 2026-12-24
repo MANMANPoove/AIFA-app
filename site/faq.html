@@ -7,10 +7,10 @@
 <meta name="description" content="Ответы на частые вопросы об AIFA: как начать, как поставить иконкой на телефон, подписка и цены, данные и безопасность.">
 <meta name="theme-color" content="#FBFAF7">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://aifa.tail7106db.ts.net/faq.html">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/faq.html">
 <meta property="og:title" content="AIFA — Частые вопросы">
 <meta property="og:description" content="Как начать, как поставить AIFA иконкой на телефон, подписка, данные и безопасность.">
-<meta property="og:image" content="https://aifa.tail7106db.ts.net/og.png">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/og.png">
 <!-- FAQ: the one place the landing footer points to for help. Questions are
      grouped by topic and open as an accordion; each has an id, so
      faq.html#install (or any other id) opens and scrolls to that answer.
@@ -290,7 +290,7 @@ function openHash() {
 function pickLang() {
   var q = (location.search.match(/[?&]lang=(\w+)/) || [])[1], saved = null;
   try { saved = localStorage.getItem('aifa-lang'); } catch (e) {}
-  var l = q || saved || (/^kk/i.test(navigator.language || '') ? 'kk' : (!navigator.language || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(navigator.language)) ? 'ru' : 'en');
+  var l = q || saved || (/bot\/|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent) ? 'ru' : '') || (/^kk/i.test(navigator.language || '') ? 'kk' : (!navigator.language || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(navigator.language)) ? 'ru' : 'en');
   return T[l] ? l : 'ru';
 }
 

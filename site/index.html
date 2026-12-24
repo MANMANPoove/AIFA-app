@@ -23,19 +23,19 @@ try{
 <!-- Safari on iPhone shows Apple's own «AIFA in the App Store» strip at the
      top (Smart App Banner). Instagram, TikTok and Telegram browsers ignore it. -->
 <meta name="apple-itunes-app" content="app-id=6829686656">
-<link rel="canonical" href="https://aifa.tail7106db.ts.net/">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/start.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIFA">
 <meta property="og:title" content="AIFA: учёт личных финансов, трата записывается одной фразой">
 <meta property="og:description" content="Наличка, Kaspi, Halyk, долги и рассрочка в одной сумме. Русский, қазақша, English.">
-<meta property="og:url" content="https://aifa.tail7106db.ts.net/">
-<meta property="og:image" content="https://aifa.tail7106db.ts.net/og.png">
+<meta property="og:url" content="https://manmanpoove.github.io/AIFA-app/site/start.html">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
 
-<title>AIFA</title>
+<title>AIFA: приложение для учёта расходов и доходов в Казахстане</title>
 <meta name="description" content="AIFA: учёт личных финансов. Напишите «кофе 1500» на русском, казахском или английском, и трата записана.">
 <meta name="theme-color" content="#141210">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23F4F1EB'/%3E%3Cpath d='M50 22A28 28 0 1 1 25.75 36' fill='none' stroke='%231C1917' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='25.75' cy='36' r='11' fill='%23B59877'/%3E%3C/svg%3E">
@@ -2576,7 +2576,8 @@ try { startLang = localStorage.getItem('aifa-lang') || startLang; } catch (e) {}
 // First visit: the browser's language — Kazakh, Russian for CIS languages,
 // English for everyone else.
 if (!(function(){ try { return localStorage.getItem('aifa-lang'); } catch (e) { return null; } })()) {
-  var nl = navigator.language || '';
+  // Robots report English; they get the page as it is written, in Russian.
+  var nl = /bot\/|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent) ? 'ru' : navigator.language || '';
   startLang = /^kk/i.test(nl) ? 'kk' : (!nl || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/i.test(nl)) ? 'ru' : 'en';
 }
 var h = (location.hash || '').slice(1); if (h === 'kk' || h === 'en' || h === 'ru') startLang = h;
