@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Как экспортировать данные из Monefy и перенести в AIFA</title>
+<meta name="description" content="Где в Monefy экспорт в файл, чем он отличается от резервной копии, как загрузить CSV в AIFA и что станет с начальными остатками. Цены и случаи, когда стоит остаться.">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-monefy/">
+<link rel="alternate" hreflang="ru" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-monefy/">
+<link rel="alternate" hreflang="kk" href="https://manmanpoove.github.io/AIFA-app/site/kk/monefy-den-koshu/">
+<link rel="alternate" hreflang="x-default" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-monefy/">
+<meta name="theme-color" content="#F4F1EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIFA">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:title" content="Как экспортировать данные из Monefy и перенести в AIFA">
+<meta property="og:description" content="Где в Monefy экспорт в файл, чем он отличается от резервной копии, как загрузить CSV в AIFA и что станет с начальными остатками. Цены и случаи, когда стоит остаться.">
+<meta property="og:url" content="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-monefy/">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/calc/og/monefy-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23F4F1EB%22%2F%3E%3Cpath%20d%3D%22M50%2022A28%2028%200%201%201%2025.75%2036%22%20fill%3D%22none%22%20stroke%3D%22%231C1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2225.75%22%20cy%3D%2236%22%20r%3D%2211%22%20fill%3D%22%23B59877%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../../fonts/Onest-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Onest-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../calc/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIFA","item":"https://manmanpoove.github.io/AIFA-app/site/start.html"},{"@type":"ListItem","position":2,"name":"Перенос данных","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-drugogo-prilozheniya/"},{"@type":"ListItem","position":3,"name":"Перенос из Monefy","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-monefy/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Чем экспорт отличается от резервной копии?","acceptedAnswer":{"@type":"Answer","text":"Экспорт это таблица CSV, её откроет Excel и прочитает AIFA. Копия это файл самого Monefy, она нужна только ему."}},{"@type":"Question","name":"Не станет ли начальный остаток доходом?","acceptedAnswer":{"@type":"Answer","text":"Нет. AIFA покажет такие строки отдельно и учтёт их в остатке на счёте."}},{"@type":"Question","name":"Что, если в файле перепутались день и месяц?","acceptedAnswer":{"@type":"Answer","text":"Не нажимайте «Перенести»: закройте экран, и ничего не запишется. Напишите нам в поддержку и приложите пару строк из файла."}},{"@type":"Question","name":"Можно ли вести оба приложения?","acceptedAnswer":{"@type":"Answer","text":"Да. Загружайте свежий файл раз в месяц, AIFA добавит только новые строки. Подробнее на странице о переносе."}}]}</script>
+</head>
+<body data-src="seo-monefy-ru">
+<header class="top"><div class="wrap">
+<a class="logo" href="../../start.html?lang=ru" aria-label="AIFA"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22A28 28 0 1 1 25.75 36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="25.75" cy="36" r="11" fill="#B59877"/></svg>AIFA</a>
+<a class="all" href="../">Калькуляторы</a>
+<nav class="lang" aria-label="Язык"><a href="../../kk/monefy-den-koshu/" hreflang="kk" lang="kk">KZ</a><b aria-current="true">RU</b></nav>
+<a class="go" data-go="app" data-at="top" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-monefy-ru">Начать</a>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Навигация"><a href="../../start.html?lang=ru">AIFA</a> / <a href="../perenos-iz-drugogo-prilozheniya/">Перенос данных</a></nav>
+<h1>Как перенести данные из Monefy</h1>
+<p class="lead">Monefy сохраняет историю файлом CSV прямо из настроек. AIFA читает счета, категории, переводы и начальные остатки.</p>
+<figure class="pair"><img src="../../calc/move/monefy-file-ru.webp" width="1080" height="950" alt="Экран AIFA: найдена выгрузка Monefy, 302 записи, расходы, доходы и переводы посчитаны" decoding="async"><img src="../../calc/move/monefy-balance-ru.webp" width="1080" height="899" alt="Экран AIFA: остатки на кошельках перед переносом" loading="lazy" decoding="async"><figcaption>Экран переноса в AIFA. Записи для примера выдуманы.</figcaption></figure><section class="say"><div><h2>AIFA узнаёт файл Monefy сама</h2><p>Откройте «Ещё», «Из другого приложения» и выберите файл. Или напишите в чат фразу ниже. Записи появятся только после кнопки «Перенести в AIFA».</p><div class="bubble"><span id="phrase">перенести данные из Monefy</span><button type="button" data-copy="phrase" data-done="Скопировано" data-fail="Не получилось">Скопировать</button></div></div>
+<div class="act"><a class="go" data-go="app" data-at="say" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-monefy-ru">Начать бесплатно</a><small>7 дней бесплатно. <a data-go="store" data-at="say" href="https://apps.apple.com/app/id6829686656">Есть в App Store</a></small></div></section>
+<article class="text"><h2>Как выгрузить данные из Monefy</h2>
+<ol>
+<li>Нажмите три точки в углу экрана и откройте «Настройки».</li>
+<li>Выберите экспорт в файл (Export to file).</li>
+<li>Отправьте себе файл CSV или сохраните его на телефон.</li>
+</ol>
+<p>Резервная копия в Google Диск или Dropbox не подойдёт. Она нужна самому Monefy, чтобы восстановиться на другом телефоне, и другие приложения её не читают.</p>
+<h2>Как загрузить файл в AIFA</h2>
+<ol>
+<li>Откройте «Ещё», «Из другого приложения» и нажмите «Выбрать файл выгрузки».</li>
+<li>Посмотрите на срок: первый и последний день должны совпасть с тем, что было в Monefy.</li>
+<li>Решите, что делать с категориями, которых в AIFA нет: создать или сложить в готовую.</li>
+<li>Проверьте остатки. AIFA посчитает их по файлу; если с тех пор были траты, впишите сегодняшнюю сумму.</li>
+<li>Нажмите «Перенести в AIFA». На том же экране есть «Отменить импорт».</li>
+</ol>
+<h2>Что перенесётся</h2>
+<ul>
+<li>Расходы и доходы с датой, счётом, категорией и описанием.</li>
+<li>Переводы. Monefy пишет их двумя строками, AIFA соединит их в один перевод.</li>
+<li>Начальный остаток. В файле он выглядит как обычная запись, но доходом в AIFA не станет.</li>
+</ul>
+<p>Настройки повторяющихся записей и бюджет не перенесутся.</p>
+<h2>Monefy и AIFA рядом</h2>
+<div class="t words"><table><thead><tr><th scope="col"></th><th scope="col">Monefy</th><th scope="col">AIFA</th></tr></thead><tbody><tr><th scope="row">Без оплаты</th><td>Есть бесплатная версия</td><td>7 дней открыто всё, потом только просмотр и выгрузка</td></tr><tr><th scope="row">Цена</th><td>Monefy Premium: 17 490 ₸ и 29 990 ₸ в списке покупок App Store Казахстана</td><td>1 490 ₸ в месяц или 9 990 ₸ в год</td></tr><tr><th scope="row">Как записать трату</th><td>Вручную: сумма и категория</td><td>Фразой в чате, голосом, фото чека или кнопками</td></tr><tr><th scope="row">Данные из банка</th><td>Загрузка из банка в описании не заявлена</td><td>Выписку PDF или Excel загружаете сами</td></tr><tr><th scope="row">Где работает</th><td>iPhone, Android</td><td>iPhone и iPad из App Store, на Android и компьютере в браузере</td></tr><tr><th scope="row">Казахский язык</th><td>Нет</td><td>Есть</td></tr></tbody></table></div>
+<h2>Когда стоит остаться в Monefy</h2>
+<ul>
+<li>Вы записываете трату за пару касаний, и больше ничего не нужно.</li>
+<li>Хотите, чтобы записи синхронизировались через ваш Google Диск или Dropbox. У AIFA данные лежат на её сервере в Казахстане.</li>
+<li>Хватает бесплатной версии. В AIFA бесплатны только первые 7 дней.</li>
+</ul>
+<h2>Частые вопросы</h2>
+<div class="faq"><details><summary><span>Чем экспорт отличается от резервной копии?</span></summary><p>Экспорт это таблица CSV, её откроет Excel и прочитает AIFA. Копия это файл самого Monefy, она нужна только ему.</p></details><details><summary><span>Не станет ли начальный остаток доходом?</span></summary><p>Нет. AIFA покажет такие строки отдельно и учтёт их в остатке на счёте.</p></details><details><summary><span>Что, если в файле перепутались день и месяц?</span></summary><p>Не нажимайте «Перенести»: закройте экран, и ничего не запишется. Напишите нам в поддержку и приложите пару строк из файла.</p></details><details><summary><span>Можно ли вести оба приложения?</span></summary><p>Да. Загружайте свежий файл раз в месяц, AIFA добавит только новые строки. Подробнее на странице <a href="../perenos-iz-drugogo-prilozheniya/">о переносе</a>.</p></details></div>
+<div class="src"><b>Откуда сведения</b><ul><li><a href="https://www.monefy.com/help-center" rel="noopener">Справка Monefy, на английском</a></li><li><a href="https://apps.apple.com/kz/app/id1212024409" rel="noopener">App Store Казахстана: Monefy</a></li></ul><p>Сведения о других приложениях проверены 25 декабря 2026 года. Цены и условия могли измениться, перед оплатой смотрите их в самом приложении. Monefy: название принадлежит его владельцу, AIFA с ним не связана.</p></div>
+</article>
+<section class="more"><h2>Ещё по теме</h2><ul class="list"><li><a href="../perenos-iz-drugogo-prilozheniya/"><b>Перенос из другого приложения</b><span>Как забрать историю трат с собой</span></a></li><li><a href="../perenos-iz-1money/"><b>Перенос из 1Money</b><span>Пока приложение ещё стоит на iPhone</span></a></li><li><a href="../perenos-iz-money-manager/"><b>Перенос из Money Manager</b><span>Экспорт в Excel, подкатегории и переводы</span></a></li><li><a href="../kalkulyator-byudzheta/"><b>Калькулятор бюджета</b><span>Как разделить зарплату по правилу 50/30/20</span></a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 AIFA</span><a href="https://t.me/mcsombie">Telegram</a><a href="mailto:aifa.finance.app@gmail.com">Email</a><a href="../../faq.html?lang=ru">Вопросы и ответы</a><a href="../../support.html?lang=ru">Поддержка</a><a href="../../privacy.html?lang=ru">Политика</a></div></footer>
+<script type="module" src="../../calc/page.js"></script>
+</body>
+</html>

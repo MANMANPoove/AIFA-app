@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Экспорт из Дзен-мани в CSV и перенос истории в AIFA</title>
+<meta name="description" content="Как скачать историю из Дзен-мани файлом CSV, загрузить её в AIFA и что будет с переводами, долгами и подкатегориями. Цены обоих приложений и случаи, когда стоит остаться.">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-dzen-mani/">
+<link rel="alternate" hreflang="ru" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-dzen-mani/">
+<link rel="alternate" hreflang="kk" href="https://manmanpoove.github.io/AIFA-app/site/kk/dzen-mani-den-koshu/">
+<link rel="alternate" hreflang="x-default" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-dzen-mani/">
+<meta name="theme-color" content="#F4F1EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIFA">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:title" content="Экспорт из Дзен-мани в CSV и перенос истории в AIFA">
+<meta property="og:description" content="Как скачать историю из Дзен-мани файлом CSV, загрузить её в AIFA и что будет с переводами, долгами и подкатегориями. Цены обоих приложений и случаи, когда стоит остаться.">
+<meta property="og:url" content="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-dzen-mani/">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/calc/og/zenmoney-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23F4F1EB%22%2F%3E%3Cpath%20d%3D%22M50%2022A28%2028%200%201%201%2025.75%2036%22%20fill%3D%22none%22%20stroke%3D%22%231C1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2225.75%22%20cy%3D%2236%22%20r%3D%2211%22%20fill%3D%22%23B59877%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../../fonts/Onest-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Onest-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../calc/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIFA","item":"https://manmanpoove.github.io/AIFA-app/site/start.html"},{"@type":"ListItem","position":2,"name":"Перенос данных","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-drugogo-prilozheniya/"},{"@type":"ListItem","position":3,"name":"Перенос из Дзен-мани","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-dzen-mani/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Как в AIFA попадают операции Kaspi и Halyk?","acceptedAnswer":{"@type":"Answer","text":"Выпиской: вы скачиваете её в приложении банка и загружаете в AIFA файлом PDF или Excel. Логин и пароль от банка AIFA не спрашивает."}},{"@type":"Question","name":"Почему остаток не сошёлся?","acceptedAnswer":{"@type":"Answer","text":"В файле Дзен-мани нет начальных остатков. Впишите в поле «Сейчас», сколько на счёте сегодня, и AIFA подгонит начало так, чтобы всё совпало."}},{"@type":"Question","name":"Перенесутся ли долги?","acceptedAnswer":{"@type":"Answer","text":"Да, если они велись на счёте «Долги». Возвраты вычтутся: дали 50 000 ₸, вернули 20 000 ₸, в AIFA откроется долг 30 000 ₸."}},{"@type":"Question","name":"Подойдёт ли резервная копия?","acceptedAnswer":{"@type":"Answer","text":"Нет, нужен именно экспорт в CSV. Где он в других приложениях, показано на странице о переносе."}}]}</script>
+</head>
+<body data-src="seo-zenmoney-ru">
+<header class="top"><div class="wrap">
+<a class="logo" href="../../start.html?lang=ru" aria-label="AIFA"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22A28 28 0 1 1 25.75 36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="25.75" cy="36" r="11" fill="#B59877"/></svg>AIFA</a>
+<a class="all" href="../">Калькуляторы</a>
+<nav class="lang" aria-label="Язык"><a href="../../kk/dzen-mani-den-koshu/" hreflang="kk" lang="kk">KZ</a><b aria-current="true">RU</b></nav>
+<a class="go" data-go="app" data-at="top" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-zenmoney-ru">Начать</a>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Навигация"><a href="../../start.html?lang=ru">AIFA</a> / <a href="../perenos-iz-drugogo-prilozheniya/">Перенос данных</a></nav>
+<h1>Как перенести данные из Дзен-мани</h1>
+<p class="lead">Дзен-мани отдаёт историю файлом CSV в веб-версии. AIFA читает расходы, доходы, переводы, долги, получателей и комментарии.</p>
+<figure class="pair"><img src="../../calc/move/zenmoney-file-ru.webp" width="1080" height="826" alt="Экран AIFA: найдена выгрузка Дзен-мани, 302 записи, расходы, доходы и переводы посчитаны" decoding="async"><img src="../../calc/move/zenmoney-balance-ru.webp" width="1080" height="929" alt="Экран AIFA: остатки на кошельках перед переносом" loading="lazy" decoding="async"><figcaption>Экран переноса в AIFA. Записи для примера выдуманы.</figcaption></figure><section class="say"><div><h2>AIFA узнаёт файл Дзен-мани сама</h2><p>Откройте «Ещё», «Из другого приложения» и выберите файл. Или напишите в чат фразу ниже. Записи появятся только после кнопки «Перенести в AIFA».</p><div class="bubble"><span id="phrase">перенести данные из Дзен-мани</span><button type="button" data-copy="phrase" data-done="Скопировано" data-fail="Не получилось">Скопировать</button></div></div>
+<div class="act"><a class="go" data-go="app" data-at="say" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-zenmoney-ru">Начать бесплатно</a><small>7 дней бесплатно. <a data-go="store" data-at="say" href="https://apps.apple.com/app/id6829686656">Есть в App Store</a></small></div></section>
+<article class="text"><h2>Как выгрузить данные из Дзен-мани</h2>
+<ol>
+<li>Откройте zenmoney.ru в браузере и войдите в свой аккаунт. С компьютера удобнее.</li>
+<li>Перейдите на страницу «Экспорт».</li>
+<li>Выберите весь срок и скачайте файл CSV.</li>
+<li>Выпишите, сколько сейчас на каждом счёте: остатков в этом файле нет.</li>
+</ol>
+<h2>Как загрузить файл в AIFA</h2>
+<ol>
+<li>Откройте «Ещё», «Из другого приложения» и нажмите «Выбрать файл выгрузки».</li>
+<li>Сверьте число записей и срок с тем, что было в Дзен-мани.</li>
+<li>Решите, что делать с категориями, которых в AIFA нет: создать или сложить в готовую.</li>
+<li>В поле «Сейчас» впишите остатки, которые выписали. Если оставить пустым, AIFA посчитает остаток по одним операциям, и он может не совпасть.</li>
+<li>Нажмите «Перенести в AIFA». На том же экране есть «Отменить импорт».</li>
+</ol>
+<h2>Что перенесётся</h2>
+<ul>
+<li>Расходы и доходы с датой, категорией, получателем и комментарием.</li>
+<li>Переводы между счетами, в том числе в разных валютах.</li>
+<li>Долги со счёта «Долги». Для каждого человека останется то, что ещё не вернули.</li>
+<li>Подкатегории станут пометкой: «Еда / Кафе» превратится в категорию «Еда» с комментарием «Кафе».</li>
+</ul>
+<p>Не перенесутся бюджеты, планы и подключения к банкам.</p>
+<h2>Дзен-мани и AIFA рядом</h2>
+<div class="t words"><table><thead><tr><th scope="col"></th><th scope="col">Дзен-мани</th><th scope="col">AIFA</th></tr></thead><tbody><tr><th scope="row">Без оплаты</th><td>Базовый Дзен: записи вносятся вручную</td><td>7 дней открыто всё, потом только просмотр и выгрузка</td></tr><tr><th scope="row">Цена</th><td>1 190 ₸ в месяц или 7 190 ₸ в год в App Store Казахстана</td><td>1 490 ₸ в месяц или 9 990 ₸ в год</td></tr><tr><th scope="row">Как записать трату</th><td>Приходит из подключённых банков или вносится вручную</td><td>Фразой в чате, голосом, фото чека или кнопками</td></tr><tr><th scope="row">Данные из банка</th><td>Заявлено больше 3 300 банков. Kaspi и Halyk загружаются выпиской PDF</td><td>Выписку PDF или Excel загружаете сами</td></tr><tr><th scope="row">Где работает</th><td>iPhone, Android, веб-версия</td><td>iPhone и iPad из App Store, на Android и компьютере в браузере</td></tr><tr><th scope="row">Казахский язык</th><td>Нет</td><td>Есть</td></tr></tbody></table></div>
+<h2>Когда стоит остаться в Дзен-мани</h2>
+<ul>
+<li>Операции из ваших банков приходят сами, и это работает. AIFA к банкам не подключается.</li>
+<li>Вы ведёте инвестиции или криптовалюту. В AIFA есть депозиты и пенсионные накопления, но нет портфеля акций.</li>
+<li>Важна цена за год: в Дзен-мани она ниже.</li>
+</ul>
+<h2>Частые вопросы</h2>
+<div class="faq"><details><summary><span>Как в AIFA попадают операции Kaspi и Halyk?</span></summary><p>Выпиской: вы скачиваете её в приложении банка и загружаете в AIFA файлом PDF или Excel. Логин и пароль от банка AIFA не спрашивает.</p></details><details><summary><span>Почему остаток не сошёлся?</span></summary><p>В файле Дзен-мани нет начальных остатков. Впишите в поле «Сейчас», сколько на счёте сегодня, и AIFA подгонит начало так, чтобы всё совпало.</p></details><details><summary><span>Перенесутся ли долги?</span></summary><p>Да, если они велись на счёте «Долги». Возвраты вычтутся: дали 50 000 ₸, вернули 20 000 ₸, в AIFA откроется долг 30 000 ₸.</p></details><details><summary><span>Подойдёт ли резервная копия?</span></summary><p>Нет, нужен именно экспорт в CSV. Где он в других приложениях, показано на странице <a href="../perenos-iz-drugogo-prilozheniya/">о переносе</a>.</p></details></div>
+<div class="src"><b>Откуда сведения</b><ul><li><a href="https://pypi.org/project/beancount-zenmoney/" rel="noopener">Описание экспорта Дзен-мани: где он и что в файле, на английском</a></li><li><a href="https://github.com/zenmoney/ZenPlugins" rel="noopener">Подключения банков Дзен-мани, открытый код</a></li><li><a href="https://apps.apple.com/kz/app/id905934786" rel="noopener">App Store Казахстана: Дзен-мани</a></li></ul><p>Сведения о других приложениях проверены 25 декабря 2026 года. Цены и условия могли измениться, перед оплатой смотрите их в самом приложении. Дзен-мани: название принадлежит его владельцу, AIFA с ним не связана.</p></div>
+</article>
+<section class="more"><h2>Ещё по теме</h2><ul class="list"><li><a href="../perenos-iz-drugogo-prilozheniya/"><b>Перенос из другого приложения</b><span>Как забрать историю трат с собой</span></a></li><li><a href="../perenos-iz-coinkeeper/"><b>Перенос из CoinKeeper</b><span>Экспорт в CSV, остатки и переводы</span></a></li><li><a href="../perenos-iz-money-manager/"><b>Перенос из Money Manager</b><span>Экспорт в Excel, подкатегории и переводы</span></a></li><li><a href="../tablica-rashodov-excel/"><b>Таблица расходов в Excel</b><span>Готовый файл на 2027 год, скачать бесплатно</span></a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 AIFA</span><a href="https://t.me/mcsombie">Telegram</a><a href="mailto:aifa.finance.app@gmail.com">Email</a><a href="../../faq.html?lang=ru">Вопросы и ответы</a><a href="../../support.html?lang=ru">Поддержка</a><a href="../../privacy.html?lang=ru">Политика</a></div></footer>
+<script type="module" src="../../calc/page.js"></script>
+</body>
+</html>

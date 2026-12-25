@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Как выгрузить данные из CoinKeeper и перенести в AIFA</title>
+<meta name="description" content="Где в CoinKeeper экспорт в CSV, почему его нет на бесплатном тарифе, как загрузить файл в AIFA и что перенесётся. Цены обоих приложений и случаи, когда стоит остаться.">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-coinkeeper/">
+<link rel="alternate" hreflang="ru" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-coinkeeper/">
+<link rel="alternate" hreflang="kk" href="https://manmanpoove.github.io/AIFA-app/site/kk/coinkeeper-den-koshu/">
+<link rel="alternate" hreflang="x-default" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-coinkeeper/">
+<meta name="theme-color" content="#F4F1EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIFA">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:title" content="Как выгрузить данные из CoinKeeper и перенести в AIFA">
+<meta property="og:description" content="Где в CoinKeeper экспорт в CSV, почему его нет на бесплатном тарифе, как загрузить файл в AIFA и что перенесётся. Цены обоих приложений и случаи, когда стоит остаться.">
+<meta property="og:url" content="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-coinkeeper/">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/calc/og/coinkeeper-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23F4F1EB%22%2F%3E%3Cpath%20d%3D%22M50%2022A28%2028%200%201%201%2025.75%2036%22%20fill%3D%22none%22%20stroke%3D%22%231C1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2225.75%22%20cy%3D%2236%22%20r%3D%2211%22%20fill%3D%22%23B59877%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../../fonts/Onest-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Onest-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../calc/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIFA","item":"https://manmanpoove.github.io/AIFA-app/site/start.html"},{"@type":"ListItem","position":2,"name":"Перенос данных","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-drugogo-prilozheniya/"},{"@type":"ListItem","position":3,"name":"Перенос из CoinKeeper","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-coinkeeper/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Можно ли выгрузить данные на бесплатном тарифе?","acceptedAnswer":{"@type":"Answer","text":"По справке CoinKeeper нет. Если истории много, можно взять платный тариф на месяц, выгрузить файл и отключить продление."}},{"@type":"Question","name":"Появятся ли два кошелька «Наличные»?","acceptedAnswer":{"@type":"Answer","text":"Нет. Наличные из файла попадут в тот кошелёк «Наличные», который есть в AIFA с самого начала."}},{"@type":"Question","name":"Будут ли новые траты приходить из CoinKeeper сами?","acceptedAnswer":{"@type":"Answer","text":"Нет, это перенос файла, а не связь между приложениями. Если загрузить свежий файл позже, AIFA добавит только новые строки."}},{"@type":"Question","name":"Нужно ли переносить всё?","acceptedAnswer":{"@type":"Answer","text":"Нет. Можно начать с нуля и вписать остатки, а старую историю держать в файле. Другие способы собраны на странице о переносе."}}]}</script>
+</head>
+<body data-src="seo-coinkeeper-ru">
+<header class="top"><div class="wrap">
+<a class="logo" href="../../start.html?lang=ru" aria-label="AIFA"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22A28 28 0 1 1 25.75 36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="25.75" cy="36" r="11" fill="#B59877"/></svg>AIFA</a>
+<a class="all" href="../">Калькуляторы</a>
+<nav class="lang" aria-label="Язык"><a href="../../kk/coinkeeper-den-koshu/" hreflang="kk" lang="kk">KZ</a><b aria-current="true">RU</b></nav>
+<a class="go" data-go="app" data-at="top" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-coinkeeper-ru">Начать</a>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Навигация"><a href="../../start.html?lang=ru">AIFA</a> / <a href="../perenos-iz-drugogo-prilozheniya/">Перенос данных</a></nav>
+<h1>Как перенести данные из CoinKeeper</h1>
+<p class="lead">CoinKeeper присылает историю файлом CSV на почту. AIFA читает его целиком: расходы, доходы, переводы, валюту, заметки и остатки на кошельках.</p>
+<figure class="pair"><img src="../../calc/move/coinkeeper-file-ru.webp" width="1080" height="826" alt="Экран AIFA: найдена выгрузка CoinKeeper, 302 записи, расходы, доходы и переводы посчитаны" decoding="async"><img src="../../calc/move/coinkeeper-balance-ru.webp" width="1080" height="899" alt="Экран AIFA: остатки на кошельках перед переносом" loading="lazy" decoding="async"><figcaption>Экран переноса в AIFA. Записи для примера выдуманы.</figcaption></figure><section class="say"><div><h2>AIFA узнаёт файл CoinKeeper сама</h2><p>Откройте «Ещё», «Из другого приложения» и выберите файл. Или напишите в чат фразу ниже. Записи появятся только после кнопки «Перенести в AIFA».</p><div class="bubble"><span id="phrase">перенести данные из CoinKeeper</span><button type="button" data-copy="phrase" data-done="Скопировано" data-fail="Не получилось">Скопировать</button></div></div>
+<div class="act"><a class="go" data-go="app" data-at="say" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-coinkeeper-ru">Начать бесплатно</a><small>7 дней бесплатно. <a data-go="store" data-at="say" href="https://apps.apple.com/app/id6829686656">Есть в App Store</a></small></div></section>
+<article class="text"><h2>Как выгрузить данные из CoinKeeper</h2>
+<ol>
+<li>Откройте «Настройки». На iPhone экспорт лежит в разделе «Основные», на Android сразу в списке.</li>
+<li>Нажмите «Экспорт», выберите все кошельки и весь срок.</li>
+<li>Файл CSV придёт письмом. Для этого на телефоне должна быть настроена почта.</li>
+<li>Сохраните вложение из письма на телефон.</li>
+</ol>
+<p>По справке CoinKeeper, экспорт входит только в платный тариф. На бесплатном выгрузить историю не получится.</p>
+<h2>Если экспорт не срабатывает</h2>
+<p>В отзывах App Store несколько человек пишут, что в старом приложении для iPhone не прокручивается выбор периода. Попробуйте тот же экспорт на другом устройстве или напишите в поддержку CoinKeeper: файл формируется на их стороне.</p>
+<h2>Как загрузить файл в AIFA</h2>
+<ol>
+<li>Откройте «Ещё», «Из другого приложения» и нажмите «Выбрать файл выгрузки».</li>
+<li>Сверьте число записей и срок с тем, что было в CoinKeeper.</li>
+<li>Решите, что делать с категориями, которых в AIFA нет: создать или сложить в готовую.</li>
+<li>Проверьте остатки. AIFA возьмёт их из файла; если с тех пор были траты, впишите сегодняшнюю сумму.</li>
+<li>Нажмите «Перенести в AIFA». На том же экране есть «Отменить импорт».</li>
+</ol>
+<h2>Что перенесётся</h2>
+<ul>
+<li>Расходы и доходы с датой, категорией и заметкой.</li>
+<li>Переводы между кошельками. Тратой они не станут.</li>
+<li>Операции в другой валюте. Доход в долларах на тенговую карту запишется в тенге по сумме из файла.</li>
+<li>Остаток каждого кошелька.</li>
+</ul>
+<p>Метки, бюджеты, цели и повторяющиеся операции не перенесутся.</p>
+<h2>CoinKeeper и AIFA рядом</h2>
+<div class="t words"><table><thead><tr><th scope="col"></th><th scope="col">CoinKeeper</th><th scope="col">AIFA</th></tr></thead><tbody><tr><th scope="row">Без оплаты</th><td>Тариф Free без срока: 10&nbsp;категорий, 1&nbsp;источник дохода</td><td>7 дней открыто всё, потом только просмотр и выгрузка</td></tr><tr><th scope="row">Цена</th><td>Platinum на сайте: 1 490 ₽ в год или 2 990 ₽ один раз. В App Store Казахстана 2 290 ₸ в месяц</td><td>1 490 ₸ в месяц или 9 990 ₸ в год</td></tr><tr><th scope="row">Как записать трату</th><td>Вручную, значками счетов и категорий. Текстом и голосом на тарифе Platinum PLUS</td><td>Фразой в чате, голосом, фото чека или кнопками</td></tr><tr><th scope="row">Данные из банка</th><td>На платном тарифе из восьми российских банков. Казахстанских в списке на сайте нет</td><td>Выписку PDF или Excel загружаете сами</td></tr><tr><th scope="row">Где работает</th><td>iPhone, Android, веб-версия на платном тарифе</td><td>iPhone и iPad из App Store, на Android и компьютере в браузере</td></tr><tr><th scope="row">Казахский язык</th><td>Нет</td><td>Есть</td></tr></tbody></table></div>
+<h2>Когда стоит остаться в CoinKeeper</h2>
+<ul>
+<li>Вам хватает бесплатного тарифа. В AIFA бесплатны только первые 7 дней.</li>
+<li>У вас карты российских банков, и операции загружаются сами.</li>
+<li>Хочется заплатить один раз. В AIFA разовой покупки нет.</li>
+<li>Нравится перетаскивать монетки, а не писать в чат.</li>
+</ul>
+<h2>Частые вопросы</h2>
+<div class="faq"><details><summary><span>Можно ли выгрузить данные на бесплатном тарифе?</span></summary><p>По справке CoinKeeper нет. Если истории много, можно взять платный тариф на месяц, выгрузить файл и отключить продление.</p></details><details><summary><span>Появятся ли два кошелька «Наличные»?</span></summary><p>Нет. Наличные из файла попадут в тот кошелёк «Наличные», который есть в AIFA с самого начала.</p></details><details><summary><span>Будут ли новые траты приходить из CoinKeeper сами?</span></summary><p>Нет, это перенос файла, а не связь между приложениями. Если загрузить свежий файл позже, AIFA добавит только новые строки.</p></details><details><summary><span>Нужно ли переносить всё?</span></summary><p>Нет. Можно начать с нуля и вписать остатки, а старую историю держать в файле. Другие способы собраны на странице <a href="../perenos-iz-drugogo-prilozheniya/">о переносе</a>.</p></details></div>
+<div class="src"><b>Откуда сведения</b><ul><li><a href="https://ruhelp.coinkeeper.me/d0eb732d6e2e49bcb29ef9550b31e4ee" rel="noopener">Справка CoinKeeper: экспорт на iPhone</a></li><li><a href="https://ruhelp.coinkeeper.me/76d98e31b8684cd8ba023b945ec80407" rel="noopener">Справка CoinKeeper: экспорт на Android</a></li><li><a href="https://coinkeeper.me/" rel="noopener">Сайт CoinKeeper: тарифы и список банков</a></li><li><a href="https://apps.apple.com/kz/app/id1335547405" rel="noopener">App Store Казахстана: CoinKeeper</a></li></ul><p>Сведения о других приложениях проверены 25 декабря 2026 года. Цены и условия могли измениться, перед оплатой смотрите их в самом приложении. CoinKeeper: название принадлежит его владельцу, AIFA с ним не связана.</p></div>
+</article>
+<section class="more"><h2>Ещё по теме</h2><ul class="list"><li><a href="../perenos-iz-drugogo-prilozheniya/"><b>Перенос из другого приложения</b><span>Как забрать историю трат с собой</span></a></li><li><a href="../perenos-iz-dzen-mani/"><b>Перенос из Дзен-мани</b><span>CSV из веб-версии, вместе с долгами</span></a></li><li><a href="../perenos-iz-1money/"><b>Перенос из 1Money</b><span>Пока приложение ещё стоит на iPhone</span></a></li><li><a href="../kalkulyator-byudzheta/"><b>Калькулятор бюджета</b><span>Как разделить зарплату по правилу 50/30/20</span></a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 AIFA</span><a href="https://t.me/mcsombie">Telegram</a><a href="mailto:aifa.finance.app@gmail.com">Email</a><a href="../../faq.html?lang=ru">Вопросы и ответы</a><a href="../../support.html?lang=ru">Поддержка</a><a href="../../privacy.html?lang=ru">Политика</a></div></footer>
+<script type="module" src="../../calc/page.js"></script>
+</body>
+</html>

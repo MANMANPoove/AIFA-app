@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monefy-ден деректерді экспорттап, AIFA-ға көшіру</title>
+<meta name="description" content="Monefy-де файлға экспорт қайда, оның сақтық көшірмеден айырмасы неде, CSV файлын AIFA-ға қалай жүктеуге болады және бастапқы қалдықтар не болады. Бағалар.">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/kk/monefy-den-koshu/">
+<link rel="alternate" hreflang="ru" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-monefy/">
+<link rel="alternate" hreflang="kk" href="https://manmanpoove.github.io/AIFA-app/site/kk/monefy-den-koshu/">
+<link rel="alternate" hreflang="x-default" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-monefy/">
+<meta name="theme-color" content="#F4F1EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIFA">
+<meta property="og:locale" content="kk_KZ">
+<meta property="og:title" content="Monefy-ден деректерді экспорттап, AIFA-ға көшіру">
+<meta property="og:description" content="Monefy-де файлға экспорт қайда, оның сақтық көшірмеден айырмасы неде, CSV файлын AIFA-ға қалай жүктеуге болады және бастапқы қалдықтар не болады. Бағалар.">
+<meta property="og:url" content="https://manmanpoove.github.io/AIFA-app/site/kk/monefy-den-koshu/">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/calc/og/monefy-kk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23F4F1EB%22%2F%3E%3Cpath%20d%3D%22M50%2022A28%2028%200%201%201%2025.75%2036%22%20fill%3D%22none%22%20stroke%3D%22%231C1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2225.75%22%20cy%3D%2236%22%20r%3D%2211%22%20fill%3D%22%23B59877%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../../fonts/Onest-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Onest-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../calc/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIFA","item":"https://manmanpoove.github.io/AIFA-app/site/start.html"},{"@type":"ListItem","position":2,"name":"Деректерді көшіру","item":"https://manmanpoove.github.io/AIFA-app/site/kk/basqa-qosymshadan-koshu/"},{"@type":"ListItem","position":3,"name":"Monefy-ден көшу","item":"https://manmanpoove.github.io/AIFA-app/site/kk/monefy-den-koshu/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"kk","mainEntity":[{"@type":"Question","name":"Экспорттың сақтық көшірмеден айырмасы неде?","acceptedAnswer":{"@type":"Answer","text":"Экспорт деген CSV кестесі, оны Excel ашады, AIFA оқиды. Көшірме деген Monefy-дің өз файлы, ол тек соған керек."}},{"@type":"Question","name":"Бастапқы қалдық кіріске айналып кетпей ме?","acceptedAnswer":{"@type":"Answer","text":"Жоқ. AIFA мұндай жолдарды бөлек көрсетіп, шоттағы қалдықта есептейді."}},{"@type":"Question","name":"Файлда күн мен ай ауысып кетсе ше?","acceptedAnswer":{"@type":"Answer","text":"«Көшіру» батырмасын баспаңыз: экранды жапсаңыз, ештеңе жазылмайды. Қолдау қызметімізге жазып, файлдан бірнеше жол қосыңыз."}},{"@type":"Question","name":"Екі қосымшаны қатар жүргізуге бола ма?","acceptedAnswer":{"@type":"Answer","text":"Иә. Айына бір рет жаңа файл жүктеңіз, AIFA тек жаңа жолдарды қосады. Толығырақ көшу туралы бетте."}}]}</script>
+</head>
+<body data-src="seo-monefy-kk">
+<header class="top"><div class="wrap">
+<a class="logo" href="../../start.html?lang=kk" aria-label="AIFA"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22A28 28 0 1 1 25.75 36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="25.75" cy="36" r="11" fill="#B59877"/></svg>AIFA</a>
+<a class="all" href="../">Калькуляторлар</a>
+<nav class="lang" aria-label="Тіл"><b aria-current="true">KZ</b><a href="../../ru/perenos-iz-monefy/" hreflang="ru" lang="ru">RU</a></nav>
+<a class="go" data-go="app" data-at="top" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=kk&amp;src=seo-monefy-kk">Бастау</a>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Навигация"><a href="../../start.html?lang=kk">AIFA</a> / <a href="../basqa-qosymshadan-koshu/">Деректерді көшіру</a></nav>
+<h1><span class="nw">Monefy-ден</span> деректерді қалай көшіруге болады</h1>
+<p class="lead">Monefy тарихты баптаулардан CSV файлымен сақтайды. AIFA шоттарды, санаттарды, аударымдар мен бастапқы қалдықтарды оқиды.</p>
+<figure class="pair"><img src="../../calc/move/monefy-file-kk.webp" width="1080" height="1008" alt="AIFA экраны: Monefy экспорты табылды, 302 жазба, шығыс, кіріс және аударымдар есептелген" decoding="async"><img src="../../calc/move/monefy-balance-kk.webp" width="1080" height="899" alt="AIFA экраны: көшіру алдындағы әмияндардың қалдығы" loading="lazy" decoding="async"><figcaption>AIFA-дағы көшіру экраны. Жазбалар мысал үшін ойдан алынған.</figcaption></figure><section class="say"><div><h2>AIFA Monefy файлын өзі таниды</h2><p>«Тағы», «Деректерді көшіру» бөлімін ашып, файлды таңдаңыз. Немесе төмендегі сөйлемді чатқа жазыңыз. Жазбалар «AIFA-ға көшіру» батырмасын басқаннан кейін ғана пайда болады.</p><div class="bubble"><span id="phrase">Monefy-ден деректерді көшіру</span><button type="button" data-copy="phrase" data-done="Көшірілді" data-fail="Көшірілмеді">Көшіру</button></div></div>
+<div class="act"><a class="go" data-go="app" data-at="say" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=kk&amp;src=seo-monefy-kk">Тегін бастау</a><small>7 күн тегін. <a data-go="store" data-at="say" href="https://apps.apple.com/app/id6829686656">App Store-да бар</a></small></div></section>
+<article class="text"><h2><span class="nw">Monefy-ден</span> деректерді қалай шығаруға болады</h2>
+<ol>
+<li>Экран бұрышындағы үш нүктені басып, «Настройки» бөлімін ашыңыз.</li>
+<li>Файлға экспортты (Export to file) таңдаңыз.</li>
+<li>CSV файлын өзіңізге жіберіңіз немесе телефонға сақтаңыз.</li>
+</ol>
+<p>Google Drive немесе <span class="nw">Dropbox-тағы</span> сақтық көшірме жарамайды. Ол <span class="nw">Monefy-дің</span> өзіне басқа телефонда қалпына келу үшін керек, басқа қосымшалар оны оқымайды.</p>
+<h2>Файлды <span class="nw">AIFA-ға</span> қалай жүктеуге болады</h2>
+<ol>
+<li>«Тағы», «Деректерді көшіру» бөлімін ашып, «Экспорт файлын таңдау» батырмасын басыңыз.</li>
+<li>Мерзімге қараңыз: алғашқы және соңғы күн <span class="nw">Monefy-дегімен</span> бірдей болуы керек.</li>
+<li><span class="nw">AIFA-да</span> жоқ санаттарды не істейтініңізді шешіңіз: жаңадан ашу немесе дайын санатқа қосу.</li>
+<li>Қалдықтарды тексеріңіз. AIFA оларды файл бойынша есептейді; содан бері шығын болса, бүгінгі соманы жазыңыз.</li>
+<li>«<span class="nw">AIFA-ға</span> көшіру» батырмасын басыңыз. Сол экранда «Импортты болдырмау» бар.</li>
+</ol>
+<h2>Не көшеді</h2>
+<ul>
+<li>Шығыс пен кіріс: күні, шоты, санаты және сипаттамасы.</li>
+<li>Аударымдар. Monefy оларды екі жолмен жазады, AIFA бір аударымға біріктіреді.</li>
+<li>Бастапқы қалдық. Файлда ол кәдімгі жазбаға ұқсайды, бірақ <span class="nw">AIFA-да</span> кіріске айналмайды.</li>
+</ul>
+<p>Қайталанатын жазбалардың баптауы мен бюджет көшпейді.</p>
+<h2>Monefy мен AIFA қатар</h2>
+<div class="t words"><table><thead><tr><th scope="col"></th><th scope="col">Monefy</th><th scope="col">AIFA</th></tr></thead><tbody><tr><th scope="row">Төлемсіз</th><td>Тегін нұсқасы бар</td><td>7 күн бәрі ашық, кейін тек қарау және шығарып алу</td></tr><tr><th scope="row">Бағасы</th><td>Monefy Premium: Қазақстан App <span class="nw">Store-ындағы</span> сатып алу тізімінде 17 490 ₸ және 29 990 ₸</td><td>Айына 1 490 ₸ немесе жылына 9 990 ₸</td></tr><tr><th scope="row">Шығынды жазу</th><td>Қолмен: сома мен санат</td><td>Чатта сөйлеммен, дауыспен, чек суретімен немесе батырмалармен</td></tr><tr><th scope="row">Банк деректері</th><td>Банктен жүктеу сипаттамада айтылмаған</td><td>Банк көшірмесін (PDF, Excel) өзіңіз жүктейсіз</td></tr><tr><th scope="row">Қайда жұмыс істейді</th><td>iPhone, Android</td><td>iPhone мен iPad: App Store арқылы. Android мен компьютер: браузерде</td></tr><tr><th scope="row">Қазақ тілі</th><td>Жоқ</td><td>Бар</td></tr></tbody></table></div>
+<h2><span class="nw">Monefy-де</span> қалған дұрыс болатын жағдайлар</h2>
+<ul>
+<li>Шығынды бірнеше рет басып жазасыз, одан басқа ештеңе керек емес.</li>
+<li>Жазбалар өз Google Drive немесе Dropbox арқылы синхрондалсын дейсіз. AIFA деректері Қазақстандағы өз серверінде тұрады.</li>
+<li>Тегін нұсқа жетіп тұр. <span class="nw">AIFA-да</span> тек алғашқы 7 күн тегін.</li>
+</ul>
+<h2>Жиі қойылатын сұрақтар</h2>
+<div class="faq"><details><summary><span>Экспорттың сақтық көшірмеден айырмасы неде?</span></summary><p>Экспорт деген CSV кестесі, оны Excel ашады, AIFA оқиды. Көшірме деген Monefy-дің өз файлы, ол тек соған керек.</p></details><details><summary><span>Бастапқы қалдық кіріске айналып кетпей ме?</span></summary><p>Жоқ. AIFA мұндай жолдарды бөлек көрсетіп, шоттағы қалдықта есептейді.</p></details><details><summary><span>Файлда күн мен ай ауысып кетсе ше?</span></summary><p>«Көшіру» батырмасын баспаңыз: экранды жапсаңыз, ештеңе жазылмайды. Қолдау қызметімізге жазып, файлдан бірнеше жол қосыңыз.</p></details><details><summary><span>Екі қосымшаны қатар жүргізуге бола ма?</span></summary><p>Иә. Айына бір рет жаңа файл жүктеңіз, AIFA тек жаңа жолдарды қосады. Толығырақ <a href="../basqa-qosymshadan-koshu/">көшу туралы бетте</a>.</p></details></div>
+<div class="src"><b>Деректер қайдан алынды</b><ul><li><a href="https://www.monefy.com/help-center" rel="noopener">Monefy анықтамасы, ағылшынша</a></li><li><a href="https://apps.apple.com/kz/app/id1212024409" rel="noopener">Қазақстан App Store: Monefy</a> (орысша)</li></ul><p>Басқа қосымшалар туралы деректер 2026 жылғы 25 желтоқсанда тексерілді. Бағалар мен шарттар өзгеруі мүмкін, төлемес бұрын қосымшаның өзінен қараңыз. Monefy атауы иесіне тиесілі, AIFA онымен байланысты емес.</p></div>
+</article>
+<section class="more"><h2>Осы тақырыпта</h2><ul class="list"><li><a href="../basqa-qosymshadan-koshu/"><b>Басқа қосымшадан көшу</b><span>Шығын тарихын өзіңізбен бірге алу</span></a></li><li><a href="../1money-den-koshu/"><b>1Money-ден көшу</b><span>Қосымша iPhone-да әлі тұрғанда</span></a></li><li><a href="../money-manager-den-koshu/"><b>Money Manager-ден көшу</b><span>Excel-ге экспорт, ішкі санаттар мен аударымдар</span></a></li><li><a href="../byudzhet-kalkulyatory/"><b>Бюджет калькуляторы</b><span>Жалақыны 50/30/20 ережесімен қалай бөлу керек</span></a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 AIFA</span><a href="https://t.me/mcsombie">Telegram</a><a href="mailto:aifa.finance.app@gmail.com">Email</a><a href="../../faq.html?lang=kk">Сұрақтар мен жауаптар</a><a href="../../support.html?lang=kk">Қолдау</a><a href="../../privacy.html?lang=kk">Саясат</a></div></footer>
+<script type="module" src="../../calc/page.js"></script>
+</body>
+</html>

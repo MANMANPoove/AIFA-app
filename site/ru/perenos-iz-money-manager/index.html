@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Money Manager: экспорт в Excel и перенос истории в AIFA</title>
+<meta name="description" content="Как выгрузить историю из Money Manager в Excel, почему файл .mmbak не подходит, как загрузить таблицу в AIFA и что будет с подкатегориями. Цены и случаи, когда стоит остаться.">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-money-manager/">
+<link rel="alternate" hreflang="ru" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-money-manager/">
+<link rel="alternate" hreflang="kk" href="https://manmanpoove.github.io/AIFA-app/site/kk/money-manager-den-koshu/">
+<link rel="alternate" hreflang="x-default" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-money-manager/">
+<meta name="theme-color" content="#F4F1EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIFA">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:title" content="Money Manager: экспорт в Excel и перенос истории в AIFA">
+<meta property="og:description" content="Как выгрузить историю из Money Manager в Excel, почему файл .mmbak не подходит, как загрузить таблицу в AIFA и что будет с подкатегориями. Цены и случаи, когда стоит остаться.">
+<meta property="og:url" content="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-money-manager/">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/calc/og/moneymanager-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23F4F1EB%22%2F%3E%3Cpath%20d%3D%22M50%2022A28%2028%200%201%201%2025.75%2036%22%20fill%3D%22none%22%20stroke%3D%22%231C1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2225.75%22%20cy%3D%2236%22%20r%3D%2211%22%20fill%3D%22%23B59877%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../../fonts/Onest-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Onest-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../calc/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIFA","item":"https://manmanpoove.github.io/AIFA-app/site/start.html"},{"@type":"ListItem","position":2,"name":"Перенос данных","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-drugogo-prilozheniya/"},{"@type":"ListItem","position":3,"name":"Перенос из Money Manager","item":"https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-money-manager/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Почему AIFA не принимает файл .mmbak?","acceptedAnswer":{"@type":"Answer","text":"Это копия базы самого Money Manager, а не таблица. Сделайте экспорт в Excel, он лежит на вкладке с итогом."}},{"@type":"Question","name":"Приложений с таким названием несколько, какое подходит?","acceptedAnswer":{"@type":"Answer","text":"Экран проверен на таблицах Money Manager от Realbyte. Файл другого приложения тоже можно загрузить: если в нём есть дата и сумма, AIFA покажет, что поняла."}},{"@type":"Question","name":"Почему остаток не сошёлся?","acceptedAnswer":{"@type":"Answer","text":"В таблице нет начальных остатков. Впишите в поле «Сейчас», сколько на счёте сегодня, и всё совпадёт."}},{"@type":"Question","name":"Что будет с картой и кредитами?","acceptedAnswer":{"@type":"Answer","text":"Счета карт перенесутся как обычные счета. График кредита заведите в AIFA отдельно, посчитать платёж поможет кредитный калькулятор."}}]}</script>
+</head>
+<body data-src="seo-moneymanager-ru">
+<header class="top"><div class="wrap">
+<a class="logo" href="../../start.html?lang=ru" aria-label="AIFA"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22A28 28 0 1 1 25.75 36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="25.75" cy="36" r="11" fill="#B59877"/></svg>AIFA</a>
+<a class="all" href="../">Калькуляторы</a>
+<nav class="lang" aria-label="Язык"><a href="../../kk/money-manager-den-koshu/" hreflang="kk" lang="kk">KZ</a><b aria-current="true">RU</b></nav>
+<a class="go" data-go="app" data-at="top" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-moneymanager-ru">Начать</a>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Навигация"><a href="../../start.html?lang=ru">AIFA</a> / <a href="../perenos-iz-drugogo-prilozheniya/">Перенос данных</a></nav>
+<h1>Как перенести данные из Money Manager</h1>
+<p class="lead">Money Manager отправляет историю таблицей Excel на почту. AIFA читает счета, категории с подкатегориями, переводы и заметки.</p>
+<figure class="pair"><img src="../../calc/move/moneymanager-file-ru.webp" width="1080" height="826" alt="Экран AIFA: найдена выгрузка Money Manager, 302 записи, расходы, доходы и переводы посчитаны" decoding="async"><img src="../../calc/move/moneymanager-balance-ru.webp" width="1080" height="929" alt="Экран AIFA: остатки на кошельках перед переносом" loading="lazy" decoding="async"><figcaption>Экран переноса в AIFA. Записи для примера выдуманы.</figcaption></figure><section class="say"><div><h2>AIFA узнаёт таблицу Money Manager сама</h2><p>Откройте «Ещё», «Из другого приложения» и выберите файл. Или напишите в чат фразу ниже. Записи появятся только после кнопки «Перенести в AIFA».</p><div class="bubble"><span id="phrase">перенести данные из Money Manager</span><button type="button" data-copy="phrase" data-done="Скопировано" data-fail="Не получилось">Скопировать</button></div></div>
+<div class="act"><a class="go" data-go="app" data-at="say" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=ru&amp;src=seo-moneymanager-ru">Начать бесплатно</a><small>7 дней бесплатно. <a data-go="store" data-at="say" href="https://apps.apple.com/app/id6829686656">Есть в App Store</a></small></div></section>
+<article class="text"><h2>Как выгрузить данные из Money Manager</h2>
+<ol>
+<li>Откройте вкладку с операциями (Trans.) и перейдите на итог (Total).</li>
+<li>Нажмите экспорт в Excel (Export data to Excel) и выберите весь срок.</li>
+<li>Отправьте файл себе на почту и сохраните его на телефон.</li>
+<li>Выпишите, сколько сейчас на каждом счёте: остатков в таблице нет.</li>
+</ol>
+<p>Речь о приложении компании Realbyte. Резервная копия с расширением .mmbak не подойдёт, её читает только сам Money Manager.</p>
+<h2>Как загрузить файл в AIFA</h2>
+<ol>
+<li>Откройте «Ещё», «Из другого приложения» и нажмите «Выбрать файл выгрузки».</li>
+<li>Сверьте число записей и срок с тем, что было в Money Manager.</li>
+<li>Решите, что делать с категориями, которых в AIFA нет: создать или сложить в готовую.</li>
+<li>В поле «Сейчас» впишите остатки, которые выписали.</li>
+<li>Нажмите «Перенести в AIFA». На том же экране есть «Отменить импорт».</li>
+</ol>
+<h2>Что перенесётся</h2>
+<ul>
+<li>Расходы и доходы с датой, счётом, категорией и заметкой.</li>
+<li>Подкатегории. В AIFA категории в один уровень, поэтому подкатегория станет комментарием, если своей заметки у записи нет.</li>
+<li>Переводы между счетами.</li>
+<li>Поправки остатка (Modified Bal.) не превратятся в доход или расход.</li>
+</ul>
+<p>Бюджеты, фото и автоматические переводы не перенесутся.</p>
+<h2>Money Manager и AIFA рядом</h2>
+<div class="t words"><table><thead><tr><th scope="col"></th><th scope="col">Money Manager</th><th scope="col">AIFA</th></tr></thead><tbody><tr><th scope="row">Без оплаты</th><td>Есть бесплатная версия с рекламой, до 10 счетов</td><td>7 дней открыто всё, потом только просмотр и выгрузка</td></tr><tr><th scope="row">Цена</th><td>Версия без рекламы 1 990 ₸ один раз. Синхронизация 1 050 ₸ в месяц или 8 790 ₸ в год</td><td>1 490 ₸ в месяц или 9 990 ₸ в год</td></tr><tr><th scope="row">Как записать трату</th><td>Вручную, есть шаблоны частых трат</td><td>Фразой в чате, голосом, фото чека или кнопками</td></tr><tr><th scope="row">Данные из банка</th><td>Загрузка из банка в описании не заявлена</td><td>Выписку PDF или Excel загружаете сами</td></tr><tr><th scope="row">Где работает</th><td>iPhone, Android, правка с компьютера по Wi-Fi в полной версии</td><td>iPhone и iPad из App Store, на Android и компьютере в браузере</td></tr><tr><th scope="row">Казахский язык</th><td>Нет</td><td>Есть</td></tr></tbody></table></div>
+<h2>Когда стоит остаться в Money Manager</h2>
+<ul>
+<li>Вы хотите заплатить один раз. Версия без рекламы стоит 1 990 ₸, у AIFA только подписка.</li>
+<li>Привыкли к двойной записи: каждая операция проходит по двум счетам, как в бухгалтерии.</li>
+<li>Вам нужны подкатегории. В AIFA их нет.</li>
+</ul>
+<h2>Частые вопросы</h2>
+<div class="faq"><details><summary><span>Почему AIFA не принимает файл .mmbak?</span></summary><p>Это копия базы самого Money Manager, а не таблица. Сделайте экспорт в Excel, он лежит на вкладке с итогом.</p></details><details><summary><span>Приложений с таким названием несколько, какое подходит?</span></summary><p>Экран проверен на таблицах Money Manager от Realbyte. Файл другого приложения тоже можно загрузить: если в нём есть дата и сумма, AIFA покажет, что поняла.</p></details><details><summary><span>Почему остаток не сошёлся?</span></summary><p>В таблице нет начальных остатков. Впишите в поле «Сейчас», сколько на счёте сегодня, и всё совпадёт.</p></details><details><summary><span>Что будет с картой и кредитами?</span></summary><p>Счета карт перенесутся как обычные счета. График кредита заведите в AIFA отдельно, посчитать платёж поможет <a href="../kreditnyy-kalkulyator/">кредитный калькулятор</a>.</p></details></div>
+<div class="src"><b>Откуда сведения</b><ul><li><a href="https://help.realbyteapps.com/hc/en-us/articles/360046150874-Home-tab" rel="noopener">Справка Money Manager: вкладка с операциями и экспорт, на английском</a></li><li><a href="https://apps.apple.com/kz/app/id560481810" rel="noopener">App Store Казахстана: Money Manager, бесплатная версия</a></li><li><a href="https://apps.apple.com/kz/app/id564730202" rel="noopener">App Store Казахстана: Money Manager без рекламы</a></li></ul><p>Сведения о других приложениях проверены 25 декабря 2026 года. Цены и условия могли измениться, перед оплатой смотрите их в самом приложении. Money Manager: название принадлежит его владельцу, AIFA с ним не связана.</p></div>
+</article>
+<section class="more"><h2>Ещё по теме</h2><ul class="list"><li><a href="../perenos-iz-drugogo-prilozheniya/"><b>Перенос из другого приложения</b><span>Как забрать историю трат с собой</span></a></li><li><a href="../perenos-iz-monefy/"><b>Перенос из Monefy</b><span>Экспорт в файл и начальные остатки</span></a></li><li><a href="../perenos-iz-dzen-mani/"><b>Перенос из Дзен-мани</b><span>CSV из веб-версии, вместе с долгами</span></a></li><li><a href="../tablica-rashodov-excel/"><b>Таблица расходов в Excel</b><span>Готовый файл на 2027 год, скачать бесплатно</span></a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 AIFA</span><a href="https://t.me/mcsombie">Telegram</a><a href="mailto:aifa.finance.app@gmail.com">Email</a><a href="../../faq.html?lang=ru">Вопросы и ответы</a><a href="../../support.html?lang=ru">Поддержка</a><a href="../../privacy.html?lang=ru">Политика</a></div></footer>
+<script type="module" src="../../calc/page.js"></script>
+</body>
+</html>

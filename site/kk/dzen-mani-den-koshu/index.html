@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Дзен-маниден CSV экспорты және тарихты AIFA-ға көшіру</title>
+<meta name="description" content="Дзен-мани тарихын CSV файлымен қалай жүктеп алуға және AIFA-ға қалай көшіруге болады, аударымдар, қарыздар мен ішкі санаттар не болады. Екі қосымшаның бағасы.">
+<link rel="canonical" href="https://manmanpoove.github.io/AIFA-app/site/kk/dzen-mani-den-koshu/">
+<link rel="alternate" hreflang="ru" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-dzen-mani/">
+<link rel="alternate" hreflang="kk" href="https://manmanpoove.github.io/AIFA-app/site/kk/dzen-mani-den-koshu/">
+<link rel="alternate" hreflang="x-default" href="https://manmanpoove.github.io/AIFA-app/site/ru/perenos-iz-dzen-mani/">
+<meta name="theme-color" content="#F4F1EB">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIFA">
+<meta property="og:locale" content="kk_KZ">
+<meta property="og:title" content="Дзен-маниден CSV экспорты және тарихты AIFA-ға көшіру">
+<meta property="og:description" content="Дзен-мани тарихын CSV файлымен қалай жүктеп алуға және AIFA-ға қалай көшіруге болады, аударымдар, қарыздар мен ішкі санаттар не болады. Екі қосымшаның бағасы.">
+<meta property="og:url" content="https://manmanpoove.github.io/AIFA-app/site/kk/dzen-mani-den-koshu/">
+<meta property="og:image" content="https://manmanpoove.github.io/AIFA-app/site/calc/og/zenmoney-kk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23F4F1EB%22%2F%3E%3Cpath%20d%3D%22M50%2022A28%2028%200%201%201%2025.75%2036%22%20fill%3D%22none%22%20stroke%3D%22%231C1917%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2225.75%22%20cy%3D%2236%22%20r%3D%2211%22%20fill%3D%22%23B59877%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../../fonts/Onest-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/Onest-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../calc/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AIFA","item":"https://manmanpoove.github.io/AIFA-app/site/start.html"},{"@type":"ListItem","position":2,"name":"Деректерді көшіру","item":"https://manmanpoove.github.io/AIFA-app/site/kk/basqa-qosymshadan-koshu/"},{"@type":"ListItem","position":3,"name":"Дзен-маниден көшу","item":"https://manmanpoove.github.io/AIFA-app/site/kk/dzen-mani-den-koshu/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"kk","mainEntity":[{"@type":"Question","name":"Kaspi мен Halyk операциялары AIFA-ға қалай түседі?","acceptedAnswer":{"@type":"Answer","text":"Банк көшірмесімен: оны банк қосымшасынан жүктеп алып, AIFA-ға PDF немесе Excel файлымен саласыз. AIFA банктің логині мен құпиясөзін сұрамайды."}},{"@type":"Question","name":"Қалдық неге сәйкес келмеді?","acceptedAnswer":{"@type":"Answer","text":"Дзен-мани файлында бастапқы қалдықтар жоқ. «Қазір» өрісіне бүгін шотта қанша барын жазыңыз, сонда AIFA бастапқы соманы бәрі сәйкес келетіндей есептейді."}},{"@type":"Question","name":"Қарыздар көше ме?","acceptedAnswer":{"@type":"Answer","text":"Иә, егер олар «Долги» шотында жүргізілсе. Қайтарылғаны шегеріледі: 50 000 ₸ беріп, 20 000 ₸ қайтарып алсаңыз, AIFA-да 30 000 ₸ қарыз ашылады."}},{"@type":"Question","name":"Сақтық көшірме жарай ма?","acceptedAnswer":{"@type":"Answer","text":"Жоқ, дәл CSV экспорты керек. Басқа қосымшаларда оның қай жерде екені көшу туралы бетте көрсетілген."}}]}</script>
+</head>
+<body data-src="seo-zenmoney-kk">
+<header class="top"><div class="wrap">
+<a class="logo" href="../../start.html?lang=kk" aria-label="AIFA"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22A28 28 0 1 1 25.75 36" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="25.75" cy="36" r="11" fill="#B59877"/></svg>AIFA</a>
+<a class="all" href="../">Калькуляторлар</a>
+<nav class="lang" aria-label="Тіл"><b aria-current="true">KZ</b><a href="../../ru/perenos-iz-dzen-mani/" hreflang="ru" lang="ru">RU</a></nav>
+<a class="go" data-go="app" data-at="top" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=kk&amp;src=seo-zenmoney-kk">Бастау</a>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Навигация"><a href="../../start.html?lang=kk">AIFA</a> / <a href="../basqa-qosymshadan-koshu/">Деректерді көшіру</a></nav>
+<h1>Дзен-маниден деректерді қалай көшіруге болады</h1>
+<p class="lead">Дзен-мани тарихты веб-нұсқада CSV файлымен береді. AIFA шығысты, кірісті, аударымдарды, қарыздарды, алушылар мен түсініктемелерді оқиды.</p>
+<figure class="pair"><img src="../../calc/move/zenmoney-file-kk.webp" width="1080" height="826" alt="AIFA экраны: Дзен-мани экспорты табылды, 302 жазба, шығыс, кіріс және аударымдар есептелген" decoding="async"><img src="../../calc/move/zenmoney-balance-kk.webp" width="1080" height="929" alt="AIFA экраны: көшіру алдындағы әмияндардың қалдығы" loading="lazy" decoding="async"><figcaption>AIFA-дағы көшіру экраны. Жазбалар мысал үшін ойдан алынған.</figcaption></figure><section class="say"><div><h2>AIFA Дзен-мани файлын өзі таниды</h2><p>«Тағы», «Деректерді көшіру» бөлімін ашып, файлды таңдаңыз. Немесе төмендегі сөйлемді чатқа жазыңыз. Жазбалар «AIFA-ға көшіру» батырмасын басқаннан кейін ғана пайда болады.</p><div class="bubble"><span id="phrase">Дзен-маниден деректерді көшіру</span><button type="button" data-copy="phrase" data-done="Көшірілді" data-fail="Көшірілмеді">Көшіру</button></div></div>
+<div class="act"><a class="go" data-go="app" data-at="say" href="https://manmanpoove.github.io/AIFA-app/lite/?signup=1&amp;lang=kk&amp;src=seo-zenmoney-kk">Тегін бастау</a><small>7 күн тегін. <a data-go="store" data-at="say" href="https://apps.apple.com/app/id6829686656">App Store-да бар</a></small></div></section>
+<article class="text"><h2>Дзен-маниден деректерді қалай шығаруға болады</h2>
+<ol>
+<li>Браузерде zenmoney.ru сайтын ашып, аккаунтыңызға кіріңіз. Компьютерден ыңғайлырақ.</li>
+<li>«Экспорт» бетіне өтіңіз.</li>
+<li>Бүкіл мерзімді таңдап, CSV файлын жүктеп алыңыз.</li>
+<li>Қазір әр шотта қанша ақша барын жазып алыңыз: бұл файлда қалдықтар жоқ.</li>
+</ol>
+<h2>Файлды <span class="nw">AIFA-ға</span> қалай жүктеуге болады</h2>
+<ol>
+<li>«Тағы», «Деректерді көшіру» бөлімін ашып, «Экспорт файлын таңдау» батырмасын басыңыз.</li>
+<li>Жазбалар саны мен мерзімді Дзен-манидегімен салыстырыңыз.</li>
+<li><span class="nw">AIFA-да</span> жоқ санаттарды не істейтініңізді шешіңіз: жаңадан ашу немесе дайын санатқа қосу.</li>
+<li>«Қазір» өрісіне жазып алған қалдықтарды енгізіңіз. Бос қалдырсаңыз, AIFA қалдықты тек операциялар бойынша есептейді, ол сәйкес келмеуі мүмкін.</li>
+<li>«<span class="nw">AIFA-ға</span> көшіру» батырмасын басыңыз. Сол экранда «Импортты болдырмау» бар.</li>
+</ol>
+<h2>Не көшеді</h2>
+<ul>
+<li>Шығыс пен кіріс: күні, санаты, алушысы және түсініктемесі.</li>
+<li>Шоттар арасындағы аударымдар, соның ішінде әртүрлі валютада.</li>
+<li>«Долги» шотындағы қарыздар. Әр адам бойынша әлі қайтарылмаған бөлігі қалады.</li>
+<li>Ішкі санаттар белгіге айналады: «Тамақ / Кафе» орнына «Тамақ» санаты мен «Кафе» түсініктемесі болады.</li>
+</ul>
+<p>Бюджеттер, жоспарлар және банктерге қосылу көшпейді.</p>
+<h2>Дзен-мани мен AIFA қатар</h2>
+<div class="t words"><table><thead><tr><th scope="col"></th><th scope="col">Дзен-мани</th><th scope="col">AIFA</th></tr></thead><tbody><tr><th scope="row">Төлемсіз</th><td>«Базовый Дзен»: жазбалар қолмен енгізіледі</td><td>7 күн бәрі ашық, кейін тек қарау және шығарып алу</td></tr><tr><th scope="row">Бағасы</th><td>Қазақстан App <span class="nw">Store-ында</span> айына 1 190 ₸ немесе жылына 7 190 ₸</td><td>Айына 1 490 ₸ немесе жылына 9 990 ₸</td></tr><tr><th scope="row">Шығынды жазу</th><td>Қосылған банктерден келеді немесе қолмен енгізіледі</td><td>Чатта сөйлеммен, дауыспен, чек суретімен немесе батырмалармен</td></tr><tr><th scope="row">Банк деректері</th><td>3 <span class="nw">300-ден</span> астам банк деп жазылған. Kaspi мен Halyk PDF көшірмесі арқылы жүктеледі</td><td>Банк көшірмесін (PDF, Excel) өзіңіз жүктейсіз</td></tr><tr><th scope="row">Қайда жұмыс істейді</th><td>iPhone, Android, веб-нұсқа</td><td>iPhone мен iPad: App Store арқылы. Android мен компьютер: браузерде</td></tr><tr><th scope="row">Қазақ тілі</th><td>Жоқ</td><td>Бар</td></tr></tbody></table></div>
+<h2>Дзен-маниде қалған дұрыс болатын жағдайлар</h2>
+<ul>
+<li>Банктеріңізден операциялар өздігінен келеді және бәрі жұмыс істейді. AIFA банктерге қосылмайды.</li>
+<li>Инвестиция немесе криптовалюта жүргізесіз. <span class="nw">AIFA-да</span> депозит пен зейнетақы жинағы бар, бірақ акциялар портфелі жоқ.</li>
+<li>Жылдық баға маңызды: Дзен-маниде ол төменірек.</li>
+</ul>
+<h2>Жиі қойылатын сұрақтар</h2>
+<div class="faq"><details><summary><span>Kaspi мен Halyk операциялары AIFA-ға қалай түседі?</span></summary><p>Банк көшірмесімен: оны банк қосымшасынан жүктеп алып, AIFA-ға PDF немесе Excel файлымен саласыз. AIFA банктің логині мен құпиясөзін сұрамайды.</p></details><details><summary><span>Қалдық неге сәйкес келмеді?</span></summary><p>Дзен-мани файлында бастапқы қалдықтар жоқ. «Қазір» өрісіне бүгін шотта қанша барын жазыңыз, сонда AIFA бастапқы соманы бәрі сәйкес келетіндей есептейді.</p></details><details><summary><span>Қарыздар көше ме?</span></summary><p>Иә, егер олар «Долги» шотында жүргізілсе. Қайтарылғаны шегеріледі: 50 000 ₸ беріп, 20 000 ₸ қайтарып алсаңыз, AIFA-да 30 000 ₸ қарыз ашылады.</p></details><details><summary><span>Сақтық көшірме жарай ма?</span></summary><p>Жоқ, дәл CSV экспорты керек. Басқа қосымшаларда оның қай жерде екені <a href="../basqa-qosymshadan-koshu/">көшу туралы бетте</a> көрсетілген.</p></details></div>
+<div class="src"><b>Деректер қайдан алынды</b><ul><li><a href="https://pypi.org/project/beancount-zenmoney/" rel="noopener">Дзен-мани экспортының сипаттамасы: қай жерде және файлда не бар, ағылшынша</a></li><li><a href="https://github.com/zenmoney/ZenPlugins" rel="noopener">Дзен-мани банк қосылымдары, ашық код</a></li><li><a href="https://apps.apple.com/kz/app/id905934786" rel="noopener">Қазақстан App Store: Дзен-мани</a> (орысша)</li></ul><p>Басқа қосымшалар туралы деректер 2026 жылғы 25 желтоқсанда тексерілді. Бағалар мен шарттар өзгеруі мүмкін, төлемес бұрын қосымшаның өзінен қараңыз. Дзен-мани атауы иесіне тиесілі, AIFA онымен байланысты емес.</p></div>
+</article>
+<section class="more"><h2>Осы тақырыпта</h2><ul class="list"><li><a href="../basqa-qosymshadan-koshu/"><b>Басқа қосымшадан көшу</b><span>Шығын тарихын өзіңізбен бірге алу</span></a></li><li><a href="../coinkeeper-den-koshu/"><b>CoinKeeper-ден көшу</b><span>CSV экспорты, қалдықтар мен аударымдар</span></a></li><li><a href="../money-manager-den-koshu/"><b>Money Manager-ден көшу</b><span>Excel-ге экспорт, ішкі санаттар мен аударымдар</span></a></li><li><a href="../shygyn-kestesi-excel/"><b>Excel шығын кестесі</b><span>2027 жылға дайын файл, тегін жүктеу</span></a></li></ul></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 AIFA</span><a href="https://t.me/mcsombie">Telegram</a><a href="mailto:aifa.finance.app@gmail.com">Email</a><a href="../../faq.html?lang=kk">Сұрақтар мен жауаптар</a><a href="../../support.html?lang=kk">Қолдау</a><a href="../../privacy.html?lang=kk">Саясат</a></div></footer>
+<script type="module" src="../../calc/page.js"></script>
+</body>
+</html>
