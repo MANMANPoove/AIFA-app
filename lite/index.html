@@ -38,6 +38,10 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>AIFA</title>
+  <!-- The app itself has nothing to read for a search engine and carries the
+       same name as the landing: without this «AIFA» in Google may lead to an
+       empty screen instead of site/start.html. -->
+  <meta name="robots" content="noindex">
   <link rel="manifest" href="manifest.json">
 
   <script>
@@ -159,7 +163,7 @@
       </g>
     </svg>
     <div class="word">AIFA</div>
-    <div class="tag">AI Financial Assistant</div>
+    <div class="tag">Записывайте траты одной фразой</div>
     <div class="bar"><div class="fill"></div></div>
     <div class="label"></div>
   </div>
@@ -293,14 +297,15 @@
         lang = /^kk/.test(nl) ? 'kk' : (!nl || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/.test(nl)) ? 'ru' : 'en';
       }
       var T = {
-        ru: { open: 'Открываем AIFA…', slow: 'Ещё пара секунд: первый запуск дольше, дальше AIFA открывается быстрее',
+        ru: { tag: 'Записывайте траты одной фразой', open: 'Открываем AIFA…', slow: 'Ещё пара секунд: первый запуск дольше, дальше AIFA открывается быстрее',
               fail: 'Не удалось загрузить приложение.<br>Обновите страницу. Если не поможет, попробуйте другой браузер.' },
-        kk: { open: 'AIFA ашылып жатыр…', slow: 'Тағы бірнеше секунд: алғашқы іске қосу ұзағырақ, кейін AIFA тезірек ашылады',
+        kk: { tag: 'Шығынды бір сөйлеммен жазыңыз', open: 'AIFA ашылып жатыр…', slow: 'Тағы бірнеше секунд: алғашқы іске қосу ұзағырақ, кейін AIFA тезірек ашылады',
               fail: 'Қосымша жүктелмеді.<br>Бетті жаңартыңыз. Көмектеспесе, басқа браузерді қолданып көріңіз.' },
-        en: { open: 'Opening AIFA…', slow: 'A few more seconds: the first start takes longer, after that AIFA opens faster',
+        en: { tag: 'Record spending in one phrase', open: 'Opening AIFA…', slow: 'A few more seconds: the first start takes longer, after that AIFA opens faster',
               fail: 'Could not load the app.<br>Refresh the page. If that does not help, try another browser.' }
       }[lang];
       label.textContent = T.open;
+      boot.querySelector('.tag').textContent = T.tag;
 
       // Progress: real milestones (the engine and the app code arrived, the
       // fonts arrived) move the bar; between them it creeps toward the next
