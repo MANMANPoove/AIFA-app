@@ -110,6 +110,12 @@
       transition: opacity .35s ease;
     }
     #boot.done { opacity: 0; pointer-events: none; }
+    /* The question before the Meta pixel; both answers look the same. */
+    #ads { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; max-width: 440px; margin: 0 auto; padding: 14px; border: 1px solid #E6E1D8; border-radius: 16px; background: #fff; color: #1C1917; font: 14px/1.45 Onest, system-ui, sans-serif; box-shadow: 0 10px 32px rgba(28,25,23,.18); }
+    #ads p { margin: 0; }
+    #ads a { color: inherit; text-decoration: underline; }
+    #ads div { display: flex; gap: 10px; margin-top: 10px; }
+    #ads button { flex: 1; min-height: 44px; border: 1px solid #E6E1D8; border-radius: 12px; background: #FBFAF7; color: #1C1917; font: inherit; font-weight: 600; cursor: pointer; }
     #boot .badge { width: 88px; height: 88px; display: block; }
     #boot .badge .ring { transform-origin: 44px 44px; animation: spin 1s linear infinite; }
     #boot .word {
@@ -179,25 +185,78 @@
     (function () {
       var id = AIFA_META_PIXEL_ID;
       var tg = /[#&]tgWebAppData=/.test(location.hash) || /[?&]tg=1(&|$)/.test(location.search);
-      if (id && !tg) {
+      // Only after «Принять» (Maksat, 2026-12-26; privacy.html «Cookie и
+      // реклама»). aifa_ads = 1 | 0 is shared with the landing, which lives on
+      // the same address, so a person is asked once.
+      function answer() { try { return localStorage.getItem('aifa_ads'); } catch (e) { return null; } }
+      function load() {
+        if (!id || tg || window.fbq) return;
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
         n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
         n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
         t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
         document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        // No button presses and no screens: in here those are about money.
+        fbq.disablePushState = true;
+        fbq('set', 'autoConfig', false, id);
         fbq('init', id);
         fbq('track', 'PageView');
       }
+      var waiting = null;
+      if (answer() === '1') load();
+      // Asked only on the way to a new account: people who already use AIFA
+      // have nothing to answer here, and without an answer nothing loads.
+      else if (id && !tg && answer() !== '0' && /[?&](signup=1|demo=1|fbclid=)/.test(location.search)) {
+        window.addEventListener('flutter-first-frame', ask);
+      }
+      function ask() {
+        if (document.getElementById('ads') || answer()) return;
+        var lang = (location.search.match(/[?&]lang=(kk|en|ru)\b/) || [])[1];
+        if (!lang) {
+          var nl = (navigator.language || '').toLowerCase();
+          lang = /^kk/.test(nl) ? 'kk' : (!nl || /^(ru|uk|be|ky|uz|tg|hy|az|ka|tk)/.test(nl)) ? 'ru' : 'en';
+        }
+        var t = {
+          ru: ['Можно сообщить Meta о вашем визите и регистрации? Так мы поймём, какая реклама в Instagram работает. Ваши записи и суммы туда не попадут.', 'Подробнее', 'Отклонить', 'Принять'],
+          kk: ['Сайтқа кіргеніңіз бен тіркелгеніңіз туралы Meta-ға хабарлауға бола ма? Сонда Instagram-дағы қай жарнама жұмыс істейтінін түсінеміз. Жазбаларыңыз бен сомаларыңыз берілмейді.', 'Толығырақ', 'Бас тарту', 'Қабылдау'],
+          en: ['May we tell Meta about your visit and sign-up? It shows us which Instagram ads work. Your records and amounts are never sent.', 'Learn more', 'Decline', 'Accept']
+        }[lang];
+        var box = document.createElement('div');
+        box.id = 'ads';
+        box.setAttribute('role', 'region');
+        box.innerHTML = '<p></p><div><button type="button"></button><button type="button"></button></div>';
+        box.firstChild.textContent = t[0] + ' ';
+        var more = document.createElement('a');
+        more.textContent = t[1];
+        more.target = '_blank';
+        more.rel = 'noopener';
+        more.href = 'https://manmanpoove.github.io/AIFA-app/site/privacy.html?lang=' + lang + '#cookies-' + lang;
+        box.firstChild.appendChild(more);
+        var b = box.querySelectorAll('button');
+        b[0].textContent = t[2];
+        b[1].textContent = t[3];
+        function done(yes) {
+          try { localStorage.setItem('aifa_ads', yes ? '1' : '0'); } catch (e) {}
+          box.remove();
+          if (yes) { load(); if (waiting) { waiting(); waiting = null; } }
+        }
+        b[0].addEventListener('click', function () { done(false); });
+        b[1].addEventListener('click', function () { done(true); });
+        document.body.appendChild(box);
+      }
       // Called from Dart (core/platform/ad_pixel_web.dart) after a sign-in
       // that made the account. Once per account: a reload or a second tab
-      // does not count it again. The event id lets a later server-side
-      // (Conversions API) copy of the same event be merged with this one.
+      // does not count it again. Nothing that names the person or the account
+      // is sent. Signed up before answering: sent if the answer is yes.
       window.__aifaPixelSignedUp = function (userId, method) {
-        if (!window.fbq || !userId) return;
+        if (!userId) return;
+        if (!window.fbq) {
+          if (document.getElementById('ads')) waiting = function () { window.__aifaPixelSignedUp(userId, method); };
+          return;
+        }
         var key = 'aifa_px_reg_' + userId;
         try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
-        fbq('track', 'CompleteRegistration', { content_name: method || 'unknown', status: true },
-            { eventID: 'reg_' + userId });
+        fbq('track', 'CompleteRegistration', { content_name: method || 'unknown', status: true });
       };
     })();
   </script>

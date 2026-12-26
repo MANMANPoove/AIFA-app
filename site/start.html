@@ -103,6 +103,15 @@ body,.t,.btn,.mini{transition:background-color .35s ease,color .35s ease}
   .dock.on{transform:none}
   .dock .btn{width:100%;padding:15px 24px;font-size:1.04rem}
 }
+/* The question before the Meta pixel (2026-12-26). Both answers look the
+   same: a louder «Принять» would not be a free choice. */
+#ads{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;max-width:440px;padding:16px;border-radius:18px;background:var(--tile2);border:1px solid var(--hair);box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:.92rem;line-height:1.45}
+#ads[hidden]{display:none}
+#ads a{text-decoration:underline}
+#ads div{display:flex;gap:10px;margin-top:12px}
+#ads button{flex:1;min-height:44px;border:1px solid var(--hair);border-radius:12px;background:var(--tile);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+#ads-open{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.asking .dock{visibility:hidden}
 /* «Открыть на компьютере» (Maksat, 2026-12-23: the computer version is on
    the site, the landing needs a button that opens it). It goes to the app
    itself, not to the sign-up form, so a person who already has an account
@@ -409,7 +418,11 @@ footer a.ftfaq:hover{border-color:currentColor}
     </div></div>
 </section>
 <div class="dock" id="dock" aria-hidden="true"><a class="btn signup" href="#" data-t="go" tabindex="-1">Начать бесплатно</a></div>
-<footer><span>© AIFA</span><span>Telegram: <a href="https://t.me/mcsombie" target="_blank" rel="noopener">@mcsombie</a></span><span>Email: <a href="mailto:aifa.finance.app@gmail.com">aifa.finance.app@gmail.com</a></span><span><a class="ftcalc" href="ru/" data-t="calc">Калькуляторы на 2027 год</a></span><span><a class="ftfaq" href="faq.html" data-t="faq">Частые вопросы</a></span><span><a href="support.html" data-t="sup">Поддержка</a></span><span><a href="privacy.html" data-t="priv">Политика конфиденциальности</a></span></footer>
+<footer><span>© AIFA</span><span>Telegram: <a href="https://t.me/mcsombie" target="_blank" rel="noopener">@mcsombie</a></span><span>Email: <a href="mailto:aifa.finance.app@gmail.com">aifa.finance.app@gmail.com</a></span><span><a class="ftcalc" href="ru/" data-t="calc">Калькуляторы на 2027 год</a></span><span><a class="ftfaq" href="faq.html" data-t="faq">Частые вопросы</a></span><span><a href="support.html" data-t="sup">Поддержка</a></span><span><a href="privacy.html" data-t="priv">Политика конфиденциальности</a></span><span><a href="terms.html" data-t="terms">Условия использования</a></span><span><button type="button" id="ads-open" data-t="adsH">Cookie и реклама</button></span></footer>
+<div id="ads" role="region" aria-labelledby="ads-t" hidden>
+  <p id="ads-t"><span data-t="adsT">Можно сообщить Meta о вашем визите и регистрации? Так мы поймём, какая реклама в Instagram работает. Ваши записи и суммы туда не попадут.</span> <a href="privacy.html#cookies-ru" data-t="adsM">Подробнее</a></p>
+  <div><button type="button" id="ads-no" data-t="adsN">Отклонить</button><button type="button" id="ads-yes" data-t="adsY">Принять</button></div>
+</div>
 
 <script>
 (function(){
@@ -429,7 +442,7 @@ var STR = {
      goalH:'Копилки', goalC:'«на телефон 400 000 к марту»', goalN:'Телефон', goalL:'Откладывайте по 70&nbsp;000&nbsp;₸ в месяц',
      curC:'кошельки в любой валюте', autoH:'Покупки записываются сами', autoC:'Оплатили картой, и AIFA уже записала трату',
      famH:'Общий бюджет для пары и семьи', famC:'Каждый записывает у себя, а общие траты видят все: кто сколько потратил и кто кому должен. Кошельки и остальное остаются личными', famM:'Потрачено вместе за ноябрь', famOf:'из', famD:'Кто кому должен',
-     n1:'Покупка <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Записано: Продукты <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'Как поставить AIFA иконкой на телефон', faq:'FAQ · Частые вопросы', sup:'Поддержка', priv:'Политика конфиденциальности', fin:'Начните с одной траты.',
+     n1:'Покупка <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Записано: Продукты <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'Как поставить AIFA иконкой на телефон', faq:'FAQ · Частые вопросы', sup:'Поддержка', priv:'Политика конфиденциальности', terms:'Условия использования', adsH:'Cookie и реклама', adsT:'Можно сообщить Meta о вашем визите и регистрации? Так мы поймём, какая реклама в Instagram работает. Ваши записи и суммы туда не попадут.', adsM:'Подробнее', adsN:'Отклонить', adsY:'Принять', fin:'Начните с одной траты.',
      nowA:'Уже в', appst:'App Store', soonG:'Скоро в', gplay:'Google Play', nowT:'Уже в', tgN:'Telegram'},
  kk:{title:'AIFA: Қазақстандағы шығыс пен кіріс есебіне арналған қосымша', calc:'2027 жылға арналған калькуляторлар', h1a:'Ақша есебі', h1b:'бір сөйлеммен.', sub:'Шығысты 5 секундта енгізіңіз. Қалғанын AIFA өзі есептейді.',
      go:'Тегін бастау', go2:'Бастау', desk:'Компьютерде ашу', fine:'7 күн тегін.',
@@ -445,7 +458,7 @@ var STR = {
      goalH:'Жинақтар', goalC:'«наурызға дейін телефонға 400 000»', goalN:'Телефон', goalL:'Айына 70&nbsp;000&nbsp;₸ салыңыз',
      curC:'кез келген валютадағы әмияндар', autoH:'Сатып алулар өзі жазылады', autoC:'Картамен төледіңіз, AIFA шығысты бірден жазды',
      famH:'Жұп пен отбасыға ортақ бюджет', famC:'Әркім өзінде жазады, ал ортақ шығындарды бәрі көреді: кім қанша жұмсады және кім кімге қарыз. Әмияндар мен қалғаны жеке қалады', famM:'Қарашада бірге жұмсалды', famOf:'/', famD:'Кім кімге қарыз',
-     n1:'Сатып алу <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Жазылды: Азық-түлік <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'AIFA-ны телефонға белгіше ретінде қалай қою керек', faq:'FAQ · Жиі сұрақтар', sup:'Қолдау', priv:'Құпиялылық саясаты', fin:'Бір шығыстан бастаңыз.',
+     n1:'Сатып алу <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Жазылды: Азық-түлік <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'AIFA-ны телефонға белгіше ретінде қалай қою керек', faq:'FAQ · Жиі сұрақтар', sup:'Қолдау', priv:'Құпиялылық саясаты', terms:'Пайдалану шарттары', adsH:'Cookie және жарнама', adsT:'Сайтқа кіргеніңіз бен тіркелгеніңіз туралы Meta-ға хабарлауға бола ма? Сонда Instagram-дағы қай жарнама жұмыс істейтінін түсінеміз. Жазбаларыңыз бен сомаларыңыз берілмейді.', adsM:'Толығырақ', adsN:'Бас тарту', adsY:'Қабылдау', fin:'Бір шығыстан бастаңыз.',
      nowA:'Қазір', appst:'App Store-да', soonG:'Жақында', gplay:'Google Play-де', nowT:'Қазір', tgN:'Telegram-да'},
  en:{title:'AIFA: expense and income tracker for Kazakhstan', calc:'Calculators (in Russian)', h1a:'Track money', h1b:'in one phrase.', sub:'Add a spend in 5 seconds. AIFA does the maths.',
      go:'Start for free', go2:'Start', desk:'Open on your computer', fine:'7 days free.',
@@ -461,7 +474,7 @@ var STR = {
      goalH:'Savings', goalC:'“save 400k for a phone by March”', goalN:'Phone', goalL:'Put aside 70&nbsp;000&nbsp;₸ a month',
      curC:'wallets in any currency', autoH:'Purchases record themselves', autoC:'Paid by card, and AIFA has already recorded it',
      famH:'A shared budget for couples and families', famC:'Everyone records on their own phone, and shared spending is seen by all: who spent what and who owes whom. Wallets and the rest stay private', famM:'Spent together in November', famOf:'of', famD:'Who owes whom',
-     n1:'Purchase <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Recorded: Groceries <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'How to put AIFA on your phone as an icon', faq:'FAQ', sup:'Support', priv:'Privacy Policy', fin:'Start with one spend.',
+     n1:'Purchase <b class="nw">4&nbsp;200&nbsp;₸</b>, Magnum', n2:'Recorded: Groceries <span class="nw">−4&nbsp;200&nbsp;₸</span>', inst:'How to put AIFA on your phone as an icon', faq:'FAQ', sup:'Support', priv:'Privacy Policy', terms:'Terms of Use', adsH:'Cookies and ads', adsT:'May we tell Meta about your visit and sign-up? It shows us which Instagram ads work. Your records and amounts are never sent.', adsM:'Learn more', adsN:'Decline', adsY:'Accept', fin:'Start with one spend.',
      nowA:'Now on the', appst:'App Store', soonG:'Coming soon to', gplay:'Google Play', nowT:'Now on', tgN:'Telegram'}
 };
 var APP='https://manmanpoove.github.io/AIFA-app/lite/';
@@ -556,22 +569,60 @@ document.addEventListener('visibilitychange', function(){
 // passed on to the app in the link, so the app's pixel ties that sign-up to
 // the ad even though the app lives on another site.
 var META_PIXEL_ID = '1019697663857356';
-if (META_PIXEL_ID) {
+// Only after «Принять» (Maksat, 2026-12-26; the policy promises it, see
+// privacy.html «Cookie и реклама»). The answer is kept as aifa_ads = 1 | 0 and
+// is shared with the web app, which lives on the same address. fbclid
+// is Meta's id too, so it is remembered only after a yes.
+var ADS = store('aifa_ads');
+function loadPixel(){
+  if (!META_PIXEL_ID || window.fbq) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  // Only the events named here, not every button the pixel finds.
+  fbq('set', 'autoConfig', false, META_PIXEL_ID);
   fbq('init', META_PIXEL_ID);
   fbq('track', 'PageView');
 }
-function px(name){ try { if (window.fbq) fbq('trackCustom', name); } catch (e) {} }
+function px(name){ try { if (window.fbq && ADS === '1') fbq('trackCustom', name); } catch (e) {} }
 var FBCLID = (function(){
   var v = (q.get('fbclid') || '').replace(/[^0-9A-Za-z_-]/g, '').slice(0, 300);
-  if (v) { store('aifa_fbclid', JSON.stringify({v: v, t: Date.now()})); return v; }
+  if (v) { if (ADS === '1') store('aifa_fbclid', JSON.stringify({v: v, t: Date.now()})); return v; }
   try { var kept = JSON.parse(store('aifa_fbclid') || 'null'); if (kept && Date.now() - kept.t < 7 * 864e5) return kept.v; } catch (e) {}
   return '';
 })();
+if (ADS === '1') loadPixel();
+function answerAds(yes){
+  var had = ADS;
+  ADS = yes ? '1' : '0';
+  store('aifa_ads', ADS);
+  document.getElementById('ads').hidden = true;
+  document.documentElement.classList.remove('asking');
+  if (yes) {
+    if (window.fbq) fbq('consent', 'grant'); else loadPixel();
+    if (FBCLID) store('aifa_fbclid', JSON.stringify({v: FBCLID, t: Date.now()}));
+    return;
+  }
+  // Taken back: nothing more is sent and Meta's cookies go.
+  if (window.fbq) fbq('consent', 'revoke');
+  try { localStorage.removeItem('aifa_fbclid'); } catch (e) {}
+  if (had === '1') ['_fbp', '_fbc'].forEach(function(n){
+    var parts = location.hostname.split('.');
+    var gone = n + '=; path=/; max-age=0';
+    document.cookie = gone;
+    for (var i = 0; i < parts.length - 1; i++) document.cookie = gone + '; domain=.' + parts.slice(i).join('.');
+  });
+}
+function askAds(){
+  document.getElementById('ads').hidden = false;
+  document.documentElement.classList.add('asking');
+}
+document.getElementById('ads-yes').addEventListener('click', function(){ answerAds(true); });
+document.getElementById('ads-no').addEventListener('click', function(){ answerAds(false); });
+document.getElementById('ads-open').addEventListener('click', askAds);
+if (META_PIXEL_ID && ((ADS !== '1' && ADS !== '0') || q.get('ads') === '1')) askAds();
 function tail(l){ return '&lang=' + l + '&src=' + encodeURIComponent(SRC) + '&vid=' + VISITOR + '&ab=' + (FORCED ? 'F' : 'B') + (FBCLID ? '&fbclid=' + FBCLID : ''); }
 document.querySelectorAll('.signup').forEach(function(a){ a.addEventListener('click', function(){
   if (ARM === 'demo') { beacon('click_demo'); px('StartDemo'); }
@@ -698,6 +749,7 @@ function setLang(l){
   document.documentElement.lang=l; document.title=s.title;
   // The calculators exist in Russian and Kazakh only.
   document.querySelector('.ftcalc').href=l==='kk'?'kk/':'ru/';
+  document.querySelector('#ads a').href='privacy.html?lang='+l+'#cookies-'+l;
   // The two halves of the Meta test name their own way in on every button.
   var sw = ARM === 'demo' ? {go: 'goD', go2: 'go2D', fine: 'fineD'} : ARM === 'tg' ? {go: 'goT', go2: 'go2T', fine: 'fineT'} : {};
   document.querySelectorAll('[data-t]').forEach(function(n){ var k = sw[n.dataset.t] || n.dataset.t; if(s[k]!=null) n.innerHTML=s[k]; });
@@ -720,7 +772,7 @@ document.querySelectorAll('#langsw button').forEach(function(b){ b.addEventListe
 var TH={ru:['Светлая тема','Тёмная тема'],kk:['Ашық тақырып','Қараңғы тақырып'],en:['Light theme','Dark theme']};
 function setTheme(t){
   var light=t==='light';
-  document.documentElement.className=light?'light top':'dark top';
+  document.documentElement.className=(light?'light top':'dark top')+(document.getElementById('ads').hidden?'':' asking');
   var l=document.documentElement.lang; document.getElementById('theme').setAttribute('aria-label',(TH[l]||TH.ru)[light?1:0]);
   document.querySelector('meta[name=theme-color]').content=light?'#ECE9E3':'#0B0A09';
   try{ localStorage.setItem('aifa-theme', light?'light':'dark'); }catch(e){}
